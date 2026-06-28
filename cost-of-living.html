@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Cost of Living — Syracuse Shalom</title>
+  <meta name="description" content="The Jewish family's complete guide to relocating to Syracuse, NY.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">✡</span>
+      <span class="logo-text">Syracuse <span>Shalom</span></span>
+    </a>
+    
+  <nav class="nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="community.html" class="nav-link">Jewish Community</a>
+    <a href="cost-of-living.html" class="nav-link">Cost of Living</a>
+    <a href="schools.html" class="nav-link">Schools</a>
+    <a href="climate.html" class="nav-link">Climate</a>
+    <a href="micron.html" class="nav-link">Economy</a>
+    <a href="visit.html" class="nav-link">Plan a Visit</a>
+    <a href="agent.html" class="nav-link nav-cta">Get the Guide</a>
+  </nav>
+
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container"><div class="page-hero-inner">
+    <span class="label">Cost of Living · Syracuse, NY</span>
+    <h1>Buying a home costs less<br>than renting an apartment.</h1>
+    <p>In New York City, buying costs 34% more per month than renting. In Boston, 33% more. In Washington DC, 44% more. In Syracuse: buying costs 10% less than renting. That's not a typo.</p>
+  </div></div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="facts-strip" style="margin-bottom:64px;">
+      <div class="fact-item"><div class="fact-number">$180K</div><div class="fact-label">Median home price in Syracuse — Redfin, May 2026</div></div>
+      <div class="fact-item"><div class="fact-number">$258K</div><div class="fact-label">NYC purchasing power equivalent of a $150K Syracuse salary</div></div>
+      <div class="fact-item"><div class="fact-number">12.4%</div><div class="fact-label">Year-over-year home price appreciation, May 2026 — nearly 2× national average</div></div>
+    </div>
+
+    <div class="section-header">
+      <span class="label">Cost of Living Calculator</span>
+      <h2 class="heading-lg" style="color:var(--navy-dark);">What does your salary actually buy?</h2>
+      <p class="subheading">Enter your income and current city. See what your purchasing power looks like in Syracuse.</p>
+    </div>
+    <div class="calculator" style="max-width:680px;margin:0 auto 64px;">
+      <div class="calc-grid">
+        <div>
+          <label class="calc-label">Your current city</label>
+          <select class="calc-select" id="calc-city" onchange="updateCalculator()">
+            <option value="nyc">New York City</option>
+            <option value="brooklyn">Brooklyn</option>
+            <option value="boston">Boston</option>
+            <option value="dc">Washington, DC</option>
+            <option value="la">Los Angeles</option>
+            <option value="chicago">Chicago</option>
+            <option value="sf">San Francisco</option>
+          </select>
+        </div>
+        <div>
+          <label class="calc-label">Household income</label>
+          <input class="calc-input-field" id="calc-income" type="number" value="150000" step="10000" min="50000" max="500000" onchange="updateCalculator()" oninput="updateCalculator()">
+        </div>
+      </div>
+      <div class="calc-result" id="calc-result">
+        <div class="calc-result-number">$258,000</div>
+        <div class="calc-result-label">Your $150,000 Syracuse salary buys what $258,000 buys in New York City</div>
+        <div class="calc-result-detail">Estimated monthly savings: $4,375 · Annual: $52,500</div>
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:16px;text-align:center;">Estimates based on C2ER cost-of-living indices (RentCafe, March 2026). Individual results vary.</p>
+    </div>
+
+    <div class="section-header">
+      <span class="label">Home Price Comparison</span>
+      <h2 class="heading-lg" style="color:var(--navy-dark);">The numbers, city by city.</h2>
+    </div>
+    <div class="table-wrap" style="margin-bottom:48px;">
+      <table class="data-table">
+        <thead><tr><th>City / Metro</th><th>Typical Home Value</th><th>vs. Syracuse</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td><strong>Syracuse, NY</strong></td><td class="td-good"><strong>$180,000</strong></td><td class="td-good">—</td><td>Redfin, May 2026</td></tr>
+          <tr><td>Chicago, IL metro</td><td>$338,938</td><td class="td-bad">1.9× more</td><td>Zillow, Oct 2025</td></tr>
+          <tr><td>Washington, DC metro</td><td>$575,078</td><td class="td-bad">3.2× more</td><td>Zillow, Oct 2025</td></tr>
+          <tr><td>New York, NY metro</td><td>$709,052</td><td class="td-bad">3.9× more</td><td>Zillow, Oct 2025</td></tr>
+          <tr><td>Boston, MA metro</td><td>$721,320</td><td class="td-bad">4.0× more</td><td>Zillow, Oct 2025</td></tr>
+          <tr><td>Los Angeles, CA metro</td><td>$949,365</td><td class="td-bad">5.3× more</td><td>Zillow, Oct 2025</td></tr>
+          <tr><td><strong>Manhattan</strong></td><td>$2,730,991</td><td class="td-bad">15.2× more</td><td>PayScale</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="gap:32px;margin-bottom:64px;">
+      <div class="card card-body">
+        <h3 style="font-family:var(--font-serif);color:var(--navy-dark);margin-bottom:12px;">Fayetteville-Manlius (FM Schools)</h3>
+        <div style="font-size:2.5rem;font-family:var(--font-serif);font-weight:700;color:var(--gold-dark);margin-bottom:8px;">$404K–$425K</div>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.65;">Median home in the FM school district (#22 in NY State, A+ Niche). A 4BR colonial with a backyard and garage. In Boston, $425K buys a studio condo.</p>
+        <div class="info-box" style="margin-top:16px;">Up 10.2% year-over-year as of Feb 2026 — Micron appreciation already visible in the suburbs.</div>
+      </div>
+      <div class="card card-body">
+        <h3 style="font-family:var(--font-serif);color:var(--navy-dark);margin-bottom:12px;">Jamesville-DeWitt (JD Schools)</h3>
+        <div style="font-size:2.5rem;font-family:var(--font-serif);font-weight:700;color:var(--gold-dark);margin-bottom:8px;">$240K–$340K</div>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.65;">Median home in the JD district (#1 in Syracuse, #65 in NY State). At $300K, you get 3BR in an established neighborhood with mature trees — a 20-minute drive to Chabad.</p>
+        <div class="info-box" style="margin-top:16px;">The down payment on a Brooklyn co-op ($290K+) covers the entire cost of a house here.</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="label">NY State STAR Program</span>
+      <h2 class="heading-md" style="color:var(--navy-dark);">Your property tax bill is already lower than you think.</h2>
+    </div>
+    <p style="color:var(--text-secondary);line-height:1.75;max-width:760px;margin:0 auto 32px;">Yes, Onondaga County property tax rates run 2.5–3.0% of assessed value — above the national average of ~1.1%. But absolute dollar bills are lower because home values are lower. A $180K home at 2.7% = $4,860/year. A $709K NYC metro home at 0.9% = $6,381/year — more in raw dollars, even at a lower rate.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Town</th><th>Enhanced STAR Exemption (65+)</th><th>Basic STAR Exemption</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td><strong>Town of DeWitt (JD District)</strong></td><td class="td-good">$88,500</td><td class="td-good">$30,300</td></tr>
+          <tr class="highlight"><td><strong>Town of Manlius (FM District)</strong></td><td class="td-good">$88,500</td><td class="td-good">$30,000</td></tr>
+          <tr><td>Town of Camillus</td><td>$61,070</td><td>$21,150</td></tr>
+          <tr><td>Town of Cicero</td><td>$54,020</td><td>$18,820</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:12px;text-align:center;">Source: NY State Department of Taxation and Finance, April 2026. DeWitt and Manlius exemptions among highest in Onondaga County.</p>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container"><div class="cta-inner">
+    <h2 class="cta-title">See your personal <span class="accent">savings breakdown.</span></h2>
+    <p class="cta-subtitle">The guide includes a city-specific cost comparison built for your household — including STAR exemption estimates, school zone maps, and neighborhood pricing.</p>
+    <button onclick="openModal()" class="btn btn-primary btn-lg">Get the Free Guide →</button>
+  </div></div>
+</section>
+
+<div id="lead-modal" class="modal-overlay"><div class="modal"><button class="modal-close" onclick="closeModal()">×</button><div class="modal-form-wrap"><div class="modal-title">Get the Free Guide</div><div class="modal-subtitle">The Jewish Family's Complete Guide to Relocating to Syracuse — neighborhoods, community map, cost comparison, and more.</div><form onsubmit="submitLeadForm(event)"><div class="form-group"><label class="form-label">Your Name</label><input class="form-input" name="name" type="text" placeholder="First and last name" required></div><div class="form-group"><label class="form-label">Email Address</label><input class="form-input" name="email" type="email" placeholder="you@email.com" required></div><div class="form-group"><label class="form-label">When are you thinking of moving?</label><select class="form-input" name="timing"><option value="">Select a timeframe</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>1–2 years</option><option>Just exploring</option></select></div><button type="submit" class="btn btn-navy" style="width:100%;justify-content:center;">Send Me the Guide →</button><p class="form-note">No spam. Unsubscribe anytime.</p></form></div></div></div><div class="sticky-cta"><button class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;" onclick="openModal()">📖 Get the Free Jewish Family's Guide</button></div><footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-mark">✡</span><span class="logo-text">Syracuse <span>Shalom</span></span></a>
+        <p>The Jewish family's guide to relocating in Central New York. Real community, real numbers, real homes.</p>
+      </div>
+      <div class="footer-col"><h4>The Case</h4><ul class="footer-links"><li><a href="community.html">Jewish Community</a></li><li><a href="cost-of-living.html">Cost of Living</a></li><li><a href="schools.html">Schools</a></li><li><a href="climate.html">Climate</a></li><li><a href="micron.html">Economy</a></li></ul></div>
+      <div class="footer-col"><h4>Get Moving</h4><ul class="footer-links"><li><a href="neighborhoods.html">Neighborhoods</a></li><li><a href="visit.html">Plan a Visit</a></li><li><a href="agent.html">Meet Your Agent</a></li></ul></div>
+      <div class="footer-col"><h4>Community</h4><ul class="footer-links"><li><a href="https://jewishfederationcny.org" target="_blank">Jewish Federation CNY</a></li><li><a href="https://jccsyr.org" target="_blank">JCC of Syracuse</a></li><li><a href="https://chabadsyracuse.com" target="_blank">Chabad Syracuse</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Syracuse Shalom · Real estate services: <span class="footer-gold">[Agent Name], Licensed NYS Real Estate Agent</span></span><span>syracuseshalom.com</span></div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
