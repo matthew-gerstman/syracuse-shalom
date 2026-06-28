@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mattgerstman.github.io/syracuse-shalom/sitemap.xml
