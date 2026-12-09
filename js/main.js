@@ -88,7 +88,7 @@ async function submitLeadForm(e) {
 function updateCalculator() {
   const city = document.getElementById('calc-city')?.value;
   const income = parseFloat(document.getElementById('calc-income')?.value) || 150000;
-  const colMultipliers = {nyc:1.79, brooklyn:1.64, boston:1.48, dc:1.39, la:1.52, chicago:1.09, sf:1.86};
+  const colMultipliers = {nyc:1.79, brooklyn:1.64, boston:1.48, dc:1.44, la:1.52, chicago:1.09, sf:1.86};
   const cityNames = {nyc:'New York City', brooklyn:'Brooklyn', boston:'Boston', dc:'Washington DC', la:'Los Angeles', chicago:'Chicago', sf:'San Francisco'};
   const syracuseIndex = 1.04;
   const multiplier = colMultipliers[city] || 1.79;
