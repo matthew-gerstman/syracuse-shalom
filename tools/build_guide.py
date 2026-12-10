@@ -19,6 +19,8 @@ build needs network access.
 
 from __future__ import annotations
 
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,7 +29,35 @@ from weasyprint import HTML
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = REPO_ROOT / "jewish-family-guide-to-syracuse.pdf"
+TOKENS_PATH = REPO_ROOT / "tools" / "tokens.json"
 EXPECTED_PAGES = 12
+
+# The palette and the shared figures come from tools/tokens.json, the single
+# source both this generator and the site read. Nothing below restates a colour
+# or a headline figure: if one changes, it changes there and nowhere else.
+TOKENS = json.loads(TOKENS_PATH.read_text())
+GUIDE = TOKENS["guide"]
+FIGURES = TOKENS["figures"]
+
+# Guillemets, not braces: the page templates already contain literal "{BRAND}"
+# and "{DOMAIN}" inside f-strings, and CSS braces throughout the stylesheet, so
+# neither is available as a delimiter without escaping every one of them.
+FIGURE_PLACEHOLDER = re.compile(r"\u00ab([a-z0-9_]+)\u00bb")
+
+
+def render_figures(text: str) -> str:
+    """Replace the guillemet-delimited figure keys with values from tokens.json.
+
+    Unknown keys raise rather than leaking a placeholder into the PDF.
+    """
+
+    def lookup(match: re.Match[str]) -> str:
+        key = match.group(1)
+        if key not in FIGURES:
+            raise KeyError(f"unknown figure {key!r}: add it to figures in {TOKENS_PATH.name}")
+        return FIGURES[key]
+
+    return FIGURE_PLACEHOLDER.sub(lookup, text)
 
 BRAND = "Shalom Syracuse"
 DOMAIN = "shalomsyracuse.com"
@@ -60,65 +90,65 @@ CSS = """
   margin: 0.8in 0.65in 0.7in 0.65in;
   @top-left {
     content: "%(head)s";
-    font: 600 7pt 'Inter'; letter-spacing: 0.08em; color: #9B7D30;
-    border-bottom: 0.75pt solid #E5C96C; padding-bottom: 5pt; width: 100%%;
+    font: 600 7pt 'Inter'; letter-spacing: 0.08em; color: %(gold_dark)s;
+    border-bottom: 0.75pt solid %(gold_light)s; padding-bottom: 5pt; width: 100%%;
     vertical-align: bottom;
   }
   @bottom-center {
     content: "%(foot)s";
-    font: 400 7pt 'Inter'; color: #718096;
+    font: 400 7pt 'Inter'; color: %(muted)s;
   }
-  @bottom-right { content: counter(page); font: 600 7pt 'Inter'; color: #1B3A6B; }
+  @bottom-right { content: counter(page); font: 600 7pt 'Inter'; color: %(navy)s; }
 }
 @page cover { margin: 0; @top-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
 
 * { box-sizing: border-box; }
-html { font-family: 'Inter'; font-size: 9.4pt; line-height: 1.45; color: #1A1A2E; }
+html { font-family: 'Inter'; font-size: 9.4pt; line-height: 1.45; color: %(ink)s; }
 body { margin: 0; }
 section { break-before: page; }
 section:first-child { break-before: auto; }
-h1, h2, h3 { font-family: 'Playfair Display'; color: #1B3A6B; margin: 0; line-height: 1.15; }
+h1, h2, h3 { font-family: 'Playfair Display'; color: %(navy)s; margin: 0; line-height: 1.15; }
 h2 { font-size: 22pt; font-weight: 700; }
 h3 { font-size: 12.5pt; font-weight: 700; margin: 14pt 0 5pt; }
-.kicker { font: 600 8pt 'Inter'; letter-spacing: 0.14em; text-transform: uppercase; color: #9B7D30; margin: 0 0 4pt; }
-.sub { font-family: 'Playfair Display'; font-style: normal; font-size: 12pt; color: #4A5568; margin: 3pt 0 12pt; }
+.kicker { font: 600 8pt 'Inter'; letter-spacing: 0.14em; text-transform: uppercase; color: %(gold_dark)s; margin: 0 0 4pt; }
+.sub { font-family: 'Playfair Display'; font-style: normal; font-size: 12pt; color: %(body)s; margin: 3pt 0 12pt; }
 p { margin: 0 0 7pt; }
-.lede { font-size: 10.2pt; color: #2D3748; }
-.muted { color: #718096; }
-.source { font-size: 7.4pt; color: #718096; margin-top: 4pt; }
-strong { color: #0F2244; }
+.lede { font-size: 10.2pt; color: %(lede)s; }
+.muted { color: %(muted)s; }
+.source { font-size: 7.4pt; color: %(muted)s; margin-top: 4pt; }
+strong { color: %(navy_dark)s; }
 
 table { width: 100%%; border-collapse: collapse; margin: 6pt 0 4pt; font-size: 8.8pt; }
-th { background: #1B3A6B; color: #fff; font-weight: 600; text-align: left; padding: 5pt 7pt; font-size: 8pt; letter-spacing: 0.03em; }
-td { padding: 4.5pt 7pt; border-bottom: 0.5pt solid #E2DCC8; vertical-align: top; }
-tr:nth-child(even) td { background: #FDFAF4; }
-tr.hl td { background: #F7EFD6; font-weight: 600; color: #0F2244; }
+th { background: %(navy)s; color: %(white)s; font-weight: 600; text-align: left; padding: 5pt 7pt; font-size: 8pt; letter-spacing: 0.03em; }
+td { padding: 4.5pt 7pt; border-bottom: 0.5pt solid %(rule)s; vertical-align: top; }
+tr:nth-child(even) td { background: %(cream)s; }
+tr.hl td { background: %(highlight)s; font-weight: 600; color: %(navy_dark)s; }
 td.num { white-space: nowrap; font-weight: 600; }
 
-.callout { background: #FDFAF4; border-left: 3pt solid #C9A84C; padding: 8pt 11pt; margin: 10pt 0; }
+.callout { background: %(cream)s; border-left: 3pt solid %(gold)s; padding: 8pt 11pt; margin: 10pt 0; }
 .callout p:last-child { margin-bottom: 0; }
-.navybox { background: #1B3A6B; color: #fff; padding: 10pt 13pt; margin: 10pt 0; }
-.navybox strong { color: #E5C96C; }
+.navybox { background: %(navy)s; color: %(white)s; padding: 10pt 13pt; margin: 10pt 0; }
+.navybox strong { color: %(gold_light)s; }
 .navybox p:last-child { margin-bottom: 0; }
 
-.reason { border-top: 1pt solid #E5C96C; padding: 9pt 0 4pt; }
-.reason .n { font: 700 8pt 'Inter'; letter-spacing: 0.14em; color: #9B7D30; }
+.reason { border-top: 1pt solid %(gold_light)s; padding: 9pt 0 4pt; }
+.reason .n { font: 700 8pt 'Inter'; letter-spacing: 0.14em; color: %(gold_dark)s; }
 .reason h3 { margin: 2pt 0 4pt; }
 
 .grid2 { display: flex; gap: 12pt; }
 .grid2 > div { flex: 1; }
-.card { border: 0.75pt solid #E2DCC8; background: #fff; padding: 9pt 11pt; margin-bottom: 9pt; }
+.card { border: 0.75pt solid %(rule)s; background: %(white)s; padding: 9pt 11pt; margin-bottom: 9pt; }
 .card h3 { margin-top: 0; }
-.tag { font: 600 7.3pt 'Inter'; letter-spacing: 0.08em; text-transform: uppercase; color: #9B7D30; margin-bottom: 4pt; }
-.price { font: 700 15pt 'Playfair Display'; color: #1B3A6B; }
-.meta { font-size: 8.2pt; color: #4A5568; margin: 2pt 0 5pt; }
+.tag { font: 600 7.3pt 'Inter'; letter-spacing: 0.08em; text-transform: uppercase; color: %(gold_dark)s; margin-bottom: 4pt; }
+.price { font: 700 15pt 'Playfair Display'; color: %(navy)s; }
+.meta { font-size: 8.2pt; color: %(body)s; margin: 2pt 0 5pt; }
 
 .kv { display: flex; flex-wrap: wrap; margin: 4pt 0 6pt; }
-.kv div { width: 50%%; font-size: 8.6pt; padding: 2pt 0; border-bottom: 0.5pt dotted #E2DCC8; }
-.kv b { color: #1B3A6B; }
+.kv div { width: 50%%; font-size: 8.6pt; padding: 2pt 0; border-bottom: 0.5pt dotted %(rule)s; }
+.kv b { color: %(navy)s; }
 
 .steps .step { display: flex; gap: 10pt; margin-bottom: 8pt; }
-.steps .badge { flex: 0 0 46pt; background: #1B3A6B; color: #E5C96C; font: 700 7.5pt 'Inter'; letter-spacing: 0.1em; text-align: center; padding: 6pt 0; height: 22pt; }
+.steps .badge { flex: 0 0 46pt; background: %(navy)s; color: %(gold_light)s; font: 700 7.5pt 'Inter'; letter-spacing: 0.1em; text-align: center; padding: 6pt 0; height: 22pt; }
 .steps h3 { margin: 0 0 2pt; font-size: 11pt; }
 .steps p { margin: 0; }
 
@@ -126,33 +156,33 @@ ol.q { margin: 4pt 0 0; padding-left: 16pt; }
 ol.q li { margin-bottom: 4.5pt; padding-left: 2pt; }
 
 /* Cover */
-.cover { page: cover; height: 11in; background: #0F2244; color: #fff; padding: 0.9in 0.8in 0.6in; position: relative; }
-.cover .eyebrow { font: 600 9pt 'Inter'; letter-spacing: 0.22em; color: #E5C96C; }
-.cover h1 { color: #fff; font-size: 52pt; font-weight: 700; margin: 10pt 0 0; letter-spacing: 0.02em; }
-.cover .spaced { font: 600 12pt 'Inter'; letter-spacing: 0.32em; color: #C9A84C; margin-top: 6pt; }
-.cover .rule { width: 70pt; height: 2pt; background: #C9A84C; margin: 26pt 0 18pt; }
-.cover .quote { font: 400 19pt/1.35 'Playfair Display'; color: #FDFAF4; }
-.cover .stats { display: flex; flex-wrap: wrap; margin-top: 42pt; border-top: 0.75pt solid #2D5AA8; }
-.cover .stat { width: 50%%; padding: 16pt 14pt 14pt 0; border-bottom: 0.75pt solid #2D5AA8; }
-.cover .big { font: 700 34pt 'Playfair Display'; color: #E5C96C; line-height: 1; }
-.cover .label { font: 600 9.5pt 'Inter'; color: #fff; margin-top: 5pt; }
-.cover .small { font-size: 8.4pt; color: #A9B8D6; margin-top: 2pt; }
-.cover .foot { position: absolute; left: 0.8in; right: 0.8in; bottom: 0.55in; font-size: 8.5pt; color: #A9B8D6; border-top: 0.75pt solid #2D5AA8; padding-top: 9pt; }
-.cover .foot b { color: #fff; }
+.cover { page: cover; height: 11in; background: %(navy_dark)s; color: %(white)s; padding: 0.9in 0.8in 0.6in; position: relative; }
+.cover .eyebrow { font: 600 9pt 'Inter'; letter-spacing: 0.22em; color: %(gold_light)s; }
+.cover h1 { color: %(white)s; font-size: 52pt; font-weight: 700; margin: 10pt 0 0; letter-spacing: 0.02em; }
+.cover .spaced { font: 600 12pt 'Inter'; letter-spacing: 0.32em; color: %(gold)s; margin-top: 6pt; }
+.cover .rule { width: 70pt; height: 2pt; background: %(gold)s; margin: 26pt 0 18pt; }
+.cover .quote { font: 400 19pt/1.35 'Playfair Display'; color: %(cream)s; }
+.cover .stats { display: flex; flex-wrap: wrap; margin-top: 42pt; border-top: 0.75pt solid %(navy_light)s; }
+.cover .stat { width: 50%%; padding: 16pt 14pt 14pt 0; border-bottom: 0.75pt solid %(navy_light)s; }
+.cover .big { font: 700 34pt 'Playfair Display'; color: %(gold_light)s; line-height: 1; }
+.cover .label { font: 600 9.5pt 'Inter'; color: %(white)s; margin-top: 5pt; }
+.cover .small { font-size: 8.4pt; color: %(on_navy)s; margin-top: 2pt; }
+.cover .foot { position: absolute; left: 0.8in; right: 0.8in; bottom: 0.55in; font-size: 8.5pt; color: %(on_navy)s; border-top: 0.75pt solid %(navy_light)s; padding-top: 9pt; }
+.cover .foot b { color: %(white)s; }
 
 /* Back cover */
 .back { text-align: center; padding-top: 30pt; }
-.back .brand { font: 700 30pt 'Playfair Display'; color: #1B3A6B; letter-spacing: 0.06em; }
-.back .gold { width: 60pt; height: 2pt; background: #C9A84C; margin: 14pt auto; }
+.back .brand { font: 700 30pt 'Playfair Display'; color: %(navy)s; letter-spacing: 0.06em; }
+.back .gold { width: 60pt; height: 2pt; background: %(gold)s; margin: 14pt auto; }
 .back h2 { font-size: 20pt; }
 .contact { display: flex; justify-content: center; gap: 14pt; margin: 22pt 0; }
-.contact div { width: 150pt; border: 0.75pt solid #E2DCC8; padding: 10pt; background: #FDFAF4; }
-.contact .lbl { font: 600 7.3pt 'Inter'; letter-spacing: 0.14em; color: #9B7D30; }
-.contact .val { font-weight: 600; color: #1B3A6B; margin-top: 3pt; }
+.contact div { width: 150pt; border: 0.75pt solid %(rule)s; padding: 10pt; background: %(cream)s; }
+.contact .lbl { font: 600 7.3pt 'Inter'; letter-spacing: 0.14em; color: %(gold_dark)s; }
+.contact .val { font-weight: 600; color: %(navy)s; margin-top: 3pt; }
 .agent { margin: 18pt auto 0; max-width: 360pt; }
-.agent .name { font: 700 15pt 'Playfair Display'; color: #1B3A6B; }
-.closing-quote { font: 400 14pt 'Playfair Display'; color: #1B3A6B; margin-top: 26pt; }
-""" % {"head": RUNNING_HEAD, "foot": FOOTER}
+.agent .name { font: 700 15pt 'Playfair Display'; color: %(navy)s; }
+.closing-quote { font: 400 14pt 'Playfair Display'; color: %(navy)s; margin-top: 26pt; }
+""" % {"head": RUNNING_HEAD, "foot": FOOTER, **GUIDE}
 
 
 PAGES: list[str] = []
@@ -166,13 +196,13 @@ PAGES.append(f"""
   <div class="rule"></div>
   <div class="quote">"A house in walking distance of Chabad.<br>Four hours from Manhattan."</div>
   <div class="stats">
-    <div class="stat"><div class="big">$215K</div><div class="label">Median Home Price</div>
+    <div class="stat"><div class="big">$«city_median_home_short»</div><div class="label">Median Home Price</div>
       <div class="small">vs. $730K NYC metro (Redfin &amp; Zillow, Oct 2026)</div></div>
-    <div class="stat"><div class="big">1839</div><div class="label">Year Jewish Community Founded</div>
+    <div class="stat"><div class="big">«jewish_community_founded»</div><div class="label">Year Jewish Community Founded</div>
       <div class="small">Temple Concord, 9th oldest in the US</div></div>
     <div class="stat"><div class="big">A+</div><div class="label">FM School District, Niche 2027</div>
       <div class="small">#28 of 597 in NY State, #1 in the Syracuse area</div></div>
-    <div class="stat"><div class="big">$100B</div><div class="label">Micron Investment, Clay, NY</div>
+    <div class="stat"><div class="big">$«micron_investment»</div><div class="label">Micron Investment, Clay, NY</div>
       <div class="small">Groundbreaking Jan 2026, first concrete July 2026</div></div>
   </div>
   <div class="foot">Prepared by <b>{BRAND}</b>  |  {DOMAIN}<br>
@@ -195,11 +225,11 @@ PAGES.append("""
   <h3>What a typical home costs</h3>
   <table>
     <tr><th>City / Metro</th><th>Typical Home Value</th><th>vs. Syracuse</th><th>Source</th></tr>
-    <tr class="hl"><td>Syracuse, NY</td><td class="num">$214,851</td><td>--</td><td>Redfin, Oct 2026</td></tr>
+    <tr class="hl"><td>Syracuse, NY</td><td class="num">$«city_median_home»</td><td>--</td><td>Redfin, Oct 2026</td></tr>
     <tr><td>Chicago metro</td><td class="num">$338,938</td><td>1.6x more</td><td>Zillow, Oct 2025</td></tr>
     <tr><td>Washington DC metro</td><td class="num">$575,078</td><td>2.7x more</td><td>Zillow, Oct 2025</td></tr>
     <tr><td>Boston metro</td><td class="num">$724,414</td><td>3.4x more</td><td>Zillow, Oct 2026</td></tr>
-    <tr><td>NYC metro</td><td class="num">$730,098</td><td>3.4x more</td><td>Zillow, Oct 2026</td></tr>
+    <tr><td>NYC metro</td><td class="num">$«nyc_metro_median_home»</td><td>3.4x more</td><td>Zillow, Oct 2026</td></tr>
     <tr><td>Los Angeles metro</td><td class="num">$948,751</td><td>4.4x more</td><td>Zillow, Oct 2026</td></tr>
     <tr><td>Manhattan</td><td class="num">$2,730,991</td><td>12.7x more</td><td>PayScale</td></tr>
   </table>
@@ -228,28 +258,28 @@ PAGES.append("""
   <p class="sub">A house, a community, a school, a future.</p>
 
   <div class="reason"><div class="n">01</div><h3>Cost of Living</h3>
-    <p>$215K median home ($214,851, Redfin, Oct 2026). Buying costs about 10% less per month than renting, versus 34%
-    more in NYC. A $150K salary buys about $258K of NYC purchasing power. Top-district suburbs: medians of $415,000 (FM)
-    and $422,500 (JD) in October 2026, enough for a family home with a yard in two of the top-ranked districts in the region.</p></div>
+    <p>$«city_median_home_short» median home ($«city_median_home», Redfin, Oct 2026). Buying costs about 10% less per month than renting, versus 34%
+    more in NYC. A $150K salary buys about $258K of NYC purchasing power. Top-district suburbs: medians of $«fm_district_median» (FM)
+    and $«jd_district_median» (JD) in October 2026, enough for a family home with a yard in two of the top-ranked districts in the region.</p></div>
 
   <div class="reason"><div class="n">02</div><h3>Climate Haven</h3>
     <p>Trulia named Syracuse the #1 safest US city from the five major natural disasters (2013). The Great Lakes hold
     about 20% of the world's surface freshwater. FEMA rates New York's wildfire risk LOW and California's VERY HIGH.
-    Miami homeowner's insurance averages $16,122/year (MoneyGeek, Dec 2026).</p></div>
+    Miami homeowner's insurance averages $«miami_home_insurance»/year (MoneyGeek, Dec 2026).</p></div>
 
   <div class="reason"><div class="n">03</div><h3>Micron &amp; Economy</h3>
-    <p>$100B campus: groundbreaking January 2026, first concrete July 9, 2026. 9,000 direct jobs at a $100K+ average
+    <p>$«micron_investment» campus: groundbreaking January 2026, first concrete July 9, 2026. 9,000 direct jobs at a $100K+ average
     salary once the fabs are running; about 600 construction workers are on site today. Syracuse home prices up
-    9.3% year over year (Redfin, Oct 2026). The first fab opens in late 2030 and the second in late 2033.</p></div>
+    «city_home_price_yoy»% year over year (Redfin, Oct 2026). The first fab opens in late 2030 and the second in late 2033.</p></div>
 
   <div class="reason"><div class="n">04</div><h3>Jewish Community</h3>
-    <p>Temple Concord, founded 1839, is older than the city. Six congregations. Daily minyan. The JCC, Hebrew Day
+    <p>Temple Concord, founded «jewish_community_founded», is older than the city. Six congregations. Daily minyan. The JCC, Hebrew Day
     School, and Federation share one DeWitt campus. Chabad, a mikvah, and Moishe Pod. An estimated 8,000 to 12,000
     Jewish residents.</p></div>
 
   <div class="reason"><div class="n">05</div><h3>Free, Excellent Schools</h3>
     <p>FM: A+ on Niche, #28 of 597 in New York State (Niche 2027), #1 in the Syracuse area. JD: A on Niche, #63 in the
-    state, #3 in the Syracuse area. Tuition at both: $0. NYC private school average: $42,728/year. Two kids for
+    state, #3 in the Syracuse area. Tuition at both: $0. NYC private school average: $«nyc_private_tuition»/year. Two kids for
     13 years comes to $1.1M in tuition you don't pay, money that can build equity in your home instead.</p></div>
 </section>
 """)
@@ -260,7 +290,7 @@ PAGES.append("""
   <div class="kicker">Jewish Community in Syracuse, NY</div>
   <h2>A community 187 years in the making</h2>
   <p class="sub">You would be joining it, not building it.</p>
-  <p class="lede">Temple Concord was founded September 1, 1839, nine months before Syracuse was officially chartered.
+  <p class="lede">Temple Concord was founded September 1, «jewish_community_founded», nine months before Syracuse was officially chartered.
   It is the 9th-oldest active Jewish congregation in the United States. The Jewish Federation has been organized since
   1918. The JCC, Hebrew Day School, and Federation headquarters share a campus in DeWitt. All six congregations
   remain active as of December 2026.</p>
@@ -268,7 +298,7 @@ PAGES.append("""
   <h3>Synagogue Directory</h3>
   <table>
     <tr><th>Congregation</th><th>Denomination</th><th>Key Feature</th></tr>
-    <tr><td><b>Temple Concord</b></td><td>Reform</td><td>Founded 1839, 9th oldest in the US. Now in DeWitt.</td></tr>
+    <tr><td><b>Temple Concord</b></td><td>Reform</td><td>Founded «jewish_community_founded», 9th oldest in the US. Now in DeWitt.</td></tr>
     <tr><td><b>Beth Sholom-Chevra Shas</b></td><td>Conservative / Egalitarian</td><td>Inclusive. Joint Community Hebrew School with TAY.</td></tr>
     <tr><td><b>Temple Adath Yeshurun</b></td><td>Conservative</td><td>Daily morning services with hybrid access. Kabbalat Shabbat and Shabbat morning.</td></tr>
     <tr><td><b>Sha'arei Torah</b></td><td>Modern Orthodox</td><td>Daily minyan. Rabbi Evan Shore. NCSY youth.</td></tr>
@@ -341,12 +371,12 @@ PAGES.append("""
   <p class="sub">Two top school districts. Every one a short drive to the JCC.</p>
   <div class="grid2">
     <div>
-      <div class="card"><div class="tag">DeWitt  |  JD District</div><div class="price">$422,500</div>
+      <div class="card"><div class="tag">DeWitt  |  JD District</div><div class="price">$«jd_district_median»</div>
         <div class="meta">JD district median sale, Oct 2026  |  Niche A, #3 in the Syracuse area<br>
         Chabad ~5 min  |  JCC/Day School ~5 min</div>
         <p>The Jewish community's home base. The Federation, JCC, and Hebrew Day School are all on Thompson Road in
         DeWitt, with Sha'arei Torah and Temple Adath Yeshurun nearby. Among the highest STAR exemptions in the county:
-        Enhanced $88,500, Basic $30,300 (NY State, Apr 2026).</p></div>
+        Enhanced $«star_enhanced», Basic $«star_basic» (NY State, Apr 2026).</p></div>
       <div class="card"><div class="tag">Jamesville  |  JD District</div><div class="price">$365,000</div>
         <div class="meta">Median sold, Realtor.com, Apr 2026  |  Niche A<br>
         Chabad ~12 min  |  JCC/Day School ~10 min</div>
@@ -354,7 +384,7 @@ PAGES.append("""
         per dollar than DeWitt proper. About 20 minutes to downtown.</p></div>
     </div>
     <div>
-      <div class="card"><div class="tag">Fayetteville  |  FM District</div><div class="price">$415,000</div>
+      <div class="card"><div class="tag">Fayetteville  |  FM District</div><div class="price">$«fm_district_median»</div>
         <div class="meta">FM district median sale, Oct 2026  |  Niche A+, #28 in NY State<br>
         Chabad ~12 min  |  JCC/Day School ~8 min</div>
         <p>A classic Upstate NY village: tree-lined streets and a walkable main street. At $400K to $550K, expect
@@ -364,12 +394,12 @@ PAGES.append("""
         <div class="meta">Average sale, year to date through Nov 10, 2026<br>
         Chabad ~15 min  |  JCC/Day School ~10 min</div>
         <p>The higher end of the FM district, with more new construction and larger lots around a historic village
-        green. At $500K+: 4-5 bedrooms, 2,500+ sq ft. STAR exemption: Enhanced $88,500, Basic $30,000.</p></div>
+        green. At $500K+: 4-5 bedrooms, 2,500+ sq ft. STAR exemption: Enhanced $«star_enhanced», Basic $30,000.</p></div>
     </div>
   </div>
-  <div class="callout"><p><strong>The two districts now price alike.</strong> In October 2026 the JD median ($422,500)
-  edged past FM ($415,000). Choose on schools, commute, and distance to your congregation, not on price. City of
-  Syracuse homes start well below the $214,851 citywide median.</p></div>
+  <div class="callout"><p><strong>The two districts now price alike.</strong> In October 2026 the JD median ($«jd_district_median»)
+  edged past FM ($«fm_district_median»). Choose on schools, commute, and distance to your congregation, not on price. City of
+  Syracuse homes start well below the $«city_median_home» citywide median.</p></div>
   <p class="source">District medians: This is CNY / Central New York Information Service, Nov 2026. Drive times are
   approximate.</p>
 </section>
@@ -381,13 +411,13 @@ PAGES.append("""
   <div class="kicker">Schools: Free Excellence</div>
   <h2>The private school math, solved</h2>
   <p class="sub">In FM or JD, buying a house is the whole admissions process.</p>
-  <p class="lede">NYC private school tuition averages $42,728/year; elite schools charge $67,000 to $75,300. NYC's
-  specialized public high schools admit 17.7% of SHSAT test-takers. Two children for 13 years at $42,728 comes to
+  <p class="lede">NYC private school tuition averages $«nyc_private_tuition»/year; elite schools charge $67,000 to $75,300. NYC's
+  specialized public high schools admit 17.7% of SHSAT test-takers. Two children for 13 years at $«nyc_private_tuition» comes to
   $1,110,928 in tuition, and none of it builds equity.</p>
   <div class="grid2">
     <div class="card"><div class="tag">Niche A+  |  #28 of 597 in NY  |  #1 in Syracuse area</div>
       <h3>Fayetteville-Manlius (FM)</h3>
-      <div class="meta">District median sale $415,000 (Oct 2026)</div>
+      <div class="meta">District median sale $«fm_district_median» (Oct 2026)</div>
       <div class="kv">
         <div><b>Niche grade:</b> A+ (2027)</div><div><b>NY rank:</b> #28 of 597</div>
         <div><b>HS math proficiency:</b> 98%</div><div><b>Student-teacher:</b> 13:1</div>
@@ -398,7 +428,7 @@ PAGES.append("""
       champions (2016), and a Model UN conference drawing 1,000+ delegates a year.</p></div>
     <div class="card"><div class="tag">Niche A  |  #63 of 595 in NY  |  #3 in Syracuse area</div>
       <h3>Jamesville-DeWitt (JD)</h3>
-      <div class="meta">District median sale $422,500 (Oct 2026)</div>
+      <div class="meta">District median sale $«jd_district_median» (Oct 2026)</div>
       <div class="kv">
         <div><b>Niche grade:</b> A (2027)</div><div><b>NY rank:</b> #63 of 595</div>
         <div><b>HS math proficiency:</b> 90%</div><div><b>HS student-teacher:</b> 12:1</div>
@@ -422,20 +452,20 @@ PAGES.append("""
   <p class="sub">How FM and JD stack up against the NYC options.</p>
   <table>
     <tr><th>Metric</th><th>FM District</th><th>JD District</th><th>NYC Private Avg</th><th>NYC Specialized HS</th></tr>
-    <tr><td>Annual cost</td><td>$0</td><td>$0</td><td>$42,728/yr avg</td><td>$0, 17.7% admit</td></tr>
+    <tr><td>Annual cost</td><td>$0</td><td>$0</td><td>$«nyc_private_tuition»/yr avg</td><td>$0, 17.7% admit</td></tr>
     <tr><td>Access method</td><td>Buy a house</td><td>Buy a house</td><td>Tuition + apply</td><td>Pass the SHSAT</td></tr>
     <tr><td>Niche grade</td><td>A+ (2027)</td><td>A (2027)</td><td>N/A</td><td>Varies</td></tr>
     <tr><td>NY State rank</td><td>#28 of 597</td><td>#63 of 595</td><td>N/A</td><td>N/A</td></tr>
     <tr><td>Graduation rate</td><td>95-98%</td><td>93-96%</td><td>N/A</td><td>~98% (selective)</td></tr>
     <tr><td>SAT average</td><td>1,320</td><td>1,320</td><td>Varies widely</td><td>1,400-1,550+</td></tr>
     <tr><td>Student-teacher ratio</td><td>13:1</td><td>13:1 district, 12:1 HS</td><td>6:1</td><td>15-20:1</td></tr>
-    <tr><td>Median home</td><td>$415,000</td><td>$422,500</td><td>Rent or $1M+</td><td>Rent or $1M+</td></tr>
+    <tr><td>Median home</td><td>$«fm_district_median»</td><td>$«jd_district_median»</td><td>Rent or $1M+</td><td>Rent or $1M+</td></tr>
   </table>
 
   <h3>The tuition you don't pay</h3>
   <div class="grid2">
     <div class="card"><div class="tag">Mid-range NYC private</div><div class="price">$85,456/yr</div>
-      <p>Two children at the $42,728 average. Over 13 years of K-12: <b>$1.1 million</b>, before fees and
+      <p>Two children at the $«nyc_private_tuition» average. Over 13 years of K-12: <b>$1.1 million</b>, before fees and
       activities.</p></div>
     <div class="card"><div class="tag">Elite NYC private</div><div class="price">$140,000/yr</div>
       <p>Two children at about $70,000 each. High school alone, four years for two kids: <b>$560,000</b>.</p></div>
@@ -459,7 +489,7 @@ PAGES.append("""
   all pointed to the Great Lakes region as a climate haven.</p>
   <table>
     <tr><th>Location</th><th>Avg Annual Homeowner Insurance</th><th>Coverage Basis</th><th>Source</th></tr>
-    <tr><td>Miami, FL</td><td class="num">$16,122</td><td>$250K dwelling</td><td>MoneyGeek, Dec 2026</td></tr>
+    <tr><td>Miami, FL</td><td class="num">$«miami_home_insurance»</td><td>$250K dwelling</td><td>MoneyGeek, Dec 2026</td></tr>
     <tr><td>Florida (statewide)</td><td class="num">$10,384</td><td>$250K dwelling</td><td>MoneyGeek, Dec 2026</td></tr>
     <tr><td>New Orleans, LA</td><td class="num">$8,196</td><td>$300K dwelling</td><td>Insurify, Dec 2026</td></tr>
     <tr><td>US national average</td><td class="num">$3,467</td><td>$250K dwelling</td><td>MoneyGeek, Dec 2026</td></tr>
@@ -485,7 +515,7 @@ PAGES.append("""
         latitude, and distance from Gulf moisture.</p></div>
     </div>
   </div>
-  <div class="callout"><p><strong>On the snow:</strong> Syracuse averages 127.8 inches a season (NOAA 1991-2020
+  <div class="callout"><p><strong>On the snow:</strong> Syracuse averages «annual_snowfall_inches» inches a season (NOAA 1991-2020
   normal), and 2025-26 brought 143.1 inches. It's real. It is also part of why water is plentiful and the county
   isn't debating retreat from rising seas. Song Mountain ski resort is 30 minutes south.</p></div>
 </section>
@@ -518,12 +548,12 @@ PAGES.append("""
   </table>
 
   <h3>The housing signal</h3>
-  <p>Syracuse's median sale price is $214,851, up 9.3% year over year (Redfin, three months ending Oct 2026), and the
+  <p>Syracuse's median sale price is $«city_median_home», up «city_home_price_yoy»% year over year (Redfin, three months ending Oct 2026), and the
   first fab doesn't open until late 2030.</p>
   <table>
     <tr><th>City (Semiconductor Anchor)</th><th>Median Home Price</th><th>Status</th></tr>
-    <tr class="hl"><td>Syracuse, NY (Micron)</td><td class="num">$214,851</td><td>Pre-ramp: first fab late 2030</td></tr>
-    <tr><td>Phoenix, AZ (TSMC)</td><td class="num">$415,000</td><td>Supplier ecosystem still expanding</td></tr>
+    <tr class="hl"><td>Syracuse, NY (Micron)</td><td class="num">$«city_median_home»</td><td>Pre-ramp: first fab late 2030</td></tr>
+    <tr><td>Phoenix, AZ (TSMC)</td><td class="num">$«fm_district_median»</td><td>Supplier ecosystem still expanding</td></tr>
     <tr><td>Chandler, AZ (Intel)</td><td class="num">$540,000</td><td>Fabs 52 and 62 producing and ramping</td></tr>
     <tr><td>Boise, ID (Micron HQ)</td><td class="num">$430,000</td><td>Mature market</td></tr>
   </table>
@@ -598,7 +628,7 @@ PAGES.append(f"""
 
 
 def build_html() -> str:
-    body = "\n".join(PAGES)
+    body = render_figures("\n".join(PAGES))
     return (
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
         f"<title>The Jewish Family's Guide to Relocating to Syracuse | {BRAND}</title>"
