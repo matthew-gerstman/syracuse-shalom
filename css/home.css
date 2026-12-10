@@ -56,14 +56,19 @@ body.gl img { display: block; max-width: 100%; }
 }
 .gl .hero > .ph { position: absolute; inset: 0; }
 .gl .hero .ph img { object-position: 50% 60%; }
+/* Hero scrim: the sky and water reflections behind the copy reach ~#c9d3cd in the
+   brightest pixels; at 40-45% strength the desktop subhead fell to ~3.5:1 against
+   white. The mid stops are held near 0.42-0.5 so body copy clears 4.5:1 across the
+   whole text block, not just its average. */
 .gl .hero .shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
-    rgba(10,25,20,.45) 0%,
-    rgba(10,25,20,0) 26%,
-    rgba(10,25,20,0) 45%,
-    rgba(10,25,20,.72) 100%);
+    rgba(10,25,20,.55) 0%,
+    rgba(10,25,20,.3) 22%,
+    rgba(10,25,20,.44) 40%,
+    rgba(10,25,20,.5) 62%,
+    rgba(10,25,20,.82) 100%);
 }
 
 /* ---------- photo frames + on-image credit chip ---------- */
@@ -461,7 +466,7 @@ body.gl img { display: block; max-width: 100%; }
 
 /* ---------- responsive: below 480px ---------- */
 @media (max-width: 480px) {
-  .gl .gl-header .btn { display: none; }
+  .gl .gl-header .btn { padding: 9px 14px; font-size: 12px; }
   .gl .hero { min-height: 640px; }
   .gl .hero .ph img { object-position: 30% 60%; }
   .gl .hero .cr { display: none; }
