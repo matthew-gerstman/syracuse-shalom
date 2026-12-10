@@ -1,0 +1,117 @@
+{
+  "_note": [
+    "Prose for index.html. Figures the guide also states come from",
+    "tools/tokens.json via the `fig` filter; only homepage-specific wording",
+    "lives here. The homepage is the Green Lakes page, so it has its own layout."
+  ],
+  "hero": {
+    "image": "assets/img/round-lake-green-lakes.jpg",
+    "imageWidth": "1900",
+    "imageHeight": "1068",
+    "imageAlt": "Round Lake at Green Lakes State Park, still water reflecting a wooded hillside",
+    "credit": "Round Lake, Green Lakes State Park, Manlius · DASonnenfeld · CC BY-SA 4.0",
+    "heading": "The kind of place you can <i>raise a family in.</i>",
+    "sub": "Tree-lined streets, four seasons, and a vibrant Jewish community since 1839.",
+    "primaryCta": "Get the free family guide",
+    "secondaryCta": "Plan a weekend visit"
+  },
+  "breath": "Take your time. Start with a single Shabbat weekend, <span>and a long walk around the block afterward.</span>",
+  "stats": [
+    {
+      "number": "$215K",
+      "label": "Median Syracuse home, compared with $730K in the NYC metro",
+      "source": "Redfin & Zillow, Oct 2026"
+    },
+    {
+      "number": "1839",
+      "label": "Temple Concord founded, nine months before Syracuse became a city"
+    },
+    {
+      "number": "A+",
+      "label": "Fayetteville-Manlius schools, ranked #28 in New York State",
+      "source": "Niche, 2027"
+    },
+    {
+      "number": "6",
+      "label": "Synagogues, from Reform to Chabad, plus a JCC, day school and mikvah"
+    }
+  ],
+  "seasons": {
+    "eyebrow": "Every season",
+    "heading": "Room to breathe, all year.",
+    "lede": "Big maples on the side streets, parks a few minutes from home, and winters that make the spring feel earned. Space is the thing families notice first.",
+    "figures": [
+      {
+        "class": "a",
+        "image": "assets/img/green-street-autumn.jpg",
+        "width": "800",
+        "height": "1062",
+        "alt": "A bare tree and red autumn foliage on Green Street in Syracuse",
+        "credit": "Michael Scialdone · CC BY 2.0",
+        "caption": "Late autumn on Green Street, Syracuse."
+      },
+      {
+        "class": "b",
+        "image": "assets/img/thornden-park-lily-pond.jpg",
+        "width": "1000",
+        "height": "562",
+        "alt": "Lily pond with stone edging and summer greenery in Thornden Park",
+        "credit": "DASonnenfeld · CC BY-SA 4.0",
+        "caption": "The lily pond in Thornden Park, July."
+      }
+    ]
+  },
+  "community": {
+    "eyebrow": "Jewish community",
+    "heading": "Six synagogues. One community that knows each other.",
+    "lede": "The community is large enough to sustain every institution a family needs, and small enough that people notice when someone new walks in.",
+    "institutions": [
+      { "name": "Temple Concord", "detail": "Reform · founded 1839" },
+      { "name": "Beth Sholom-Chevra Shas", "detail": "Conservative · egalitarian" },
+      { "name": "Temple Adath Yeshurun", "detail": "Conservative · daily morning services" },
+      { "name": "Sha'arei Torah", "detail": "Modern Orthodox · daily minyan" },
+      { "name": "Chabad of CNY & Chabad at SU", "detail": "Open-door Shabbat, no membership needed" },
+      { "name": "JCC & Hebrew Day School", "detail": "One campus in DeWitt, beside the Federation (since 1918)" }
+    ],
+    "figure": {
+      "image": "assets/img/temple-concord-sanctuary.jpg",
+      "width": "1100",
+      "height": "733",
+      "alt": "Sanctuary of Temple Society of Concord with wooden pews, ark and organ pipes",
+      "credit": "Noahedits · CC BY-SA 4.0",
+      "caption": "The sanctuary of Temple Society of Concord's historic Madison Street building, 2019. The congregation moved to DeWitt in 2024."
+    },
+    "photoNeeded": {
+      "title": "Photo needed",
+      "body": "Families walking to shul together on a Saturday morning in DeWitt, shot from behind or at a distance, with permission."
+    }
+  },
+  "quote": {
+    "text": "\"We thought we'd be giving up Jewish life when we left Brooklyn. Instead we found ourselves at a Shabbat table with 20 families within the first month. The community here actually wanted us.\"",
+    "name": "Sarah & David R.",
+    "from": "Moved from Park Slope, Brooklyn → DeWitt, NY"
+  },
+  "band": {
+    "image": "assets/img/westcott-shade-trees.jpg",
+    "width": "1000",
+    "height": "665",
+    "alt": "Tall old shade trees over a lawn and footpath in the Westcott neighborhood",
+    "credit": "Westcott, Syracuse · Idawriter · CC BY-SA 3.0"
+  },
+  "guide": {
+    "eyebrow": "Free download",
+    "heading": "The Jewish Family's Guide to Syracuse",
+    "lede": "Read it on a quiet evening. Everything we would tell a friend who asked.",
+    "bullets": [
+      "Neighborhoods near each synagogue",
+      "School districts, explained plainly",
+      "Your city vs. Syracuse, cost by cost",
+      "A 48-hour Shabbat visit itinerary"
+    ],
+    "button": "Send me the guide",
+    "note": "No spam. Unsubscribe anytime.",
+    "visitHeading": "Or come see it in person.",
+    "visitBody": "Friday night Shabbat dinner, a Saturday morning walk, a few homes on Sunday. We'll plan the weekend around you.",
+    "visitButton": "Plan a weekend visit"
+  }
+}

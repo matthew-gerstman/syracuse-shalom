@@ -572,3 +572,26 @@
   gap: 16px;
   margin-bottom: 20px;
 }
+
+/* The kosher sub-heading on community.html: a label that sits mid-column. */
+.label-block {
+  display: block;
+  margin-top: 32px;
+}
+
+.kosher-body {
+  margin-top: 12px;
+}
+
+/* The "Orthodox in Syracuse Resource" button on community.html. */
+.osyr-link {
+  margin-top: 20px;
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+/* 4x: the three-up fact row inside a neighborhood card. The gap and bottom
+   margin come from .grid-3 itself, so this only exists to name the intent. */
+.fact-row {
+  margin-bottom: 20px;
+}

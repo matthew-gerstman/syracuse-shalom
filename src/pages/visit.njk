@@ -1,0 +1,102 @@
+---
+layout: layouts/base.njk
+title: "Plan Your Weekend Visit — Shalom Syracuse"
+description: "Shabbat at Chabad Friday night. Open houses Saturday. Dinner with a family who moved from Brooklyn. Brunch and debrief Sunday. Book your curated 48-hour visit."
+ogTitle: "Plan a 48-Hour Visit to Syracuse — Shalom Syracuse"
+fonts: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+pageKey: visit
+footer:
+  tagline: short
+  legal: realestate
+modal:
+  subtitle: short
+---
+{% from "macros.njk" import sectionHeader, ctaBand, pageHero %}
+
+{# The visit form's own success handler lives with the page's script at the end,
+   as it did before. It is page-specific behaviour, not a shared concern. #}
+{{ pageHero(prose[pageKey].label, prose[pageKey].heading, prose[pageKey].intro) }}
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2 split-wide">
+      <div>
+        <span class="label">{{ prose[pageKey].itinerary.label }}</span>
+        <h2 class="heading-md heading-navy-32">{{ prose[pageKey].itinerary.heading }}</h2>
+        <div class="itinerary-list">
+          {%- for step in prose[pageKey].itinerary.steps %}
+          <div class="{{ 'timeline-step-last' if step.last else 'timeline-step' }}">
+            <div class="{{ 'timeline-dot timeline-dot-navy' if step.last else 'timeline-dot' }}"></div>
+            <div>
+              <div class="mini-label-gold">{{ step.when }}</div>
+              <div class="card-lead-tight">{{ step.title }}</div>
+              <p class="text-body-tight">{{ step.body }}</p>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+      <div>
+        <span class="label">{{ prose[pageKey].book.label }}</span>
+        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].book.heading }}</h2>
+        <p class="text-body-28">{{ prose[pageKey].book.intro }}</p>
+        <div class="card card-body card-cream">
+          <form onsubmit="submitVisitForm(event)">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" name="name" type="text" placeholder="First and last name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input" name="email" type="email" placeholder="you@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Where are you moving from?</label>
+              <input class="form-input" name="origin" type="text" placeholder="Brooklyn, NY / Boston, MA / etc.">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ prose[pageKey].book.budgetLabel }}</label>
+              <select class="form-input" name="budget">
+                <option value="">Select a range</option>
+                {%- for budget in prose[pageKey].book.budgets %}
+                <option>{{ budget }}</option>
+                {%- endfor %}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred visit weekend</label>
+              <input class="form-input" name="date" type="text" placeholder="e.g. mid-August, early September">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">{{ prose[pageKey].book.button }}</button>
+          </form>
+        </div>
+        <div class="info-box info-box-20">{{ prose[pageKey].book.infoBox }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    {{ sectionHeader(prose[pageKey].whileHere.label, prose[pageKey].whileHere.heading) }}
+    <div class="grid-3">
+      {%- for card in prose[pageKey].whileHere.cards %}
+      <div class="card card-body">
+        <div class="card-icon">{{ card.icon }}</div>
+        <div class="card-lead">{{ card.title }}</div>
+        <p class="text-body-tight">{{ card.body }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{{ ctaBand(prose[pageKey].cta.heading, prose[pageKey].cta.subtitle, prose[pageKey].cta.button) }}
+
+<script>
+function submitVisitForm(e) {
+  e.preventDefault();
+  const form = e.target;
+  form.closest('.card').innerHTML = '<div class="success-state"><div class="success-icon">🏡</div><div class="success-title">Your visit request is in!</div><p class="success-text">We will be in touch within 24 hours to confirm your weekend and start building the itinerary around your priorities.</p></div>';
+}
+</script>

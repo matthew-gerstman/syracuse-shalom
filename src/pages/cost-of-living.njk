@@ -1,0 +1,76 @@
+---
+layout: layouts/base.njk
+title: "Cost of Living — Shalom Syracuse"
+description: "Buying a home in Syracuse costs 10% less per month than renting. The median home is $215K. A $150K salary buys $258K of NYC purchasing power. See the numbers."
+ogTitle: "Cost of Living in Syracuse vs NYC, Boston, DC — Shalom Syracuse"
+fonts: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+pageKey: cost-of-living
+footer:
+  tagline: long
+  legal: services
+modal:
+  subtitle: complete
+---
+{% from "macros.njk" import sectionHeader, table, ctaBand, pageHero %}
+
+{{ pageHero(prose[pageKey].label, prose[pageKey].heading, prose[pageKey].intro) }}
+
+<section class="section">
+  <div class="container">
+    <div class="facts-strip flow-64">
+      {%- for item in prose[pageKey].facts %}
+      <div class="fact-item"><div class="fact-number">{{ item.number }}</div><div class="fact-label">{{ item.label }}</div></div>
+      {%- endfor %}
+    </div>
+
+    {{ sectionHeader(prose[pageKey].calculator.label, prose[pageKey].calculator.heading, prose[pageKey].calculator.subheading) }}
+    <div class="calculator calculator-narrow">
+      <div class="calc-grid">
+        <div>
+          <label class="calc-label" for="calc-city">Your current city</label>
+          <select class="calc-select" id="calc-city" onchange="updateCalculator()">
+            {%- for city in prose[pageKey].calculator.cities %}
+            <option value="{{ city.value }}">{{ city.label }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="calc-label" for="calc-income">Household income</label>
+          <input class="calc-input-field" id="calc-income" type="number" value="{{ prose[pageKey].calculator.defaultIncome }}" step="10000" min="50000" max="500000" onchange="updateCalculator()" oninput="updateCalculator()">
+        </div>
+      </div>
+      <div class="calc-result" id="calc-result">
+        <div class="calc-result-number">{{ prose[pageKey].calculator.resultNumber }}</div>
+        <div class="calc-result-label">{{ prose[pageKey].calculator.resultLabel }}</div>
+        <div class="calc-result-detail">{{ prose[pageKey].calculator.resultDetail }}</div>
+      </div>
+      <p class="text-note-center-16">{{ prose[pageKey].calculator.note }}</p>
+    </div>
+
+    {{ sectionHeader(prose[pageKey].homePrices.label, prose[pageKey].homePrices.heading) }}
+    <div class="flow-48">
+      {{ table(prose[pageKey].homePrices.head, prose[pageKey].homePrices.rows) }}
+    </div>
+
+    <div class="grid-2 split-wide-tight flow-64">
+      {%- for district in prose[pageKey].districts %}
+      <div class="card card-body">
+        <h3 class="card-heading-serif">{{ district.title }}</h3>
+        <div class="card-price-lg">{{ district.price }}</div>
+        <p class="text-body-sm">{{ district.body }}</p>
+        <div class="info-box info-box-16">{{ district.infoBox }}</div>
+      </div>
+      {%- endfor %}
+    </div>
+
+    <div class="section-header">
+      <span class="label">{{ prose[pageKey].star.label }}</span>
+      <h2 class="heading-md heading-navy">{{ prose[pageKey].star.heading }}</h2>
+    </div>
+    <p class="text-body-wide">{{ prose[pageKey].star.body }}</p>
+    {{ table(prose[pageKey].star.head, prose[pageKey].star.rows) }}
+    <p class="text-note-center">{{ prose[pageKey].star.note }}</p>
+  </div>
+</section>
+
+{{ ctaBand(prose[pageKey].cta.heading, prose[pageKey].cta.subtitle, prose[pageKey].cta.button) }}

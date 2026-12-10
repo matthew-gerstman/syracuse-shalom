@@ -18,7 +18,7 @@
         <h4>{{ column.heading }}</h4>
         <ul>
           {%- for link in column.links %}
-          {%- if link.href startsWith "http" %}
+          {%- if "http" in link.href %}
           <li><a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>
           {%- else %}
           <li><a href="{{ link.href }}">{{ link.label }}</a></li>

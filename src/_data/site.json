@@ -161,7 +161,12 @@
     },
     "modal": {
       "short": "The Jewish Family's Guide to Relocating to Syracuse — neighborhoods, community map, cost comparison, and more.",
-      "complete": "The Jewish Family's Complete Guide to Relocating to Syracuse — neighborhoods, community map, cost comparison, and more."
+      "complete": "The Jewish Family's Complete Guide to Relocating to Syracuse — neighborhoods, community map, cost comparison, and more.",
+      "completeHome": "The Jewish Family's Complete Guide to Relocating to Syracuse — neighborhoods, schools, community map, cost comparison, and more."
+    },
+    "modalNote": {
+      "short": "No spam. Unsubscribe anytime.",
+      "home": "No spam. Unsubscribe anytime. Your email goes directly to a local Syracuse agent."
     }
   },
 

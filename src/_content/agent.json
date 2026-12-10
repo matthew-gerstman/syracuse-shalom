@@ -1,0 +1,46 @@
+{
+  "_note": "Prose for agent.html. Placeholders for the agent's name, photo and contact details stay as-is — filling them is the owner's task, not this build's.",
+  "label": "Your Syracuse Real Estate Connection",
+  "labelText": "Your Syracuse Real Estate Connection",
+  "heading": "Not just a realtor.<br>A neighbor who knows.",
+  "intro": "Relocating is not the same as buying locally. You need someone who can tell you the difference between the JD and FM districts, point out which streets are within walking distance of Chabad, and explain why the Micron appreciation is already visible in Clay-adjacent neighborhoods but not yet in others.",
+  "photoPlaceholder": "👤",
+  "photoText": "[Agent Photo Here]",
+  "agentName": "[Your Agent's Name]",
+  "agentLicence": "Licensed NYS Real Estate Agent · [Brokerage Name]",
+  "bio": [
+    "[Two paragraphs about your wife — her background, how long she's been in Syracuse, what she knows about the Jewish community, why relocation buyers specifically benefit from working with her. Be specific and personal. This is the most important conversion element on the site.]",
+    "We moved here [timeframe] from [city]. We know exactly what questions you're asking — because we asked them too. The Chabad is active. The JCC is genuinely good. The schools are real. The math works. We can show you all of it."
+  ],
+  "phone": { "href": "tel:+1-000-000-0000", "label": "[Phone Number]" },
+  "email": { "href": "mailto:agent@example.com", "label": "[Email Address]" },
+  "guide": {
+    "label": "Get the Free Guide",
+    "heading": "Start here. We'll take it from there.",
+    "intro": "The Jewish Family's Guide to Relocating to Syracuse gives you everything you need to have an informed first conversation — neighborhoods, schools, community map, cost comparison. Fill this out and you'll receive it within minutes.",
+    "timings": ["Within 3 months", "3–6 months", "6–12 months", "1–2 years", "Just exploring"],
+    "button": "Send Me the Guide + Connect →",
+    "note": "You'll receive the guide by email. We typically follow up with a personal note the same day."
+  },
+  "why": {
+    "label": "Why Work With a Local Specialist",
+    "heading": "Relocation is different from buying locally.",
+    "cards": [
+      {
+        "icon": "🗺️",
+        "title": "School Zone Expertise",
+        "body": "Not all streets in a neighborhood feed into the same school district. A local agent knows exactly which side of the road puts your kids in FM vs. JD. The two districts now price within about 2% of each other (Oct 2026 medians), so the choice comes down to schools, commute, and congregation."
+      },
+      {
+        "icon": "✡️",
+        "title": "Jewish Community Geography",
+        "body": "Which neighborhoods are within walking distance of Sha'arei Torah for Shabbos? Which streets put you closest to Chabad? Which areas are near the JCC and day school campus? These questions don't appear on Zillow."
+      },
+      {
+        "icon": "⚡",
+        "title": "Micron Market Intelligence",
+        "body": "Which neighborhoods are seeing the most Micron-driven appreciation? What's actually available for under $400K within 20 minutes of the campus? Real-time market data matters when homes sell in a median 23 days (HousingGauge, Dec 2026)."
+      }
+    ]
+  }
+}

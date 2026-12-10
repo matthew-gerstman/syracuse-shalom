@@ -1,0 +1,88 @@
+---
+layout: layouts/base.njk
+title: "Meet Your Agent — Shalom Syracuse"
+description: "Download the complete relocation guide: neighborhood maps, school zones, cost comparison, Jewish community contacts, and a 48-hour visit itinerary. Free."
+ogTitle: "Get the Free Jewish Family's Guide to Syracuse — Shalom Syracuse"
+fonts: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+pageKey: agent
+footer:
+  tagline: short
+  legal: realestate
+modal:
+  subtitle: short
+---
+{% from "macros.njk" import sectionHeader, pageHero %}
+
+{{ pageHero(prose[pageKey].label, prose[pageKey].heading, prose[pageKey].intro) }}
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2 split-wide">
+      <div>
+        <div class="photo-placeholder">
+          <div class="photo-placeholder-inner">
+            <div class="photo-placeholder-icon">{{ prose[pageKey].photoPlaceholder }}</div>
+            <div class="photo-placeholder-text">{{ prose[pageKey].photoText }}</div>
+          </div>
+        </div>
+        <h2 class="agent-name">{{ prose[pageKey].agentName }}</h2>
+        <div class="agent-licence">{{ prose[pageKey].agentLicence }}</div>
+        {%- for paragraph in prose[pageKey].bio %}
+        <p class="text-body">{{ paragraph }}</p>
+        {%- endfor %}
+        <div class="stack-12">
+          <a href="{{ prose[pageKey].phone.href }}" class="btn btn-navy btn-block">{{ prose[pageKey].phone.label }}</a>
+          <a href="{{ prose[pageKey].email.href }}" class="btn btn-outline-navy agent-email">{{ prose[pageKey].email.label }}</a>
+        </div>
+      </div>
+      <div>
+        <span class="label">{{ prose[pageKey].guide.label }}</span>
+        <h2 class="heading-md heading-navy-8">{{ prose[pageKey].guide.heading }}</h2>
+        <p class="text-body-28">{{ prose[pageKey].guide.intro }}</p>
+        <div class="card card-body">
+          <div class="modal-form-wrap">
+            <form onsubmit="submitAgentForm(event)">
+              <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" name="name" type="text" placeholder="First and last name" required></div>
+              <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" name="email" type="email" placeholder="you@email.com" required></div>
+              <div class="form-group"><label class="form-label">Phone (optional — for faster response)</label><input class="form-input" name="phone" type="tel" placeholder="(555) 555-5555"></div>
+              <div class="form-group">
+                <label class="form-label">When are you thinking of moving?</label>
+                <select class="form-input" name="timing">
+                  <option value="">Select a timeframe</option>
+                  {%- for timing in prose[pageKey].guide.timings %}
+                  <option>{{ timing }}</option>
+                  {%- endfor %}
+                </select>
+              </div>
+              <div class="form-group"><label class="form-label">Anything specific you want to know? (optional)</label><textarea class="form-input form-textarea" name="message" rows="3" placeholder="School districts, walking distance to synagogue, Micron area, etc."></textarea></div>
+              <button type="submit" class="btn btn-primary btn-block-lg">{{ prose[pageKey].guide.button }}</button>
+              <p class="form-note">{{ prose[pageKey].guide.note }}</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    {{ sectionHeader(prose[pageKey].why.label, prose[pageKey].why.heading) }}
+    <div class="grid-3">
+      {%- for card in prose[pageKey].why.cards %}
+      <div class="card card-body">
+        <div class="card-icon">{{ card.icon }}</div>
+        <div class="card-lead">{{ card.title }}</div>
+        <p class="text-body-tight">{{ card.body }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+function submitAgentForm(e) {
+  e.preventDefault();
+  e.target.closest('.card').innerHTML = '<div class="success-state success-state-padded"><div class="success-icon">📬</div><div class="success-title">You are all set!</div><p class="success-text">Check your inbox for the guide. We will follow up personally — usually within a few hours.</p></div>';
+}
+</script>

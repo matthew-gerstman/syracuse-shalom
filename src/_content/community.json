@@ -1,0 +1,121 @@
+{
+  "_note": "Prose for community.html. The template arranges this; it holds no copy.",
+  "label": "Jewish Life in Syracuse, NY",
+  "heading": "Older than the city itself.",
+  "intro": "Temple Concord was founded on September 1, 1839 — nine months before Syracuse was officially chartered. The 9th-oldest Jewish congregation in the United States. The community has been here for 187 years, and it's waiting for you.",
+  "facts": [
+    { "number": "1839", "label": "Year the Jewish community was founded — before the city" },
+    { "number": "6", "label": "Synagogues across all denominations" },
+    { "number": "8,000–12,000", "label": "Jewish residents in the greater Syracuse area" }
+  ],
+  "directory": {
+    "label": "Synagogue Directory",
+    "heading": "Every denomination. Every background.",
+    "subheading": "From Chabad to Reform, daily Orthodox minyan to egalitarian Conservative — Syracuse has a congregation for you.",
+    "head": ["Congregation", "Denomination", "Notable Features", "Website"],
+    "rows": [
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "<strong>Temple Concord</strong>" },
+          { "text": "Reform" },
+          { "text": "Founded 1839. 9th oldest in the US. Now in DeWitt. Epstein School, choir." },
+          { "text": "<a href=\"https://templeconcord.org\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">templeconcord.org</a>" }
+        ]
+      },
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "<strong>Beth Sholom-Chevra Shas</strong>" },
+          { "text": "Conservative / Egalitarian" },
+          { "text": "\"One big family.\" Joint Community Hebrew School. Sunday services with TAY." },
+          { "text": "<a href=\"https://cbscs.org\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">cbscs.org</a>" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "<strong>Temple Adath Yeshurun</strong>" },
+          { "text": "Conservative" },
+          { "text": "Daily morning services with hybrid access. Kabbalat Shabbat and Shabbat morning. Joint programs with CBS-CS." },
+          { "text": "<a href=\"https://adath.org\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">adath.org</a>" }
+        ]
+      },
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "<strong>Sha'arei Torah</strong>" },
+          { "text": "Modern Orthodox" },
+          { "text": "<strong>Daily minyan</strong> (morning & evening). Rabbi Evan Shore. NCSY youth group." },
+          { "text": "<a href=\"https://stocsyracuse.org\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">stocsyracuse.org</a>" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "<strong>Chabad-Lubavitch CNY</strong>" },
+          { "text": "Chabad" },
+          { "text": "Open-door Shabbat. Tzivos Hashem children's program. 113 Berkeley Drive." },
+          { "text": "<a href=\"https://chabadsyracuse.com\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">chabadsyracuse.com</a>" }
+        ]
+      },
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "<strong>Chabad at SU</strong>" },
+          { "text": "Chabad (campus)" },
+          { "text": "Weekly Shabbat. Challah baking Thursdays. Parsha & Pizza Wednesdays." },
+          { "text": "<a href=\"https://chabadsu.com\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">chabadsu.com</a>" }
+        ]
+      }
+    ]
+  },
+  "jcc": {
+    "label": "Sam Pomeranz JCC",
+    "heading": "Your community center, day one.",
+    "paragraphs": [
+      "The JCC at 5655 Thompson Road in DeWitt — on the same campus as the Hebrew Day School and Federation — is fully open to the entire community. No synagogue membership required to join.",
+      "Facilities include a collegiate-size basketball court, two heated outdoor pools, a 1,100 sq ft dance studio, full weight room, and 50+ weekly group fitness classes. Early childhood program (6 weeks through pre-K) has capacity for 165 children.",
+      "The JCC is the fastest way to start meeting the community. Show up on a Tuesday afternoon. You'll know people within a week."
+    ],
+    "infoBox": "The JCC membership doubles as your gym, your kids' after-school program, and your first social network in a new city — all in one building, all Jewish-adjacent."
+  },
+  "daySchool": {
+    "label": "Syracuse Hebrew Day School",
+    "heading": "Jewish education, K–6.",
+    "paragraphs": [
+      "The Hebrew Day School sits on the same campus as the JCC and Federation. Approximately 45 students (2026–27), with very small classes. Rabbi Evan Shore (also Sha'arei Torah's rabbi) teaches Talmud, Halachah, and Hebrew.",
+      "The Federation granted $121,892 to the day school in FY2024 — reflecting the community's commitment to sustaining Jewish day school education in Syracuse."
+    ],
+    "kosherLabel": "The Kosher Situation (Honest)",
+    "kosherBody": "One long-established public kosher restaurant: the Gerber Bistro at Menorah Park (breakfast and lunch, open to all, under the Vaad Ha'ir). It is still listed in the community kosher directory; call ahead to confirm current hours. Wegmans, Price Chopper, Price Rite, and Trader Joe's carry wide kosher selections. The Vaad Ha'ir provides local supervision. As Rabbi Rapoport told Spectrum News in 2023: \"Eating out in Syracuse is very difficult.\" We're not going to pretend otherwise. Families who primarily cook at home find it workable. Families who eat out frequently will feel the gap.",
+    "kosherLink": { "href": "https://www.osyr.org", "label": "Orthodox in Syracuse Resource →" }
+  },
+  "university": {
+    "label": "Syracuse University · #5 Nationally",
+    "heading": "2,500 Jewish students.<br>10 minutes from downtown.",
+    "subheading": "Syracuse University ranks #5 nationally for Jewish student population — 2,500 undergraduates, 16.2% of the student body (Hillel International). That pipeline keeps young Jewish adults in the Syracuse area and sustains cultural and social programming year-round.",
+    "cards": [
+      {
+        "icon": "🎓",
+        "title": "Winnick Hillel Center",
+        "body": "Weekly Shabbat services and free kosher dinners. Birthright Israel. Jewish Learning Fellowships. Passover Seder in the Dome."
+      },
+      {
+        "icon": "🍕",
+        "title": "Chabad at SU",
+        "body": "Rabbi Mendy and Lakey Rapoport. Parsha & Pizza Wednesdays. Thursday challah baking. Weekly Shabbat programming throughout the school year."
+      },
+      {
+        "icon": "🏡",
+        "title": "Moishe Pod Syracuse",
+        "body": "Moishe House-affiliated young adult programming for Jews in their 20s and 30s. Your entry point to social community before you join a synagogue."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Your first week in the community.",
+    "subtitle": "Subscribe to the Jewish Observer. Call the Federation. Attend a Shabbat service at any congregation — they're all welcoming. Show up at the JCC. Four steps. One month. You'll know people.",
+    "button": "Get the Full Community Guide →"
+  }
+}
