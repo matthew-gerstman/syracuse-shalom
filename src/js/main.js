@@ -69,7 +69,7 @@ async function submitLeadForm(e) {
       <div class="success-icon">📬</div>
       <div class="success-title">Your guide is on its way!</div>
       <p class="success-text">Check your inbox for <strong>${data.email}</strong>. Click below to download immediately.</p>
-      <a href="jewish-family-guide-to-syracuse.pdf" download class="btn btn-navy" style="margin-top:20px;display:inline-flex;justify-content:center;text-decoration:none;">
+      <a href="jewish-family-guide-to-syracuse.pdf" download class="btn btn-primary" style="margin-top:20px;display:inline-flex;justify-content:center;text-decoration:none;">
         📄 Download Now
       </a>
     </div>

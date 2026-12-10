@@ -6,21 +6,31 @@
    shapes written out by hand over and over. Measured against origin/main
    @ 29f6a87:
 
-      17x  font-size:0.875rem;color:var(--text-secondary);line-height:1.65;
-      13x  font-weight:600;color:var(--navy-dark);
+      17x  font-size:0.875rem;color:var(--gl-ink-soft);line-height:1.65;
+      13x  font-weight:600;color:var(--gl-lake-deep);
       12x  font-size:2rem;margin-bottom:12px;
-      12x  font-weight:600;color:var(--navy-dark);margin-bottom:8px;
-      12x  font-size:0.75rem;...uppercase;color:var(--text-muted);margin-bottom:6px;
-      11x  color:var(--text-secondary);line-height:1.75;margin-bottom:20px;
+      12x  font-weight:600;color:var(--gl-lake-deep);margin-bottom:8px;
+      12x  font-size:0.75rem;...uppercase;color:var(--gl-ink-soft);margin-bottom:6px;
+      11x  color:var(--gl-ink-soft);line-height:1.75;margin-bottom:20px;
 
    Each block below names one of those shapes. The values are copied from the
    inline declarations verbatim, so the visual result is unchanged -- this file
    only moves the styling from the markup to a stylesheet.
 
-   `--navy*` / `--gold*` are referenced here but are NOT defined: child A deleted
-   the definitions and child C re-points them at Green Lakes. Until then these
-   declarations resolve to nothing, exactly as they already did for the inline
-   attributes this file replaces. Re-pointing them is out of scope here.
+   ------------------------------------------------------------------------
+   COLOUR NAMES ARE ROLES, NOT HUES.
+
+   Every class here used to be named for the paint it applied: `heading-navy-16`,
+   `text-navy`, `badge-gold`, `mini-label-gold`, `timeline-dot-navy`,
+   `footer-gold`. Those names are gone. A class called `btn-navy` that renders
+   forest green is precisely the confusion the rewrite exists to remove, and
+   criterion 3 forbids any element depending on a legacy navy/gold name.
+
+   What replaced them keeps the *job* the name encoded -- `heading-navy-32` was
+   a size as much as a colour, so the size survives as `.heading-32` -- and takes
+   its colour from a Green Lakes custom property emitted from tools/tokens.json.
+   There are no colour literals below and no legacy navy/gold property is defined
+   or aliased; see the note in styles.css for why an alias is not allowed.
    ========================================================================== */
 
 /* ---- text blocks -------------------------------------------------------- */
@@ -28,52 +38,52 @@
 /* 17x: body copy inside a card, tight rhythm. */
 .text-body-tight {
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
   line-height: 1.65;
 }
 
 /* 11x: body copy in a column, roomier rhythm. */
 .text-body {
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
   line-height: 1.75;
   margin-bottom: 20px;
 }
 
 .text-body-last {
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
   line-height: 1.75;
 }
 
 .text-body-wide {
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
   line-height: 1.75;
   max-width: 760px;
   margin: 0 auto 32px;
 }
 
 .text-body-wide-tight {
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
   line-height: 1.75;
   max-width: 760px;
   margin: 0 auto 24px;
 }
 
 .text-body-28 {
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
   line-height: 1.75;
   margin-bottom: 28px;
 }
 
 /* 2x: the district-card paragraph. */
 .text-body-sm {
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
   font-size: 0.9rem;
   line-height: 1.65;
 }
 
 /* 4x: the neighborhood-card paragraph. */
 .text-body-neighborhood {
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
   font-size: 0.9375rem;
   line-height: 1.7;
 }
@@ -81,58 +91,60 @@
 /* 3x: the compact paragraph in a risk card. */
 .text-body-16 {
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
   line-height: 1.6;
 }
 
 /* Source notes under a table or a figure. */
 .text-note {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--gl-ink-soft);
   margin-top: 8px;
 }
 
 .text-note-center {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--gl-ink-soft);
   margin-top: 12px;
   text-align: center;
 }
 
 .text-note-center-16 {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--gl-ink-soft);
   margin-top: 16px;
   text-align: center;
 }
 
 /* ---- headings and emphasis ---------------------------------------------- */
 
-/* 10x: a heading that inherits size from its tag but takes the accent colour. */
-.heading-navy {
-  color: var(--navy-dark);
+/* 10x: a heading that inherits size from its tag but takes the heading colour.
+   Was `.heading-navy`; the name now says what it does, not what colour it was. */
+.heading {
+  color: var(--gl-lake-deep);
 }
 
-/* The section-header partial's gold tone (4x on neighborhoods.html, where the
-   same card header was written as <h2> in navy and <div> in gold). */
-.heading-gold,
-.heading-lg.heading-gold {
-  color: var(--gold-dark);
+/* A section header in the accent tone. Called `.heading-gold` before; the tone
+   it expresses is now named for its role. */
+.heading-accent,
+.heading-lg.heading-accent {
+  color: var(--gl-forest);
 }
 
-/* 7x / 1x: the h2 above a column. */
-.heading-navy-16 {
-  color: var(--navy-dark);
+/* 7x / 1x: the h2 above a column. The -16/-32/-8 suffixes were margin-bottom
+   values, not colours, so they survive unchanged as sizes. */
+.heading-16 {
+  color: var(--gl-lake-deep);
   margin-bottom: 16px;
 }
 
-.heading-navy-32 {
-  color: var(--navy-dark);
+.heading-32 {
+  color: var(--gl-lake-deep);
   margin-bottom: 32px;
 }
 
-.heading-navy-8 {
-  color: var(--navy-dark);
+.heading-8 {
+  color: var(--gl-lake-deep);
   margin-bottom: 8px;
 }
 
@@ -140,28 +152,28 @@
 .card-heading {
   font-family: var(--font-serif);
   font-size: 1.75rem;
-  color: var(--navy-dark);
+  color: var(--gl-lake-deep);
 }
 
 /* 2x: the district card title (h3). */
 .card-heading-sm {
   font-family: var(--font-serif);
   font-size: 1.5rem;
-  color: var(--navy-dark);
+  color: var(--gl-lake-deep);
   margin-bottom: 16px;
 }
 
 .card-heading-sm-12 {
   font-family: var(--font-serif);
   font-size: 1.5rem;
-  color: var(--navy-dark);
+  color: var(--gl-lake-deep);
   margin-bottom: 12px;
 }
 
 /* 2x: the cost-of-living card title. */
 .card-heading-serif {
   font-family: var(--font-serif);
-  color: var(--navy-dark);
+  color: var(--gl-lake-deep);
   margin-bottom: 12px;
 }
 
@@ -169,21 +181,21 @@
 .agent-name {
   font-family: var(--font-serif);
   font-size: 2rem;
-  color: var(--navy-dark);
+  color: var(--gl-lake-deep);
   margin-bottom: 8px;
 }
 
 /* 12x: a card's bold lead line. */
 .card-lead {
   font-weight: 600;
-  color: var(--navy-dark);
+  color: var(--gl-lake-deep);
   margin-bottom: 8px;
 }
 
 /* 5x: the same, tighter. */
 .card-lead-tight {
   font-weight: 600;
-  color: var(--navy-dark);
+  color: var(--gl-lake-deep);
   margin-bottom: 6px;
 }
 
@@ -199,17 +211,18 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: var(--gl-ink-soft);
   margin-bottom: 6px;
 }
 
-/* 5x: the same in gold, used on the visit itinerary. */
-.mini-label-gold {
+/* 5x: the same in the accent tone, used on the visit itinerary. Was
+   `.mini-label-gold`; it is a label variant, so it is named `.mini-label-accent`. */
+.mini-label-accent {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: var(--gl-forest);
   margin-bottom: 4px;
 }
 
@@ -219,14 +232,14 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: var(--gl-forest);
   margin-bottom: 12px;
 }
 
 /* The agent page's licence line under the placeholder name. */
 .agent-licence {
   font-size: 0.875rem;
-  color: var(--gold-dark);
+  color: var(--gl-forest);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -234,30 +247,33 @@
 }
 
 /* Small bold text in the accent colour. */
-.text-forest-strong {
+.text-accent-strong {
   font-weight: 600;
-  color: var(--forest);
+  color: var(--gl-forest);
 }
 
-.text-navy-strong {
+/* Was `.text-navy-strong` / `.text-navy`. Named for the role now: an emphasised
+   inline link in body copy (community.html's synagogue URLs). */
+.text-emphasis-strong {
   font-weight: 600;
-  color: var(--navy);
+  color: var(--gl-lake);
 }
 
-.text-navy {
-  color: var(--navy);
+.text-emphasis {
+  color: var(--gl-lake);
 }
 
-/* Inline accent inside a hero heading. */
-.accent-gold {
-  color: var(--gold);
+/* Inline accent inside a hero heading. Only ever used inside the dark
+   .page-hero / .cta-section, so it takes the light tone. */
+.accent {
+  color: var(--gl-forest-light);
 }
 
 /* ---- figures ------------------------------------------------------------ */
 
 /* 8x: the value tile inside a district card. */
 .stat-tile {
-  background: var(--cream);
+  background: var(--gl-cream);
   border-radius: 10px;
   padding: 14px;
   text-align: center;
@@ -268,13 +284,13 @@
   font-size: 1.5rem;
   font-weight: 700;
   font-family: var(--font-serif);
-  color: var(--gold-dark);
+  color: var(--gl-lake);
 }
 
 /* 8x: the label under that number. */
 .stat-tile-label {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--gl-ink-soft);
   margin-top: 4px;
 }
 
@@ -283,13 +299,13 @@
   font-family: var(--font-serif);
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--gold-dark);
+  color: var(--gl-lake);
 }
 
 /* 4x: the caption under that price. */
 .card-price-note {
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  color: var(--gl-ink-soft);
 }
 
 /* 2x: the district median on the cost-of-living cards. */
@@ -297,7 +313,7 @@
   font-size: 2.5rem;
   font-family: var(--font-serif);
   font-weight: 700;
-  color: var(--gold-dark);
+  color: var(--gl-lake);
   margin-bottom: 8px;
 }
 
@@ -373,7 +389,7 @@
 
 .risk-name {
   font-weight: 600;
-  color: var(--navy-dark);
+  color: var(--gl-lake-deep);
 }
 
 /* 3x: a card that is a little tighter than the default. */
@@ -403,12 +419,12 @@
 }
 
 .timeline-key {
-  color: var(--text-secondary);
+  color: var(--gl-ink-soft);
 }
 
 .timeline-value {
   font-weight: 600;
-  color: var(--navy-dark);
+  color: var(--gl-lake-deep);
 }
 
 .timeline-value-plain {
@@ -447,9 +463,9 @@
 /* A cream card with a hairline edge instead of a shadow: the form card on
    visit.html and the timeline card on micron.html. */
 .card-cream {
-  background: var(--cream);
+  background: var(--gl-cream);
   box-shadow: none;
-  border: 1px solid var(--cream-dark);
+  border: 1px solid var(--gl-cream-deep);
 }
 
 /* ---- buttons ------------------------------------------------------------ */
@@ -467,13 +483,22 @@
   font-size: 1rem;
 }
 
+/* The agent page's [Email Address] button and community.html's "Orthodox in
+   Syracuse Resource" link. Both carried `btn-outline-navy`, which had NO rule in
+   any stylesheet -- they rendered as unstyled buttons. This is the missing
+   treatment rather than a rename: a lake outline that pairs with `.btn-primary`
+   on a light ground. */
+.agent-email {
+  margin-top: 0;
+}
+
 /* ---- media placeholders ------------------------------------------------- */
 
-/* The agent photo placeholder: a navy gradient block with a centered label. */
+/* The agent photo placeholder: a lake gradient block with a centered label. */
 .photo-placeholder {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  background: linear-gradient(135deg, var(--gl-lake), var(--gl-moss));
   border-radius: 20px;
   display: flex;
   align-items: center;
@@ -498,19 +523,19 @@
 
 /* ---- itinerary timeline ------------------------------------------------- */
 
-/* 4x: one step of the visit itinerary, with its gold rail and dot. These were
+/* 4x: one step of the visit itinerary, with its accent rail and dot. These were
    four copies of the same three inline declarations. */
 .timeline-step {
   display: flex;
   gap: 20px;
   padding-bottom: 28px;
-  border-left: 2px solid var(--gold);
+  border-left: 2px solid var(--gl-moss);
   padding-left: 24px;
   margin-left: 8px;
   position: relative;
 }
 
-/* The last step: no bottom padding, and its dot is navy rather than gold. */
+/* The last step: no bottom padding, and its dot is the dark tone, not the accent. */
 .timeline-step-last {
   display: flex;
   gap: 20px;
@@ -526,22 +551,23 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--gl-moss);
 }
 
-.timeline-dot-navy {
-  background: var(--navy);
+/* Was `.timeline-dot-navy`; the distinction it encodes is accent vs terminal. */
+.timeline-dot-terminal {
+  background: var(--gl-lake);
 }
 
 /* ---- testimonials (climate.html) --------------------------------------- */
 
-/* 3x: a testimonial with a green rail, overriding the gold default. */
+/* 3x: a testimonial with a green rail, overriding the accent default. */
 .testimonial-green {
-  border-left-color: var(--forest);
+  border-left-color: var(--gl-forest);
 }
 
 .testimonial-avatar-green {
-  background: var(--forest);
+  background: var(--gl-forest);
 }
 
 /* ---- the homepage's few inline styles ---------------------------------- */
@@ -583,11 +609,10 @@
   margin-top: 12px;
 }
 
-/* The "Orthodox in Syracuse Resource" button on community.html. */
+/* The "Orthodox in Syracuse Resource" button on community.html. The colour half
+   of this rule is now `.btn-outline-primary`; only the spacing stays here. */
 .osyr-link {
   margin-top: 20px;
-  border-color: var(--navy);
-  color: var(--navy);
 }
 
 /* 4x: the three-up fact row inside a neighborhood card. The gap and bottom

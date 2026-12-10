@@ -34,7 +34,7 @@ modal:
     <div class="grid-2 split-wide">
       <div>
         <span class="label">{{ prose[pageKey].jcc.label }}</span>
-        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].jcc.heading }}</h2>
+        <h2 class="heading-md heading-16">{{ prose[pageKey].jcc.heading }}</h2>
         {%- for paragraph in prose[pageKey].jcc.paragraphs %}
         <p class="text-body">{{ paragraph }}</p>
         {%- endfor %}
@@ -42,13 +42,13 @@ modal:
       </div>
       <div>
         <span class="label">{{ prose[pageKey].daySchool.label }}</span>
-        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].daySchool.heading }}</h2>
+        <h2 class="heading-md heading-16">{{ prose[pageKey].daySchool.heading }}</h2>
         {%- for paragraph in prose[pageKey].daySchool.paragraphs %}
         <p class="text-body">{{ paragraph }}</p>
         {%- endfor %}
         <span class="label label-block">{{ prose[pageKey].daySchool.kosherLabel }}</span>
         <p class="text-body-last kosher-body">{{ prose[pageKey].daySchool.kosherBody }}</p>
-        <a href="{{ prose[pageKey].daySchool.kosherLink.href }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-navy osyr-link">{{ prose[pageKey].daySchool.kosherLink.label }}</a>
+        <a href="{{ prose[pageKey].daySchool.kosherLink.href }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary osyr-link">{{ prose[pageKey].daySchool.kosherLink.label }}</a>
       </div>
     </div>
   </div>

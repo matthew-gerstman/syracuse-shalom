@@ -26,7 +26,7 @@ modal:
     <div class="grid-2 split-48">
       <div>
         <span class="label">{{ prose[pageKey].insurance.label }}</span>
-        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].insurance.heading }}</h2>
+        <h2 class="heading-md heading-16">{{ prose[pageKey].insurance.heading }}</h2>
         {%- for paragraph in prose[pageKey].insurance.paragraphs %}
         <p class="text-body">{{ paragraph }}</p>
         {%- endfor %}
@@ -35,14 +35,14 @@ modal:
       </div>
       <div>
         <span class="label">{{ prose[pageKey].risks.label }}</span>
-        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].risks.heading }}</h2>
+        <h2 class="heading-md heading-16">{{ prose[pageKey].risks.heading }}</h2>
         <div class="stack-16">
           {%- for risk in prose[pageKey].risks.items %}
           <div class="card card-body card-tight">
             <div class="risk-row">
               <span class="risk-icon">{{ risk.icon }}</span>
               <span class="risk-name">{{ risk.name }}</span>
-              {{ badge(risk.badge, 'green') }}
+              {{ badge(risk.badge, 'positive') }}
             </div>
             <p class="text-body-16">{{ risk.body }}</p>
           </div>

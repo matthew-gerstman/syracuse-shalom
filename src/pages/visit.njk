@@ -22,13 +22,13 @@ modal:
     <div class="grid-2 split-wide">
       <div>
         <span class="label">{{ prose[pageKey].itinerary.label }}</span>
-        <h2 class="heading-md heading-navy-32">{{ prose[pageKey].itinerary.heading }}</h2>
+        <h2 class="heading-md heading-32">{{ prose[pageKey].itinerary.heading }}</h2>
         <div class="itinerary-list">
           {%- for step in prose[pageKey].itinerary.steps %}
           <div class="{{ 'timeline-step-last' if step.last else 'timeline-step' }}">
-            <div class="{{ 'timeline-dot timeline-dot-navy' if step.last else 'timeline-dot' }}"></div>
+            <div class="{{ 'timeline-dot timeline-dot-terminal' if step.last else 'timeline-dot' }}"></div>
             <div>
-              <div class="mini-label-gold">{{ step.when }}</div>
+              <div class="mini-label-accent">{{ step.when }}</div>
               <div class="card-lead-tight">{{ step.title }}</div>
               <p class="text-body-tight">{{ step.body }}</p>
             </div>
@@ -38,7 +38,7 @@ modal:
       </div>
       <div>
         <span class="label">{{ prose[pageKey].book.label }}</span>
-        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].book.heading }}</h2>
+        <h2 class="heading-md heading-16">{{ prose[pageKey].book.heading }}</h2>
         <p class="text-body-28">{{ prose[pageKey].book.intro }}</p>
         <div class="card card-body card-cream">
           <form onsubmit="submitVisitForm(event)">

@@ -20,7 +20,7 @@
           { "text": "<strong>Temple Concord</strong>" },
           { "text": "Reform" },
           { "text": "Founded 1839. 9th oldest in the US. Now in DeWitt. Epstein School, choir." },
-          { "text": "<a href=\"https://templeconcord.org\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">templeconcord.org</a>" }
+          { "text": "<a href=\"https://templeconcord.org\" class=\"text-emphasis\" target=\"_blank\" rel=\"noopener noreferrer\">templeconcord.org</a>" }
         ]
       },
       {
@@ -29,7 +29,7 @@
           { "text": "<strong>Beth Sholom-Chevra Shas</strong>" },
           { "text": "Conservative / Egalitarian" },
           { "text": "\"One big family.\" Joint Community Hebrew School. Sunday services with TAY." },
-          { "text": "<a href=\"https://cbscs.org\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">cbscs.org</a>" }
+          { "text": "<a href=\"https://cbscs.org\" class=\"text-emphasis\" target=\"_blank\" rel=\"noopener noreferrer\">cbscs.org</a>" }
         ]
       },
       {
@@ -38,7 +38,7 @@
           { "text": "<strong>Temple Adath Yeshurun</strong>" },
           { "text": "Conservative" },
           { "text": "Daily morning services with hybrid access. Kabbalat Shabbat and Shabbat morning. Joint programs with CBS-CS." },
-          { "text": "<a href=\"https://adath.org\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">adath.org</a>" }
+          { "text": "<a href=\"https://adath.org\" class=\"text-emphasis\" target=\"_blank\" rel=\"noopener noreferrer\">adath.org</a>" }
         ]
       },
       {
@@ -47,7 +47,7 @@
           { "text": "<strong>Sha'arei Torah</strong>" },
           { "text": "Modern Orthodox" },
           { "text": "<strong>Daily minyan</strong> (morning & evening). Rabbi Evan Shore. NCSY youth group." },
-          { "text": "<a href=\"https://stocsyracuse.org\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">stocsyracuse.org</a>" }
+          { "text": "<a href=\"https://stocsyracuse.org\" class=\"text-emphasis\" target=\"_blank\" rel=\"noopener noreferrer\">stocsyracuse.org</a>" }
         ]
       },
       {
@@ -56,7 +56,7 @@
           { "text": "<strong>Chabad-Lubavitch CNY</strong>" },
           { "text": "Chabad" },
           { "text": "Open-door Shabbat. Tzivos Hashem children's program. 113 Berkeley Drive." },
-          { "text": "<a href=\"https://chabadsyracuse.com\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">chabadsyracuse.com</a>" }
+          { "text": "<a href=\"https://chabadsyracuse.com\" class=\"text-emphasis\" target=\"_blank\" rel=\"noopener noreferrer\">chabadsyracuse.com</a>" }
         ]
       },
       {
@@ -65,7 +65,7 @@
           { "text": "<strong>Chabad at SU</strong>" },
           { "text": "Chabad (campus)" },
           { "text": "Weekly Shabbat. Challah baking Thursdays. Parsha & Pizza Wednesdays." },
-          { "text": "<a href=\"https://chabadsu.com\" class=\"text-navy\" target=\"_blank\" rel=\"noopener noreferrer\">chabadsu.com</a>" }
+          { "text": "<a href=\"https://chabadsu.com\" class=\"text-emphasis\" target=\"_blank\" rel=\"noopener noreferrer\">chabadsu.com</a>" }
         ]
       }
     ]
