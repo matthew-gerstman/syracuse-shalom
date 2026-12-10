@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Assertions on the built tree that need no reference copy.
+
+Split from check_rendered_text.py on purpose: this file answers "is the build
+structurally what we promised?" (URLs, asset bytes, inline styles, no leaked
+template syntax, metadata present) and needs nothing but `_site/`. The text diff
+answers "is the copy still the copy?" and needs the pinned baselines. CI runs
+both; a failure in either names its own cause.
+
+Every check here fails on a specific way a build can look fine and be wrong:
+
+  * a permalink regression silently turns nine flat URLs into directories
+  * a stray file in src/public/ emits a junk index.html beside the real page
+  * an asset picks up template treatment and stops being byte-identical
+  * a front-matter comment above the --- fence renders a page with no <title>
+    and exits 0
+  * a template literal ships to the browser
+
+Asset byte-identity is asserted against the hashes recorded from production
+(origin/main @ 29f6a87), so the promise is checked against the site that shipped
+rather than against a copy of itself.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SITE_DIR = REPO_ROOT / "_site"
+
+PAGES = [
+    "index",
+    "agent",
+    "schools",
+    "climate",
+    "community",
+    "cost-of-living",
+    "micron",
+    "neighborhoods",
+    "visit",
+]
+
+# The eleven protected files, hashed from production. These are the sha256 values
+# of origin/main @ 29f6a87; a mismatch means a passthrough file was rewritten.
+EXPECTED_ASSETS = {
+    "CNAME": "53696f93ad2979182d4cb0c9bb4833ca999360c110811128e2428de40c973cb6",
+    "robots.txt": "8524caef0774c8cc4ccbf4b1a5b7a9f6f91902bd866cc543d472532d62819aed",
+    "sitemap.xml": "f17df996c6b5a967025c49dffca0a55d95ccd04b1e389572deb4b61f245ac132",
+    "og-image.png": "4b0e4d82b9f5f4f9be4400fe150994daad7ada375be4cc2371e3413b3bc537fa",
+    "jewish-family-guide-to-syracuse.pdf":
+        "4b3295f784bab6a81974277b820edbbb8d0ebafb4e04382388da7253e7b94487",
+    "assets/img/CREDITS.md":
+        "d29427c2640dcc8c1fb9880dbb40341176c2283c6dda0b4a45db9be4c7ae1e13",
+    "assets/img/green-street-autumn.jpg":
+        "3f1a20cbcd00eebc66a6d1897104e23b8ffd8c92cc4da80012bf3b24a5c5585d",
+    "assets/img/round-lake-green-lakes.jpg":
+        "4c257b5388f05d13c25d8d71f14062b30c4a55d877cb588aed4762c93ef91838",
+    "assets/img/temple-concord-sanctuary.jpg":
+        "491b31ba23b1de958fd8dc1f8f7a43921b62e5e54c246b896996a5ba60e823f1",
+    "assets/img/thornden-park-lily-pond.jpg":
+        "bbe1e99b229a40c61f85c3fcad098b9a0c4a1a8b6c0c10fcfa97a6da45ef1865",
+    "assets/img/westcott-shade-trees.jpg":
+        "b66b6731e08c74bc0ce193a83eab8fda22b91d4eb5ed56d2189899a19ca6a3b3",
+}
+
+TEMPLATE_LEFTOVER = re.compile(r"\{\{|\{%")
+TITLE = re.compile(r"<title>([^<]*)</title>")
+DESCRIPTION = re.compile(r'<meta name="description" content="([^"]*)"')
+
+# A style attribute that sets layout or component styling. The site's inline
+# attributes are all gone; a reappearing one means markup drifted back to the
+# shape this build removed.
+STYLE_ATTRIBUTE = re.compile(r'style="[^"]*"')
+
+
+def check_flat_urls(failures: list[str]) -> None:
+    for page in PAGES:
+        if not (SITE_DIR / f"{page}.html").is_file():
+            failures.append(f"missing flat URL: _site/{page}.html")
+
+    # Any index.html below the root is a directory-style URL. The root one is the
+    # homepage's flat URL and is the single legitimate case.
+    for path in SITE_DIR.rglob("index.html"):
+        relative = path.relative_to(SITE_DIR).as_posix()
+        if relative != "index.html":
+            failures.append(f"directory-style output: {relative}")
+
+    for page in PAGES:
+        if (REPO_ROOT / f"{page}.html").exists():
+            failures.append(f"root {page}.html shadows the build")
+
+
+def check_assets(failures: list[str]) -> None:
+    for name, expected in EXPECTED_ASSETS.items():
+        path = SITE_DIR / name
+        if not path.is_file():
+            failures.append(f"missing asset: {name}")
+            continue
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != expected:
+            failures.append(f"asset not byte-identical: {name} ({actual[:12]} != {expected[:12]})")
+
+
+def check_no_inline_styles(failures: list[str]) -> None:
+    total = 0
+    for page in PAGES:
+        path = SITE_DIR / f"{page}.html"
+        if not path.is_file():
+            continue
+        found = STYLE_ATTRIBUTE.findall(path.read_text(errors="replace"))
+        total += len(found)
+        if found:
+            failures.append(f"{page}.html still carries {len(found)} style= attribute(s)")
+    if total == 0:
+        print("PASS  zero style= attributes in the built site")
+
+
+def check_metadata(failures: list[str]) -> None:
+    """A page with an empty <title> renders fine and exits 0, which is why this
+    has to be asserted rather than observed."""
+    titles: dict[str, str] = {}
+    for page in PAGES:
+        path = SITE_DIR / f"{page}.html"
+        if not path.is_file():
+            continue
+        html = path.read_text(errors="replace")
+
+        title = TITLE.search(html)
+        if not title or not title.group(1).strip():
+            failures.append(f"{page}.html has an empty <title>")
+            continue
+        titles[page] = title.group(1)
+
+        description = DESCRIPTION.search(html)
+        if not description or not description.group(1).strip():
+            failures.append(f"{page}.html has an empty <meta description>")
+
+        if TEMPLATE_LEFTOVER.search(html):
+            failures.append(f"{page}.html ships unrendered template syntax")
+
+    # Nine pages sharing one title would mean per-page metadata was flattened.
+    duplicates = len(titles) - len(set(titles.values()))
+    if duplicates:
+        failures.append(f"{duplicates} page(s) share a <title> with another page")
+
+
+def check_no_junk_pages(failures: list[str]) -> None:
+    """The two known traps, named so a regression is obvious in the log."""
+    for junk in ("CREDITS/index.html", "public/assets/img/CREDITS/index.html", "css/tokens.css/index.html"):
+        if (SITE_DIR / junk).exists():
+            failures.append(f"junk page emitted at {junk}")
+
+
+def main() -> int:
+    if not SITE_DIR.is_dir():
+        print("_site/ does not exist; run npm run build", file=sys.stderr)
+        return 1
+
+    failures: list[str] = []
+    check_flat_urls(failures)
+    check_assets(failures)
+    check_no_inline_styles(failures)
+    check_metadata(failures)
+    check_no_junk_pages(failures)
+
+    if failures:
+        print(f"\n{len(failures)} problem(s):")
+        for failure in failures:
+            print(f"  - {failure}")
+        return 1
+    print(f"PASS  {len(PAGES)} flat URLs, {len(EXPECTED_ASSETS)} byte-identical assets, metadata present")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

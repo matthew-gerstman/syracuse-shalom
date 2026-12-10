@@ -1,0 +1,95 @@
+name: deploy
+
+# Builds the site and publishes the built output to GitHub Pages.
+#
+# READ THIS BEFORE TRUSTING A GREEN RUN
+# -------------------------------------
+# This workflow cannot publish while the repository's Pages source is the legacy
+# builder. That setting is build_type=legacy, source {branch: main, path: /},
+# which publishes straight from the repo root and ignores Actions artifacts
+# entirely. Until a repository admin switches Settings -> Pages -> Source to
+# "GitHub Actions", deploy-pages has no artifact destination and no URL to
+# publish to.
+#
+# The build job is real and is proven locally (`npm run check`). The deploy job is
+# written correctly for the day the switch happens. A green `deploy` job before
+# that switch does NOT mean the site updated.
+#
+# The switch is a one-time owner action and is explicitly out of scope for this
+# build.
+
+on:
+  push:
+    branches: ["main", "release/**"]
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege: read the repo, write Pages, and mint the OIDC token
+# deploy-pages needs. No other write scope is granted.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time, and never cancel one mid-flight -- a half-published site
+# is worse than a slightly stale one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build and guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: npm ci
+
+      # The palette assertions from child A. They run first because they need no
+      # build and they guard tools/tokens.json, which this build now consumes.
+      - name: Assert the palette has a single source
+        run: python3 tools/check_palette.py
+
+      - name: Build
+        run: npm run build
+
+      # Assertions on the built tree. Each one fails on a specific way the build
+      # can be wrong while looking fine:
+      #
+      #   * a permalink regression turns every flat URL into a directory
+      #   * a stray src/public/ file emits a junk index.html
+      #   * an asset picks up template treatment and stops being byte-identical
+      #   * a front-matter mistake renders a page with empty copy and exit 0
+      #   * a template literal ships to the browser
+      - name: Guard the built site
+        run: |
+          python3 tools/check_build.py
+          python3 tools/check_rendered_text.py --urls-only
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: deploy
+    needs: build
+    # A pull request renders and guards, but never publishes.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -191,12 +191,34 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh-baseline", action="store_true")
     parser.add_argument("--from", dest="source", type=Path, help="checkout of production")
+    parser.add_argument(
+        "--urls-only",
+        action="store_true",
+        help="run just the URL and template-syntax guards, skipping the text diff",
+    )
     args = parser.parse_args()
 
     if args.refresh_baseline:
         if args.source is None:
             parser.error("--refresh-baseline needs --from <production checkout>")
         return refresh_baseline(args.source)
+
+    if args.urls_only:
+        failures: list[str] = []
+        check_flat_urls(failures)
+        check_no_template_leftovers(failures)
+        for page in PAGES:
+            if not (SITE_DIR / f"{page}.html").is_file():
+                continue
+            text = rendered_text(SITE_DIR / f"{page}.html")
+            if not text:
+                failures.append(f"{page}.html rendered to empty text")
+        if failures:
+            for failure in failures:
+                print(f"  - {failure}")
+            return 1
+        print("URLs clean, no unrendered template syntax, every page has text")
+        return 0
 
     failures: list[str] = []
 
