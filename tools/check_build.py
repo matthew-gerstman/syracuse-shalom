@@ -69,6 +69,28 @@ EXPECTED_ASSETS = {
 TEMPLATE_LEFTOVER = re.compile(r"\{\{|\{%")
 TITLE = re.compile(r"<title>([^<]*)</title>")
 DESCRIPTION = re.compile(r'<meta name="description" content="([^"]*)"')
+OG_URL = re.compile(r'property="og:url" content="([^"]*)"')
+CANONICAL = re.compile(r'<link rel="canonical" href="([^"]*)"')
+TWITTER_URL = re.compile(r"twitter:url", re.I)
+
+ORIGIN = "https://shalomsyracuse.com"
+
+# The social and metadata tags production carries on every page. This list is
+# what shipped at 29f6a87; it is the set that has to survive.
+REQUIRED_META = [
+    'property="og:type"',
+    'property="og:url"',
+    'property="og:title"',
+    'property="og:description"',
+    'property="og:image"',
+    'property="og:image:width"',
+    'property="og:image:height"',
+    'property="og:site_name"',
+    'name="twitter:card"',
+    'name="twitter:title"',
+    'name="twitter:description"',
+    'name="twitter:image"',
+]
 
 # A style attribute that sets layout or component styling. The site's inline
 # attributes are all gone; a reappearing one means markup drifted back to the
@@ -119,8 +141,18 @@ def check_no_inline_styles(failures: list[str]) -> None:
 
 
 def check_metadata(failures: list[str]) -> None:
-    """A page with an empty <title> renders fine and exits 0, which is why this
-    has to be asserted rather than observed."""
+    """Per-page metadata, derived not copied.
+
+    Two things here are about not "improving" the site by accident:
+
+    * canonical and og:url must name each page's own path, INCLUDING a trailing
+      .html. The homepage canonical is .../index.html while sitemap.xml uses the
+      bare domain -- an inconsistency production has always had, and sitemap.xml
+      is protected as a byte-identical asset, so neither gets tidied here.
+    * there is no twitter:url on any production page. Criterion 1's wording
+      mentions one, but adding it would be new SEO work, which is out of scope.
+      It is asserted absent so nobody adds one later thinking it was missing.
+    """
     titles: dict[str, str] = {}
     for page in PAGES:
         path = SITE_DIR / f"{page}.html"
@@ -140,6 +172,31 @@ def check_metadata(failures: list[str]) -> None:
 
         if TEMPLATE_LEFTOVER.search(html):
             failures.append(f"{page}.html ships unrendered template syntax")
+
+        # Each page's own path, with the .html that production uses.
+        expected_url = f"{ORIGIN}/{page}.html"
+        canonical = CANONICAL.search(html)
+        if not canonical:
+            failures.append(f"{page}.html has no canonical")
+        elif canonical.group(1) != expected_url:
+            failures.append(
+                f"{page}.html canonical is {canonical.group(1)!r}, expected {expected_url!r}"
+            )
+
+        og_url = OG_URL.search(html)
+        if not og_url:
+            failures.append(f"{page}.html has no og:url")
+        elif og_url.group(1) != expected_url:
+            failures.append(
+                f"{page}.html og:url is {og_url.group(1)!r}, expected {expected_url!r}"
+            )
+
+        if TWITTER_URL.search(html):
+            failures.append(f"{page}.html carries twitter:url, which production never had")
+
+        for tag in REQUIRED_META:
+            if tag not in html:
+                failures.append(f"{page}.html is missing {tag}")
 
     # Nine pages sharing one title would mean per-page metadata was flattened.
     duplicates = len(titles) - len(set(titles.values()))
