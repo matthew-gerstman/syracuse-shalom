@@ -8,14 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{{ fonts }}" rel="stylesheet">
-  {#- The theme sheet, then the component sheet. Order is load-bearing: the
-      component classes have the same specificity as the theme's, so loading
-      utilities second is what lets `.card-tight` and `.btn-block` win over
-      `.card-body` and `.btn` without escalating specificities. Utilities are
-      shared with the homepage, which loads them after home.css for the same
-      reason. -#}
+  {#- The theme sheet, then the component sheet, then the token sheet. Order is
+      load-bearing twice over: the component classes have the same specificity as
+      the theme's, so loading utilities second is what lets `.card-tight` and
+      `.btn-block` win over `.card-body` and `.btn` without escalating
+      specificities; and every colour in both sheets resolves through a `--gl-*`
+      property, so tokens.css has to be in the cascade for any of it to paint.
+
+      Before this, css/styles.css referenced `--navy*`/`--gold*` that nothing
+      defined: the declarations were invalid and the eight interior pages fell
+      back to inherited colour, which is why they rendered white-on-cream. -#}
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/tokens.css">
 
   <!-- SEO & Social. Every value below is derived from `title`, `description`,
        `canonical` and `ogTitle`, which pages declare in front matter and

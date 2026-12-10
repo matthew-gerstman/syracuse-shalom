@@ -26,7 +26,7 @@ modal:
     <div class="grid-2 split-48">
       <div>
         <span class="label">{{ prose[pageKey].deal.label }}</span>
-        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].deal.heading }}</h2>
+        <h2 class="heading-md heading-16">{{ prose[pageKey].deal.heading }}</h2>
         {%- for paragraph in prose[pageKey].deal.paragraphs %}
         <p class="text-body">{{ paragraph }}</p>
         {%- endfor %}
@@ -41,7 +41,7 @@ modal:
       </div>
       <div>
         <span class="label">{{ prose[pageKey].housing.label }}</span>
-        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].housing.heading }}</h2>
+        <h2 class="heading-md heading-16">{{ prose[pageKey].housing.heading }}</h2>
         {%- for paragraph in prose[pageKey].housing.paragraphs %}
         <p class="text-body">{{ paragraph }}</p>
         {%- endfor %}
@@ -52,7 +52,7 @@ modal:
 
     <div class="section-header">
       <span class="label">{{ prose[pageKey].status.label }}</span>
-      <h2 class="heading-md heading-navy">{{ prose[pageKey].status.heading }}</h2>
+      <h2 class="heading-md heading">{{ prose[pageKey].status.heading }}</h2>
     </div>
     <p class="text-body-wide-tight">{{ prose[pageKey].status.body }}</p>
     <div class="info-box info-box-narrow">{{ prose[pageKey].status.infoBox }}</div>

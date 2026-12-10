@@ -33,8 +33,12 @@
     </div>
 {% endmacro %}
 
-{# A filled pill: NICHE grades, district tags, risk ratings. #}
-{% macro badge(text, tone) %}<span class="badge badge-{{ tone or 'gold' }}">{{ text }}</span>{% endmacro %}
+{# A filled pill: NICHE grades, district tags, risk ratings.
+
+   The tone is a meaning, not a paint: accent | positive | primary | neutral. It
+   used to default to `gold` and to accept `navy`/`navyLight`; those names are
+   gone, and the default is the accent tone they were reaching for. #}
+{% macro badge(text, tone) %}<span class="badge badge-{{ tone or 'accent' }}">{{ text }}</span>{% endmacro %}
 
 {# A table from content, so no page writes <table> markup by hand. #}
 {% macro table(head, rows) %}

@@ -24,8 +24,8 @@
   "districts": [
     {
       "badges": [
-        { "text": "NICHE A+", "tone": "gold" },
-        { "text": "#28 in New York State", "tone": "green" }
+        { "text": "NICHE A+", "tone": "accent" },
+        { "text": "#28 in New York State", "tone": "positive" }
       ],
       "name": "Fayetteville-Manlius (FM)",
       "stats": [
@@ -39,8 +39,8 @@
     },
     {
       "badges": [
-        { "text": "NICHE A", "tone": "navy" },
-        { "text": "#3 in Syracuse Area", "tone": "navyLight" }
+        { "text": "NICHE A", "tone": "primary" },
+        { "text": "#3 in Syracuse Area", "tone": "neutral" }
       ],
       "name": "Jamesville-DeWitt (JD)",
       "stats": [

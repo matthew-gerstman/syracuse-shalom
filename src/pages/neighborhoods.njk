@@ -33,7 +33,7 @@ modal:
           </div>
           <div class="grid-3 fact-row">
             {%- for fact in card.facts %}
-            <div><div class="mini-label">{{ fact.label }}</div><div class="{{ 'text-forest-strong' if fact.tone == 'forest' else 'card-lead-tight' }}">{{ fact.value }}</div></div>
+            <div><div class="mini-label">{{ fact.label }}</div><div class="{{ 'text-accent-strong' if fact.tone == 'forest' else 'card-lead-tight' }}">{{ fact.value }}</div></div>
             {%- endfor %}
           </div>
           <p class="text-body-neighborhood">{{ card.body }}</p>
