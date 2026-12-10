@@ -11,9 +11,10 @@ name: deploy
 # "GitHub Actions", deploy-pages has no artifact destination and no URL to
 # publish to.
 #
-# The build job is real and is proven locally (`npm run check`). The deploy job is
-# written correctly for the day the switch happens. A green `deploy` job before
-# that switch does NOT mean the site updated.
+# The build job is real and is proven locally (`npm run build` plus the guards).
+# The deploy job is written correctly for the day the switch happens, and is
+# gated to `main` so it cannot run from a branch the Pages environment rejects.
+# A green `deploy` job before that switch does NOT mean the site updated.
 #
 # The switch is a one-time owner action and is explicitly out of scope for this
 # build.
@@ -84,8 +85,20 @@ jobs:
   deploy:
     name: deploy
     needs: build
-    # A pull request renders and guards, but never publishes.
-    if: github.event_name != 'pull_request'
+    # Publishes from main only.
+    #
+    # This is a correctness gate, not a convenience. The github-pages environment
+    # carries a branch policy permitting only `main` and `gh-pages`, so a job that
+    # asks for that environment from any other branch is rejected by GitHub
+    # before its first step runs -- zero steps, ~1s, conclusion "failure". A
+    # release/** push that reached this job therefore turned the run red while
+    # proving nothing about the site.
+    #
+    # Main is also the only branch that can ever publish: the legacy builder
+    # serves main:/ today, and after the owner switches Settings -> Pages ->
+    # Source to "GitHub Actions" the deployed artifact still comes from main.
+    # Release branches build and guard, and never deploy.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
