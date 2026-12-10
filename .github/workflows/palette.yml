@@ -1,0 +1,36 @@
+name: palette
+
+# Guards the shared token source (tools/tokens.json) and the guide generator
+# that reads it. tools/check_palette.py is stdlib-only on purpose, so this runs
+# in seconds with no install step and cannot flake on a dependency.
+#
+# Deliberately separate from the Pages deploy workflow: this asserts, it does
+# not publish.
+
+on:
+  push:
+    branches: ["main", "release/**", "feat/**", "fix/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tokens:
+    name: shared tokens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Assert the palette has a single source
+        run: python3 tools/check_palette.py
+
+      # The guide generator's own tests need weasyprint and network access for
+      # the Google Fonts it embeds, so the byte-identical PDF check is a local
+      # step (`python3 tools/build_guide.py && python3 tools/check_palette.py
+      # --verify-pdf`). What runs here is the assertion a matching hash cannot
+      # replace: the generator holds no colour and reads the token file.
