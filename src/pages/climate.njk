@@ -1,0 +1,67 @@
+---
+layout: layouts/base.njk
+title: "Syracuse as a Climate Haven — Shalom Syracuse"
+description: "Trulia's #1 safest city from 5 disasters. Miami homeowners pay $16,122/yr in insurance. NY wildfire risk: LOW. 20% of the world's surface freshwater is in the Great Lakes."
+ogTitle: "Syracuse as a Climate Haven — Shalom Syracuse"
+fonts: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+pageKey: climate
+footer:
+  tagline: short
+  legal: realestate
+modal:
+  subtitle: short
+---
+{% from "macros.njk" import sectionHeader, table, badge, ctaBand, pageHero %}
+
+{{ pageHero(prose[pageKey].label, prose[pageKey].heading, prose[pageKey].intro) }}
+
+<section class="section">
+  <div class="container">
+    <div class="facts-strip flow-64">
+      {%- for item in prose[pageKey].facts %}
+      <div class="fact-item"><div class="fact-number">{{ item.number }}</div><div class="fact-label">{{ item.label }}</div></div>
+      {%- endfor %}
+    </div>
+
+    <div class="grid-2 split-48">
+      <div>
+        <span class="label">{{ prose[pageKey].insurance.label }}</span>
+        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].insurance.heading }}</h2>
+        {%- for paragraph in prose[pageKey].insurance.paragraphs %}
+        <p class="text-body">{{ paragraph }}</p>
+        {%- endfor %}
+        {{ table(prose[pageKey].insurance.head, prose[pageKey].insurance.rows) }}
+        <p class="text-note">{{ prose[pageKey].insurance.note }}</p>
+      </div>
+      <div>
+        <span class="label">{{ prose[pageKey].risks.label }}</span>
+        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].risks.heading }}</h2>
+        <div class="stack-16">
+          {%- for risk in prose[pageKey].risks.items %}
+          <div class="card card-body card-tight">
+            <div class="risk-row">
+              <span class="risk-icon">{{ risk.icon }}</span>
+              <span class="risk-name">{{ risk.name }}</span>
+              {{ badge(risk.badge, 'green') }}
+            </div>
+            <p class="text-body-16">{{ risk.body }}</p>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+
+    {{ sectionHeader(prose[pageKey].media.label, prose[pageKey].media.heading) }}
+    <div class="grid-3">
+      {%- for item in prose[pageKey].media.testimonials %}
+      <div class="testimonial testimonial-green">
+        <div class="testimonial-quote">{{ item.quote }}</div>
+        <div class="testimonial-author"><div class="testimonial-avatar testimonial-avatar-green">{{ item.initial }}</div><div><div class="testimonial-name">{{ item.name }}</div><div class="testimonial-from">{{ item.from }}</div></div></div>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="info-box green info-box-centered"><strong>{{ prose[pageKey].snow.lead }}</strong> {{ prose[pageKey].snow.body }}</div>
+  </div>
+</section>
+
+{{ ctaBand(prose[pageKey].cta.heading, prose[pageKey].cta.subtitle, prose[pageKey].cta.button) }}

@@ -1,0 +1,77 @@
+{
+  "_note": "Prose for visit.html. The five itinerary steps are one shape rendered five times.",
+  "label": "The 48-Hour Syracuse Experience",
+  "heading": "Don't decide from a spreadsheet.<br>Come for a weekend.",
+  "intro": "The families who move to Syracuse say the same thing: once they visited, the decision was mostly made. Walking through a house in DeWitt. Shabbat dinner at Chabad. Coffee with a family who moved from Park Slope. That's what converts spreadsheets into offers.",
+  "itinerary": {
+    "label": "Your 48-Hour Itinerary",
+    "heading": "A curated weekend, not a tourist trip.",
+    "steps": [
+      {
+        "when": "Friday Evening",
+        "title": "Shabbat at Chabad",
+        "body": "Arrive in Syracuse. Freshen up. Shabbat dinner at Chabad-Lubavitch CNY on Berkeley Drive — open to all, no membership required. Meet local families. Good food. Real conversation.",
+        "last": false
+      },
+      {
+        "when": "Saturday Morning",
+        "title": "Minyan + Neighborhood Walk",
+        "body": "Morning services at a congregation that matches your practice. Afterward, a 45-minute walking tour of the DeWitt neighborhood — JCC, Hebrew Day School, Federation, local coffee shops, the streets where families live.",
+        "last": false
+      },
+      {
+        "when": "Saturday Afternoon",
+        "title": "Open Houses + Neighborhood Drive",
+        "body": "Two or three curated open houses in your price range, in school districts you've chosen in advance. Then a drive through FM and JD neighborhoods — past the schools, past the synagogues, at actual street level.",
+        "last": false
+      },
+      {
+        "when": "Saturday Evening",
+        "title": "Dinner with a Relocated Family",
+        "body": "Dinner at the home of a family who moved from your city. Ask everything you haven't been able to ask a real estate website. What do they miss? What surprised them? What do they wish they'd known?",
+        "last": false
+      },
+      {
+        "when": "Sunday Morning",
+        "title": "Brunch + Agent Debrief",
+        "body": "Brunch with your relocation agent. Review what you saw. Discuss what's available in your price range. Leave with a clear sense of what the next step looks like — whether that's making an offer or coming back in three months.",
+        "last": true
+      }
+    ]
+  },
+  "book": {
+    "label": "Book Your Visit",
+    "heading": "Schedule a custom 48-hour weekend.",
+    "intro": "Tell us where you're coming from, your price range, and what matters most — school district, walkability to shul, backyard, garage. We'll build the weekend around your priorities and make the introductions.",
+    "budgetLabel": "Housing budget",
+    "budgets": ["Under $300,000", "$300,000–$450,000", "$450,000–$650,000", "$650,000+"],
+    "button": "Request My Weekend Visit →",
+    "infoBox": "The families who move say the same thing: \"Once we visited, we knew.\" Book the weekend. See for yourself."
+  },
+  "whileHere": {
+    "label": "While You're Here",
+    "heading": "Syracuse beyond the open houses.",
+    "cards": [
+      {
+        "icon": "🍽️",
+        "title": "Armory Square",
+        "body": "The revitalized downtown restaurant and bar district. A 20-minute walk from the Oncenter convention center, good dining and cocktail bars for a Friday night before Shabbat."
+      },
+      {
+        "icon": "🛒",
+        "title": "Wegmans",
+        "body": "Multiple locations in the area. One of America's best grocery chains, beloved by everyone who grew up in CNY. Wide kosher section. The Sunday morning Wegmans run is a community experience."
+      },
+      {
+        "icon": "🌊",
+        "title": "Finger Lakes Day Trip",
+        "body": "The Finger Lakes — 11 glacially carved lakes — are 45 minutes south. Wineries, hiking, and lake towns like Skaneateles. An excellent Sunday afternoon add-on after your brunch debrief."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Start with the <span class=\"accent\">free guide.</span> Then book the weekend.",
+    "subtitle": "The guide includes the full community map, neighborhood price ranges, and a planning checklist for your visit. Most people read it on the train home from work and schedule a visit within two weeks.",
+    "button": "Download the Free Guide →"
+  }
+}

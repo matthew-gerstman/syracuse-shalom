@@ -1,0 +1,72 @@
+---
+layout: layouts/base.njk
+title: "Micron Investment & Syracuse Economy — Shalom Syracuse"
+description: "The largest private investment in New York State history. Groundbreaking January 16, 2026. 9,000 jobs at $100K+ average salary. Syracuse home prices up 9.3% YoY (Redfin, Oct 2026)."
+ogTitle: "$100B Micron Investment in Syracuse — Shalom Syracuse"
+fonts: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+pageKey: micron
+footer:
+  tagline: short
+  legal: realestate
+modal:
+  subtitle: short
+---
+{% from "macros.njk" import sectionHeader, table, ctaBand, pageHero %}
+
+{{ pageHero(prose[pageKey].label, prose[pageKey].heading, prose[pageKey].intro) }}
+
+<section class="section">
+  <div class="container">
+    <div class="facts-strip flow-64">
+      {%- for item in prose[pageKey].facts %}
+      <div class="fact-item"><div class="fact-number">{{ item.number }}</div><div class="fact-label">{{ item.label }}</div></div>
+      {%- endfor %}
+    </div>
+
+    <div class="grid-2 split-48">
+      <div>
+        <span class="label">{{ prose[pageKey].deal.label }}</span>
+        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].deal.heading }}</h2>
+        {%- for paragraph in prose[pageKey].deal.paragraphs %}
+        <p class="text-body">{{ paragraph }}</p>
+        {%- endfor %}
+        <div class="card card-body card-cream">
+          <div class="timeline-label">{{ prose[pageKey].deal.timelineLabel }}</div>
+          <div class="stack-10">
+            {%- for step in prose[pageKey].deal.timeline %}
+            <div class="timeline-row"><span class="timeline-key">{{ step.key }}</span><span{% if step.done %} class="timeline-value"{% else %} class="timeline-value-plain"{% endif %}>{{ step.value }}</span></div>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="label">{{ prose[pageKey].housing.label }}</span>
+        <h2 class="heading-md heading-navy-16">{{ prose[pageKey].housing.heading }}</h2>
+        {%- for paragraph in prose[pageKey].housing.paragraphs %}
+        <p class="text-body">{{ paragraph }}</p>
+        {%- endfor %}
+        {{ table(prose[pageKey].housing.head, prose[pageKey].housing.rows) }}
+        <p class="text-note">{{ prose[pageKey].housing.note }}</p>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="label">{{ prose[pageKey].status.label }}</span>
+      <h2 class="heading-md heading-navy">{{ prose[pageKey].status.heading }}</h2>
+    </div>
+    <p class="text-body-wide-tight">{{ prose[pageKey].status.body }}</p>
+    <div class="info-box info-box-narrow">{{ prose[pageKey].status.infoBox }}</div>
+
+    <div class="grid-3">
+      {%- for card in prose[pageKey].cards %}
+      <div class="card card-body">
+        <div class="card-icon">{{ card.icon }}</div>
+        <div class="card-lead">{{ card.title }}</div>
+        <p class="text-body-tight">{{ card.body }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{{ ctaBand(prose[pageKey].cta.heading, prose[pageKey].cta.subtitle, prose[pageKey].cta.button) }}

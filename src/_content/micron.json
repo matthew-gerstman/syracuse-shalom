@@ -1,0 +1,78 @@
+{
+  "_note": "Prose for micron.html. The template arranges this; it holds no copy.",
+  "label": "Economic Transformation · Clay, NY",
+  "heading": "$100 billion. 9,000 jobs.<br>Groundbreaking: <span class=\"accent-gold\">January 16, 2026.</span>",
+  "intro": "The largest private investment in New York State history is being built 15 minutes north of downtown Syracuse. Construction is underway. Housing prices are already responding. This is not a rumor or a rendering.",
+  "facts": [
+    { "number": "$100B", "label": "Total investment over 20+ years — largest private investment in NY State history" },
+    { "number": "9,000", "label": "Direct Micron jobs at average salary above $100,000 per year" },
+    { "number": "50,911", "label": "Total New York State jobs by 2055 (44,943 in Central New York), per the official REMI economic impact study" }
+  ],
+  "deal": {
+    "label": "The Deal",
+    "heading": "The largest semiconductor campus ever announced in the US.",
+    "paragraphs": [
+      "In October 2022, Micron Technology announced a four-fab DRAM semiconductor campus at White Pine Commerce Park in Clay, NY — 1,377 acres, 2.4 million square feet of cleanroom space, equivalent to nearly 40 football fields. The largest cleanroom footprint ever announced in the United States.",
+      "Federal funding secured: $6.44 billion from the CHIPS Act (U.S. Department of Commerce, December 2024), reaffirmed under the current administration in June 2025 and increased by $275 million in 2026. Micron has since raised its planned US investment to more than $250 billion through 2035. New York State: up to $5.5 billion in Green CHIPS tax credits plus a $500 million Community Investment Fund."
+    ],
+    "timelineLabel": "Timeline (as of December 2026)",
+    "timeline": [
+      { "key": "Groundbreaking", "value": "January 16, 2026 ✓", "done": true },
+      { "key": "First concrete poured", "value": "July 9, 2026 ✓", "done": true },
+      { "key": "Fab 1 operational", "value": "late 2030", "done": false },
+      { "key": "Fab 2 operational", "value": "late 2033", "done": false },
+      { "key": "Fab 3 operational", "value": "2035", "done": false },
+      { "key": "Fab 4 operational", "value": "2041", "done": false }
+    ]
+  },
+  "housing": {
+    "label": "The Housing Signal",
+    "heading": "The appreciation curve hasn't peaked yet.",
+    "paragraphs": [
+      "Syracuse home prices rose 9.3% year-over-year as of October 2026 — from $180,000 last spring to a median $214,851 (Redfin). The spring frenzy has cooled: inventory is up and listing prices are flattening (Realtor.com, Nov 2026), but prices keep climbing as Micron ramps up. First concrete was poured at the Clay site on July 9, 2026, ahead of schedule.",
+      "The comparison that frames the opportunity: in Phoenix, where TSMC triggered the same transformation, the median home was $415,000 in early 2026. In Chandler (Intel campus), $540,000. The Syracuse median is $214,851 (Redfin, Oct 2026). The first fab doesn't open until late 2030. Buyers who arrive before then are buying the curve."
+    ],
+    "head": ["City (Semiconductor Anchor)", "Median Home Price"],
+    "rows": [
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "<strong>Syracuse, NY (Micron)</strong>" },
+          { "text": "<strong>$214,851</strong> — pre-ramp", "class": "td-good" }
+        ]
+      },
+      { "highlight": false, "cells": [{ "text": "Phoenix, AZ (TSMC)" }, { "text": "$415,000", "class": "td-bad" }] },
+      { "highlight": false, "cells": [{ "text": "Chandler, AZ (Intel)" }, { "text": "$540,000", "class": "td-bad" }] },
+      { "highlight": false, "cells": [{ "text": "Boise, ID (Micron HQ)" }, { "text": "$430,000", "class": "td-bad" }] }
+    ],
+    "note": "Sources: Syracuse, Redfin Oct 2026. Phoenix, Chandler, Boise: early-2026 sources, not re-verified Dec 2026."
+  },
+  "status": {
+    "label": "Honest Status Update",
+    "heading": "The delays were real. The commitment is too.",
+    "body": "The project ran 18 months behind its original construction start. The principal cause was environmental review required by CHIPS Program Office, OCIDA, and multiple state and federal agencies under NEPA and SEQRA. That review concluded in November 2025. Nine environmental permits issued by the NYSDEC in December 2025. Groundbreaking followed on January 16, 2026, and first concrete on July 9, 2026. As of December 2026, about 600 workers are on site (80% New York residents), and Micron is targeting about 3,000 by spring 2027; the often-cited 4,500 is a projected construction peak, not today's count.",
+    "infoBox": "The delays were caused by the same rigorous federal and state review processes that confirm this is a real, permanently committed project. Environmental permits, first concrete poured, dedicated transmission lines going in, bipartisan federal reaffirmation in June 2025 — this is infrastructure, not a press release."
+  },
+  "cards": [
+    {
+      "icon": "💼",
+      "title": "Who's Getting Hired",
+      "body": "Engineers, process technicians, HVAC specialists, electricians, ultrapure-water techs, quality assurance. About half require trade or associate's credentials ($60K–$80K). Half require engineering degrees ($87K–$247K). Average across all: $100K+."
+    },
+    {
+      "icon": "🎓",
+      "title": "The Education Pipeline",
+      "body": "OCC students are already doing paid internships at Micron's Boise facility. SU received a $3M investment from Micron for veteran semiconductor training. A 20+ university consortium (including Cornell, MIT, Harvard) is training the regional workforce pipeline."
+    },
+    {
+      "icon": "🏭",
+      "title": "The Ecosystem Effect",
+      "body": "In Phoenix, 39 semiconductor companies followed TSMC, creating $37B in additional investment beyond the anchor. The 4.1× employment multiplier means every Micron job creates ~3 additional regional jobs. This is how semiconductor cities are built."
+    }
+  ],
+  "cta": {
+    "heading": "Buy before the curve. <span class=\"accent\">Not after.</span>",
+    "subtitle": "Phoenix buyers paid $415,000 for the same semiconductor thesis that Syracuse buyers can access at $215,000. The difference is timing. The guide includes a Micron-zone neighborhood breakdown and current inventory data.",
+    "button": "Download the Free Guide →"
+  }
+}

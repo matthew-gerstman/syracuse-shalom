@@ -1,0 +1,18 @@
+{
+  "name": "shalom-syracuse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shalom Syracuse — the site, built with Eleventy.",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve",
+    "clean": "rm -rf _site",
+    "check:palette": "python3 tools/check_palette.py",
+    "check:build": "python3 tools/check_build.py",
+    "check:text": "python3 tools/check_rendered_text.py",
+    "check": "npm run check:palette && npm run build && npm run check:build && npm run check:text"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

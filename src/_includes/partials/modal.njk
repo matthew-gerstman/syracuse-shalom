@@ -1,0 +1,21 @@
+{#
+  The one inquiry modal.
+
+  The submit label is uniform across all nine production pages ("Send Me the
+  Guide →"), so it is fixed here rather than per-page.
+
+  Two other strings vary, and both are real rather than drift:
+
+    subtitle  short (6 pages) | complete (community, cost-of-living) |
+              completeHome (index -- it is the only page that says "schools")
+    note      short (8 pages) | home (index adds the "goes directly to a local
+              Syracuse agent" sentence)
+
+  Neither was in the brief's list of variants, and both were found by the
+  rendered-text diff rather than by reading the markup -- which is precisely why
+  that diff is the merge gate. A page declares which form it wants; the majority
+  form is the default.
+#}
+{%- set subtitle = site.variants.modal[modal.subtitle or "short"] %}
+{%- set note = site.variants.modalNote[modal.note or "short"] %}
+<div id="lead-modal" class="modal-overlay"><div class="modal"><button class="modal-close" onclick="closeModal()" aria-label="Close">×</button><div class="modal-form-wrap"><div class="modal-title">Get the Free Guide</div><div class="modal-subtitle">{{ subtitle }}</div><form onsubmit="submitLeadForm(event)"><div class="form-group"><label class="form-label">Your Name</label><input class="form-input" name="name" type="text" placeholder="First and last name" required></div><div class="form-group"><label class="form-label">Email Address</label><input class="form-input" name="email" type="email" placeholder="you@email.com" required></div><div class="form-group"><label class="form-label">When are you thinking of moving?</label><select class="form-input" name="timing"><option value="">Select a timeframe</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>1–2 years</option><option>Just exploring</option></select></div><button type="submit" class="btn btn-navy btn-block">{{ site.modalSubmit }}</button><p class="form-note">{{ note }}</p></form></div></div></div>

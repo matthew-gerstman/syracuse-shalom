@@ -1,0 +1,160 @@
+{
+  "_note": "Prose for cost-of-living.html. The template arranges this; it holds no copy.",
+  "label": "Cost of Living · Syracuse, NY",
+  "heading": "Buying a home costs less<br>than renting an apartment.",
+  "intro": "In New York City, buying costs 34% more per month than renting. In Boston, 33% more. In Washington DC, 44% more. In Syracuse: buying costs 10% less than renting. That's not a typo.",
+  "facts": [
+    { "number": "$215K", "label": "Median home price in Syracuse — Redfin, Oct 2026" },
+    { "number": "$258K", "label": "NYC purchasing power equivalent of a $150K Syracuse salary" },
+    { "number": "9.3%", "label": "Year-over-year home price appreciation, Oct 2026 — median $214,851 (Redfin)" }
+  ],
+  "calculator": {
+    "label": "Cost of Living Calculator",
+    "heading": "What does your salary actually buy?",
+    "subheading": "Enter your income and current city. See what your purchasing power looks like in Syracuse.",
+    "cities": [
+      { "value": "nyc", "label": "New York City" },
+      { "value": "brooklyn", "label": "Brooklyn" },
+      { "value": "boston", "label": "Boston" },
+      { "value": "dc", "label": "Washington, DC" },
+      { "value": "la", "label": "Los Angeles" },
+      { "value": "chicago", "label": "Chicago" },
+      { "value": "sf", "label": "San Francisco" }
+    ],
+    "defaultIncome": "150000",
+    "resultNumber": "$258,000",
+    "resultLabel": "Your $150,000 Syracuse salary buys what $258,000 buys in New York City",
+    "resultDetail": "Estimated monthly savings: $4,375 · Annual: $52,500",
+    "note": "Estimates based on C2ER cost-of-living indices (RentCafe, March 2026). Individual results vary."
+  },
+  "homePrices": {
+    "label": "Home Price Comparison",
+    "heading": "The numbers, city by city.",
+    "head": ["City / Metro", "Typical Home Value", "vs. Syracuse", "Source"],
+    "rows": [
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "<strong>Syracuse, NY</strong>" },
+          { "text": "<strong>$214,851</strong>", "class": "td-good" },
+          { "text": "—", "class": "td-good" },
+          { "text": "Redfin, Oct 2026" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "Chicago, IL metro" },
+          { "text": "$338,938" },
+          { "text": "1.6× more", "class": "td-bad" },
+          { "text": "Zillow, Oct 2025" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "Washington, DC metro" },
+          { "text": "$575,078" },
+          { "text": "2.7× more", "class": "td-bad" },
+          { "text": "Zillow, Oct 2025" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "New York, NY metro" },
+          { "text": "$730,098" },
+          { "text": "3.4× more", "class": "td-bad" },
+          { "text": "Zillow, Oct 2026" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "Boston, MA metro" },
+          { "text": "$724,414" },
+          { "text": "3.4× more", "class": "td-bad" },
+          { "text": "Zillow, Oct 2026" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "Los Angeles, CA metro" },
+          { "text": "$948,751" },
+          { "text": "4.4× more", "class": "td-bad" },
+          { "text": "Zillow, Oct 2026" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "<strong>Manhattan</strong>" },
+          { "text": "$2,730,991" },
+          { "text": "12.7× more", "class": "td-bad" },
+          { "text": "PayScale" }
+        ]
+      }
+    ]
+  },
+  "districts": [
+    {
+      "title": "Fayetteville-Manlius (FM Schools)",
+      "price": "$415,000",
+      "body": "Median sale in the FM school district, October 2026 (This is CNY). #28 of 597 in NY State, A+ Niche (2027). A 4BR colonial with a backyard and garage. In Boston, $500,000 buys a median-priced condo, likely under 900 square feet.",
+      "infoBox": "Fayetteville home values up 10% year-over-year as of April 2026 (Zillow). Citywide Syracuse prices: up 9.3% (Redfin, Oct 2026)."
+    },
+    {
+      "title": "Jamesville-DeWitt (JD Schools)",
+      "price": "$422,500",
+      "body": "Median sale in the JD district, October 2026 (This is CNY), edging past FM. #3 in the Syracuse area, #63 of 595 in NY State (Niche 2027). The two districts now price alike: choose on schools, commute, and congregation.",
+      "infoBox": "The 20% down payment on a $1.45M Brooklyn home ($290K+) exceeds the price of a median Syracuse city home ($214,851)."
+    }
+  ],
+  "star": {
+    "label": "NY State STAR Program",
+    "heading": "Your property tax bill is already lower than you think.",
+    "body": "Yes, Onondaga County property tax rates run 2.5–3.0% of assessed value — above the national average of ~1.1%. But absolute dollar bills are lower because home values are lower. A $215K home at 2.7% ≈ $5,805/year. A $730K NYC metro home at 0.9% ≈ $6,570/year — more in raw dollars, even at a lower rate.",
+    "head": ["Town", "Enhanced STAR Exemption (65+)", "Basic STAR Exemption"],
+    "rows": [
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "<strong>Town of DeWitt (JD District)</strong>" },
+          { "text": "$88,500", "class": "td-good" },
+          { "text": "$30,300", "class": "td-good" }
+        ]
+      },
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "<strong>Town of Manlius (FM District)</strong>" },
+          { "text": "$88,500", "class": "td-good" },
+          { "text": "$30,000", "class": "td-good" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "Town of Camillus" },
+          { "text": "$61,070" },
+          { "text": "$21,150" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "Town of Cicero" },
+          { "text": "$54,020" },
+          { "text": "$18,820" }
+        ]
+      }
+    ],
+    "note": "Source: NY State Department of Taxation and Finance, April 2026. DeWitt and Manlius exemptions among highest in Onondaga County."
+  },
+  "cta": {
+    "heading": "See your personal <span class=\"accent\">savings breakdown.</span>",
+    "subtitle": "The guide includes a city-specific cost comparison built for your household — including STAR exemption estimates, school zone maps, and neighborhood pricing.",
+    "button": "Get the Free Guide →"
+  }
+}

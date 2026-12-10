@@ -1,0 +1,25 @@
+---
+# Emits css/tokens.css from tools/tokens.json.
+#
+# The permalink is explicit on purpose. Without it Eleventy derives the output
+# path from this filename and writes `css/tokens.css/index.html` -- a junk
+# directory page that violates the "no index.html but the site root" invariant
+# the URL guard enforces. This is the second instance of that trap; CREDITS.md
+# is the first.
+permalink: "css/tokens.css"
+eleventyExcludeFromCollections: true
+---
+{#- The canonical Green Lakes properties, named `--gl-<token>`. The `gl-` prefix
+    keeps them clear of the neutrals css/styles.css already defines for itself
+    (--cream, --white, --text-*), so the two sheets cannot silently overwrite one
+    another. Nothing in this file is derived by hand: it is emitted from
+    tools/tokens.json, which tools/build_guide.py also reads.
+
+    Re-pointing the interior stylesheet at these properties is the recolour
+    child's work, not this build's. This file only makes the token source real
+    for the site instead of a validated file nobody reads. -#}
+:root {
+{%- for name, value in tokens.site %}
+  --gl-{{ name | replace("_", "-") }}: {{ value }};
+{%- endfor %}
+}
