@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+title: "Schools: JD & FM Districts — Shalom Syracuse"
+description: "Fayetteville-Manlius: #28 in New York State, A+ Niche, 95–98% graduation. Jamesville-DeWitt: #3 in the Syracuse area, A Niche. NYC private school: $42,728/yr. Here: $0."
+ogTitle: "JD & FM School Districts — Free Excellence — Shalom Syracuse"
+fonts: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+pageKey: schools
+footer:
+  tagline: short
+  legal: realestate
+modal:
+  subtitle: short
+---
+{% from "macros.njk" import facts, sectionHeader, badge, table, ctaBand, pageHero, statTile %}
+
+{{ pageHero(prose[pageKey].label, prose[pageKey].heading, prose[pageKey].intro) }}
+
+<section class="section">
+  <div class="container">
+    <div class="facts-strip flow-64">
+      {%- for item in prose[pageKey].facts %}
+      <div class="fact-item"><div class="fact-number">{{ item.number }}</div><div class="fact-label">{{ item.label }}</div></div>
+      {%- endfor %}
+    </div>
+
+    <div class="grid-2 split-40">
+      {%- for district in prose[pageKey].districts %}
+      <div class="card card-body">
+        <div class="badge-strip">
+          {%- for b in district.badges %}
+          {{ badge(b.text, b.tone) }}
+          {%- endfor %}
+        </div>
+        <h3 class="card-heading-sm">{{ district.name }}</h3>
+        <div class="stat-grid">
+          {%- for stat in district.stats %}
+          {{ statTile(stat.value, stat.label) }}
+          {%- endfor %}
+        </div>
+        <p class="text-body-tight flow-16">{{ district.body }}</p>
+        <div class="info-box">{{ district.infoBox }}</div>
+      </div>
+      {%- endfor %}
+    </div>
+
+    {{ sectionHeader(prose[pageKey].comparison.label, prose[pageKey].comparison.heading, prose[pageKey].comparison.subheading) }}
+    {{ table(prose[pageKey].comparison.head, prose[pageKey].comparison.rows) }}
+  </div>
+</section>
+
+{{ ctaBand(prose[pageKey].cta.heading, prose[pageKey].cta.subtitle, prose[pageKey].cta.button) }}

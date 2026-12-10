@@ -1,0 +1,15 @@
+{# The Green Lakes header. It sits inside the hero, over the photograph, which is
+   why it lives in the homepage template rather than in the shared header partial.
+   The nav set differs from the interior one too: Green Lakes leads with the five
+   showcase pages and "Homes & costs" instead of "Cost of Living". #}
+<header class="gl-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">Shalom Syracuse</a>
+    <nav>
+      {%- for item in site.greenLakesNav %}
+      <a class="nav-link" href="{{ item.href }}">{{ item.label }}</a>
+      {%- endfor %}
+    </nav>
+    <a class="btn btn-light btn-sm" href="{{ site.greenLakesNavCta.href }}">{{ site.greenLakesNavCta.label }}</a>
+  </div>
+</header>

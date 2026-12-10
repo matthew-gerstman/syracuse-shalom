@@ -1,0 +1,43 @@
+{#
+  The Green Lakes footer, used by the homepage only.
+
+  The photo credits list is not optional under CC BY-SA: it names each
+  photographer, the licence, and links to both the Commons file page and the
+  licence deed. It is rendered from site.photoCredits so it cannot drift from the
+  images the page actually shows.
+#}
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo logo-block" href="index.html">{{ site.name }}</a>
+        <p class="footer-tagline">{{ site.variants.tagline.home }}</p>
+      </div>
+      {%- for column in site.greenLakesFooterColumns %}
+      <div>
+        <h4>{{ column.heading }}</h4>
+        <ul>
+          {%- for link in column.links %}
+          {%- if link.href startsWith "http" %}
+          <li><a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>
+          {%- else %}
+          <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="legal">
+      <div>© 2026 {{ site.name }}. {{ site.variants.legal.provided.lead }} {{ site.variants.legal.provided.agent }}.</div>
+      <div class="credits">
+        Photo credits (Wikimedia Commons):
+        <ol>
+          {%- for credit in site.photoCredits %}
+          <li>{{ credit.caption }} <a href="{{ credit.authorUrl }}" target="_blank" rel="noopener noreferrer">{{ credit.author }}</a>, <a href="{{ credit.licenceUrl }}" target="_blank" rel="noopener noreferrer">{{ credit.licence }}</a></li>
+          {%- endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</footer>

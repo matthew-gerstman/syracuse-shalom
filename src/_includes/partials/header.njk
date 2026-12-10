@@ -1,0 +1,17 @@
+{# The interior header. One copy, used by all eight interior pages.
+   Active state is set by js/main.js from the current pathname, exactly as
+   before -- the markup does not duplicate that logic. #}
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">✡</span>
+      <span class="logo-text">Shalom <span>Syracuse</span></span>
+    </a>
+    <nav class="nav">
+      {%- for item in site.interiorNav %}
+      <a href="{{ item.href }}" class="nav-link">{{ item.label }}</a>
+      {%- endfor %}
+      <a href="{{ site.interiorNavCta.href }}" class="nav-link nav-cta">{{ site.interiorNavCta.label }}</a>
+    </nav>
+  </div>
+</header>
