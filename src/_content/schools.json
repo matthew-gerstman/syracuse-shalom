@@ -1,0 +1,148 @@
+{
+  "_note": [
+    "Prose for schools.html. The template arranges this; it holds no copy.",
+    "Figures that the guide also states come from tools/tokens.json via the",
+    "`fig` filter; per-district detail that only this page needs stays here."
+  ],
+  "label": "Jamesville-DeWitt & Fayetteville-Manlius",
+  "heading": "Free. Excellent. Yours<br>the day you move in.",
+  "intro": "In New York City, the average private school tuition is $42,728 per year. The elite schools charge $67,000–$75,300. Getting into a selective public high school means passing the SHSAT (17.7% of test-takers get an offer), winning a lottery, or paying. In Syracuse's top districts, you just move there.",
+  "facts": [
+    {
+      "number": "A+",
+      "label": "Fayetteville-Manlius Niche grade · #28 of 597 districts in New York State"
+    },
+    {
+      "number": "95–98%",
+      "label": "FM graduation rate, depending on measure · 98% high school math proficiency on state assessments"
+    },
+    {
+      "number": "$0",
+      "label": "Annual tuition at both districts — vs. $42,728 average NYC private school"
+    }
+  ],
+  "districts": [
+    {
+      "badges": [
+        { "text": "NICHE A+", "tone": "accent" },
+        { "text": "#28 in New York State", "tone": "positive" }
+      ],
+      "name": "Fayetteville-Manlius (FM)",
+      "stats": [
+        { "value": "1,320", "label": "Avg SAT score" },
+        { "value": "36", "label": "Varsity sports" },
+        { "value": "13:1", "label": "Student-teacher ratio" },
+        { "value": "11", "label": "National XC championships" }
+      ],
+      "body": "AP courses, Syracuse University dual-enrollment credit (SUPA), Model UN with 1,000+ delegates from across NY State, Mock Trial state championship (2016). A school that prepares students for college and for the world.",
+      "infoBox": "Median sale in the FM district: $415,000 (Oct 2026). In Boston, $500,000 buys a median-priced condo, likely under 900 square feet. No garage. No yard. No FM school district."
+    },
+    {
+      "badges": [
+        { "text": "NICHE A", "tone": "primary" },
+        { "text": "#3 in Syracuse Area", "tone": "neutral" }
+      ],
+      "name": "Jamesville-DeWitt (JD)",
+      "stats": [
+        { "value": "1,320", "label": "Avg SAT score" },
+        { "value": "#63", "label": "in New York State" },
+        { "value": "12:1", "label": "HS student-teacher ratio" },
+        { "value": "12", "label": "Academic career pathways" }
+      ],
+      "body": "Ranked #63 of 595 New York districts and #3 in the Syracuse area (Niche 2027). 12 academic pathways (Engineering, Pre-Health, CS, Film, Journalism, Business, and more). AP + SUPA + PLTW college credit. 27 varsity sports, plus girls flag football added in 2026.",
+      "infoBox": "Median sale in the JD district: $422,500 (Oct 2026), edging past FM. The 20% down payment on a $1.45M Brooklyn home exceeds the price of a median Syracuse city home."
+    }
+  ],
+  "comparison": {
+    "label": "The Full Comparison",
+    "heading": "$1.1M in tuition.<br>Or a mortgage on a house you own.",
+    "subheading": "Two children in NYC mid-range private school for 13 years costs approximately $1.1 million. None of it builds equity. In Fayetteville-Manlius or Jamesville-DeWitt, the tuition is zero and the house appreciates.",
+    "head": ["Metric", "FM District", "JD District", "NYC Private School", "NYC Specialized HS"],
+    "rows": [
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "Annual cost" },
+          { "text": "<strong>$0</strong>", "class": "td-good" },
+          { "text": "<strong>$0</strong>", "class": "td-good" },
+          { "text": "$42,728/yr avg", "class": "td-bad" },
+          { "text": "$0 (17.7% admission)" }
+        ]
+      },
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "Niche grade" },
+          { "text": "<strong>A+ (2027)</strong>", "class": "td-good" },
+          { "text": "<strong>A (2027)</strong>", "class": "td-good" },
+          { "text": "N/A" },
+          { "text": "Varies" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "NY State rank" },
+          { "text": "#28 of 597", "class": "td-good" },
+          { "text": "#63 of 595", "class": "td-good" },
+          { "text": "N/A" },
+          { "text": "N/A" }
+        ]
+      },
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "Graduation rate" },
+          { "text": "95–98%", "class": "td-good" },
+          { "text": "93–96%", "class": "td-good" },
+          { "text": "N/A" },
+          { "text": "~98% (selective)" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "Avg SAT score" },
+          { "text": "1,320" },
+          { "text": "1,320" },
+          { "text": "Varies widely" },
+          { "text": "1,400–1,550+" }
+        ]
+      },
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "Student-teacher ratio" },
+          { "text": "13:1", "class": "td-good" },
+          { "text": "13:1 district, 12:1 HS", "class": "td-good" },
+          { "text": "6:1 (NYC private avg)" },
+          { "text": "15–20:1" }
+        ]
+      },
+      {
+        "highlight": false,
+        "cells": [
+          { "text": "Access method" },
+          { "text": "Buy a house", "class": "td-good" },
+          { "text": "Buy a house", "class": "td-good" },
+          { "text": "Tuition + admissions", "class": "td-bad" },
+          { "text": "Pass SHSAT (17.7%)", "class": "td-bad" }
+        ]
+      },
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "Median home price" },
+          { "text": "$415,000 (Oct 2026)" },
+          { "text": "$422,500 (Oct 2026)" },
+          { "text": "Rent or $1M+ to buy", "colspan": 2 }
+        ]
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Get the <span class=\"accent\">school zone map.</span>",
+    "subtitle": "The guide includes exact FM and JD district boundaries, sample homes by price range in each zone, and commute times to Jewish community institutions.",
+    "button": "Download the Free Guide →"
+  }
+}

@@ -1,0 +1,85 @@
+{#
+  Shared page components.
+
+  Everything here replaces markup that nine hand-written pages repeated with
+  inline styles. Each macro is named for the job it does, so a later edit can
+  find every use of it.
+#}
+
+{# The three-up stat strip on six pages. #}
+{% macro facts(items) %}
+    <div class="facts-strip">
+      {%- for item in items %}
+      <div class="fact-item"><div class="fact-number">{{ item.number }}</div><div class="fact-label">{{ item.label }}</div></div>
+      {%- endfor %}
+    </div>
+{% endmacro %}
+
+{#
+  A centered section header: eyebrow label, heading, optional subheading.
+
+  This is the one that replaced the eight duplicated card headers on
+  neighborhoods.html, which were four <h2> and four <div> doing the same job in
+  two colours. A `<h2>` count returned 4 there and passed on a build with the
+  other four still inline.
+#}
+{% macro sectionHeader(label, heading, subheading) %}
+    <div class="section-header">
+      <span class="label">{{ label }}</span>
+      <h2 class="heading-lg">{{ heading | safe }}</h2>
+      {%- if subheading %}
+      <p class="subheading">{{ subheading }}</p>
+      {%- endif %}
+    </div>
+{% endmacro %}
+
+{# A filled pill: NICHE grades, district tags, risk ratings.
+
+   The tone is a meaning, not a paint: accent | positive | primary | neutral. It
+   used to default to `gold` and to accept `navy`/`navyLight`; those names are
+   gone, and the default is the accent tone they were reaching for. #}
+{% macro badge(text, tone) %}<span class="badge badge-{{ tone or 'accent' }}">{{ text }}</span>{% endmacro %}
+
+{# A table from content, so no page writes <table> markup by hand. #}
+{% macro table(head, rows) %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr>{% for cell in head %}<th>{{ cell }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {%- for row in rows %}
+          <tr{% if row.highlight %} class="highlight"{% endif %}>{% for cell in row.cells %}<td{% if cell.class %} class="{{ cell.class }}"{% endif %}{% if cell.colspan %} colspan="{{ cell.colspan }}"{% endif %}>{{ cell.text | safe }}</td>{% endfor %}</tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+{% endmacro %}
+
+{# The closing call to action on every interior page. #}
+{% macro ctaBand(heading, subtitle, button) %}
+<section class="cta-section">
+  <div class="container"><div class="cta-inner">
+    <h2 class="cta-title">{{ heading | safe }}</h2>
+    <p class="cta-subtitle">{{ subtitle }}</p>
+    <button onclick="openModal()" class="btn btn-primary btn-lg">{{ button }}</button>
+  </div></div>
+</section>
+{% endmacro %}
+
+{# The inner-page hero: label, headline, intro paragraph. #}
+{% macro pageHero(label, heading, intro) %}
+<div class="page-hero">
+  <div class="container"><div class="page-hero-inner">
+    <span class="label">{{ label }}</span>
+    <h1>{{ heading | safe }}</h1>
+    <p>{{ intro }}</p>
+  </div></div>
+</div>
+{% endmacro %}
+
+{# A stat tile inside a district card: the value, then its label. #}
+{% macro statTile(value, label) %}
+          <div class="stat-tile">
+            <div class="stat-tile-value">{{ value }}</div>
+            <div class="stat-tile-label">{{ label }}</div>
+          </div>
+{% endmacro %}

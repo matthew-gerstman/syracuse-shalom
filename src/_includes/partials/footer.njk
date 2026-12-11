@@ -1,0 +1,35 @@
+{#
+  The one interior footer.
+
+  Three things vary per page, and each is read from the page's own front matter
+  rather than defaulted away:
+
+    footer.tagline  short (6 pages) | long (community, cost-of-living)
+    footer.legal    realestate (6) | services (community, cost-of-living)
+
+  The homepage uses its own Green Lakes footer partial; it is the only page whose
+  tagline and legal line differ in wording rather than in length.
+
+  The Chabad of CNY link is unconditional. It used to be present on five of the
+  nine pages with no pattern in the code, so collapsing four footer variants
+  into one had to settle it one way; the decision was "all nine". The four pages
+  that lacked it (agent, micron, neighborhoods, visit) gain it, which is the one
+  permitted rendered-text change in this build.
+#}
+{%- set tagline = site.variants.tagline[footer.tagline or "short"] %}
+{%- set legal = site.variants.legal[footer.legal or "realestate"] %}
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-mark">✡</span><span class="logo-text">Shalom <span>Syracuse</span></span></a>
+        <p>{{ tagline }}</p>
+      </div>
+      {%- for column in site.footerColumns %}
+      <div class="footer-col"><h4>{{ column.heading }}</h4><ul class="footer-links">{% for link in column.links %}<li><a href="{{ link.href }}">{{ link.label }}</a></li>{% endfor %}</ul></div>
+      {%- endfor %}
+      <div class="footer-col"><h4>Community</h4><ul class="footer-links">{% for link in site.communityLinks %}<li><a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>{% endfor %}</ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 {{ site.name }} · {{ legal.lead }} <span class="footer-accent">{{ legal.agent }}</span></span><span>shalomsyracuse.com</span></div>
+  </div>
+</footer>

@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+title: "Syracuse Neighborhood Guides — Shalom Syracuse"
+description: "Four neighborhoods, 2026 prices from $365K to $441K. School zone maps, synagogue proximity, commute times, and current pricing for Syracuse's top Jewish-adjacent suburbs."
+ogTitle: "Neighborhood Guide: DeWitt, Fayetteville, Manlius, Jamesville — Shalom Syracuse"
+fonts: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+pageKey: neighborhoods
+footer:
+  tagline: short
+  legal: realestate
+modal:
+  subtitle: short
+---
+{% from "macros.njk" import ctaBand, pageHero %}
+
+{{ pageHero(prose[pageKey].label, prose[pageKey].heading, prose[pageKey].intro) }}
+
+<section class="section">
+  <div class="container">
+    <div class="card-stack">
+      {%- for card in prose[pageKey].cards %}
+      <div class="card card-visible">
+        <div class="card-body">
+          <div class="card-header-row">
+            <div>
+              <span class="badge badge-{{ card.badgeTone }} badge-row">{{ card.badge }}</span>
+              <h2 class="card-heading">{{ card.name }}</h2>
+            </div>
+            <div class="card-header-right">
+              <div class="card-price">{{ card.price }}</div>
+              <div class="card-price-note">{{ card.priceNote }}</div>
+            </div>
+          </div>
+          <div class="grid-3 fact-row">
+            {%- for fact in card.facts %}
+            <div><div class="mini-label">{{ fact.label }}</div><div class="{{ 'text-accent-strong' if fact.tone == 'forest' else 'card-lead-tight' }}">{{ fact.value }}</div></div>
+            {%- endfor %}
+          </div>
+          <p class="text-body-neighborhood">{{ card.body }}</p>
+          {%- if card.infoBox %}
+          <div class="info-box info-box-16">{{ card.infoBox | safe }}</div>
+          {%- endif %}
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{{ ctaBand(prose[pageKey].cta.heading, prose[pageKey].cta.subtitle, prose[pageKey].cta.button) }}

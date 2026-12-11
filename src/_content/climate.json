@@ -1,0 +1,93 @@
+{
+  "_note": "Prose for climate.html. The template arranges this; it holds no copy.",
+  "label": "Climate Resilience · Great Lakes Region",
+  "heading": "While Miami floods and<br>Phoenix bakes, Syracuse <span class=\"accent\">thrives.</span>",
+  "intro": "In 2013, Trulia named Syracuse the safest American city from the five major natural disasters. Since then, Harvard Center for the Environment reporting, CBS News, and a 2026 University of Rochester and RIT symposium have all pointed to the Great Lakes region as a climate haven. The case has never been stronger.",
+  "facts": [
+    { "number": "$16,122", "label": "Annual homeowner's insurance in Miami vs. a fraction of that in Syracuse — MoneyGeek, Dec 2026 ($250K dwelling)" },
+    { "number": "20%", "label": "Of the world's surface freshwater in the Great Lakes — Syracuse is 35 miles from Lake Ontario" },
+    { "number": "LOW", "label": "New York's wildfire risk per FEMA National Risk Index — California's is rated VERY HIGH" }
+  ],
+  "insurance": {
+    "label": "The Insurance Argument",
+    "heading": "Climate risk is now a line item on your mortgage.",
+    "paragraphs": [
+      "Florida homeowners pay an average of $10,384/year for homeowner's insurance — rising to $16,122/year in Miami. State Farm and Allstate stopped writing new policies in California in 2023. Multiple Florida carriers became insolvent after Hurricanes Ian and Helene.",
+      "In suburban CNY, away from creek corridors, homeowner's insurance is a fraction of those costs. Over a 30-year mortgage, that difference compounds into tens of thousands of dollars — not counting the equity risk of a property whose value is compressed by climate risk scores."
+    ],
+    "head": ["City / State", "Avg Annual Insurance"],
+    "rows": [
+      {
+        "highlight": true,
+        "cells": [
+          { "text": "<strong>Syracuse, NY suburbs</strong>" },
+          { "text": "<strong>Comparable to or below NYC</strong>", "class": "td-good" }
+        ]
+      },
+      { "highlight": false, "cells": [{ "text": "National average" }, { "text": "$3,467" }] },
+      { "highlight": false, "cells": [{ "text": "New York City" }, { "text": "~$1,992" }] },
+      { "highlight": false, "cells": [{ "text": "Florida (statewide)" }, { "text": "$10,384", "class": "td-bad" }] },
+      { "highlight": false, "cells": [{ "text": "Miami, FL" }, { "text": "$16,122", "class": "td-bad" }] },
+      { "highlight": false, "cells": [{ "text": "New Orleans, LA" }, { "text": "$8,196", "class": "td-bad" }] }
+    ],
+    "note": "Sources: MoneyGeek, Dec 2026 (Miami, Florida, national; $250K dwelling); Insurify, Dec 2026 (New Orleans; $300K dwelling) and 2025 (NYC). Syracuse premiums depend mostly on age of home and creek proximity."
+  },
+  "risks": {
+    "label": "Wildfire · Flooding · Hurricanes",
+    "heading": "The risks that aren't here.",
+    "items": [
+      {
+        "icon": "🔥",
+        "name": "Wildfire",
+        "badge": "NY: LOW RISK",
+        "body": "In 2024: New York had 125 fires burning 6,496 acres. California had 8,316 fires burning 1,081,144 acres — 166× more (NIFC). FEMA rates NY wildfire risk LOW; California VERY HIGH."
+      },
+      {
+        "icon": "🌊",
+        "name": "Flooding",
+        "badge": "LOCALIZED — NOT EXISTENTIAL",
+        "body": "About 10.9% of Syracuse properties face flood risk over the next 30 years, concentrated along the Onondaga and Ley Creek corridors (First Street, Dec 2026). This is real — buyers near Onondaga Creek should know it. But Miami is considering managed neighborhood retreat. These are categorically different problems. Suburban CNY outside flood zones: minimal exposure."
+      },
+      {
+        "icon": "🌀",
+        "name": "Hurricanes & Tornadoes",
+        "badge": "VERY LOW RISK",
+        "body": "Upstate NY sits ~300 miles from the Atlantic. The Appalachians weaken storm intensity before systems reach CNY. Six of the ten counties with highest tropical cyclone risk in the US are in Florida. Zero are in Onondaga County."
+      }
+    ]
+  },
+  "media": {
+    "label": "The Media Has Noticed",
+    "labelCorrect": "The Media Has Noticed",
+    "heading": "This isn't marketing. It's consensus.",
+    "testimonials": [
+      {
+        "quote": "\"Cold, snowy Syracuse and Buffalo could be shelters from the storms.\"",
+        "initial": "P",
+        "name": "David Pogue",
+        "from": "CBS News · Author, How to Prepare for Climate Change (2021)"
+      },
+      {
+        "quote": "\"Whether we like it or not … climate migration is happening and people are moving, actively, to places where they feel they will be at least partially isolated from lack of water, hurricanes intensifying, violent eruptions of nature.\"",
+        "initial": "U",
+        "name": "Tanya Bakhmetyeva",
+        "from": "University of Rochester · Climate Havens Symposium (UR and RIT), April 2026"
+      },
+      {
+        "quote": "\"Far from coasts, cities like Rochester, Buffalo and Duluth don't face hurricanes or storm surges.\"",
+        "initial": "A",
+        "name": "Associated Press",
+        "from": "National wire story on Great Lakes climate havens, May 2025"
+      }
+    ]
+  },
+  "snow": {
+    "lead": "On the snow:",
+    "body": "Syracuse averages 127.8 inches a season (NOAA 1991–2020 normal), and 2025–26 brought 143.1 inches. That's real. It's also why your water costs less, your insurance is manageable, and your county isn't debating managed retreat from rising seas. Song Mountain ski resort is 30 minutes south. The Adirondacks are 2–3 hours away. For the right family, it's a feature list, not a liability."
+  },
+  "cta": {
+    "heading": "Build equity in a place that <span class=\"accent\">won't flood.</span>",
+    "subtitle": "The guide includes a neighborhood-by-neighborhood flood zone breakdown and a comparison of climate risk scores for Syracuse suburbs vs. your current city.",
+    "button": "Download the Free Guide →"
+  }
+}

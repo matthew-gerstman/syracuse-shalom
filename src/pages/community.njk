@@ -1,0 +1,72 @@
+---
+layout: layouts/base.njk
+title: "Jewish Community — Shalom Syracuse"
+description: "Temple Concord founded 1839 — older than the city. Six synagogues, JCC, Hebrew Day School, mikvah, Chabad, and a Federation operating since 1918. The Jewish case for Syracuse."
+ogTitle: "Jewish Community in Syracuse, NY — Shalom Syracuse"
+fonts: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+pageKey: community
+footer:
+  tagline: long
+  legal: services
+modal:
+  subtitle: complete
+---
+{% from "macros.njk" import sectionHeader, table, ctaBand, pageHero %}
+
+{{ pageHero(prose[pageKey].label, prose[pageKey].heading, prose[pageKey].intro) }}
+
+<section class="section">
+  <div class="container">
+    <div class="facts-strip flow-64">
+      {%- for item in prose[pageKey].facts %}
+      <div class="fact-item"><div class="fact-number">{{ item.number }}</div><div class="fact-label">{{ item.label }}</div></div>
+      {%- endfor %}
+    </div>
+    {{ sectionHeader(prose[pageKey].directory.label, prose[pageKey].directory.heading, prose[pageKey].directory.subheading) }}
+    <div class="flow-64">
+      {{ table(prose[pageKey].directory.head, prose[pageKey].directory.rows) }}
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    <div class="grid-2 split-wide">
+      <div>
+        <span class="label">{{ prose[pageKey].jcc.label }}</span>
+        <h2 class="heading-md heading-16">{{ prose[pageKey].jcc.heading }}</h2>
+        {%- for paragraph in prose[pageKey].jcc.paragraphs %}
+        <p class="text-body">{{ paragraph }}</p>
+        {%- endfor %}
+        <div class="info-box info-box-24">{{ prose[pageKey].jcc.infoBox }}</div>
+      </div>
+      <div>
+        <span class="label">{{ prose[pageKey].daySchool.label }}</span>
+        <h2 class="heading-md heading-16">{{ prose[pageKey].daySchool.heading }}</h2>
+        {%- for paragraph in prose[pageKey].daySchool.paragraphs %}
+        <p class="text-body">{{ paragraph }}</p>
+        {%- endfor %}
+        <span class="label label-block">{{ prose[pageKey].daySchool.kosherLabel }}</span>
+        <p class="text-body-last kosher-body">{{ prose[pageKey].daySchool.kosherBody }}</p>
+        <a href="{{ prose[pageKey].daySchool.kosherLink.href }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary osyr-link">{{ prose[pageKey].daySchool.kosherLink.label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    {{ sectionHeader(prose[pageKey].university.label, prose[pageKey].university.heading, prose[pageKey].university.subheading) }}
+    <div class="grid-3">
+      {%- for card in prose[pageKey].university.cards %}
+      <div class="card card-body">
+        <div class="card-icon">{{ card.icon }}</div>
+        <div class="card-lead">{{ card.title }}</div>
+        <p class="text-body-tight">{{ card.body }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{{ ctaBand(prose[pageKey].cta.heading, prose[pageKey].cta.subtitle, prose[pageKey].cta.button) }}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="{{ fonts }}" rel="stylesheet">
+  {#- The theme sheet, then the component sheet, then the token sheet. Order is
+      load-bearing twice over: the component classes have the same specificity as
+      the theme's, so loading utilities second is what lets `.card-tight` and
+      `.btn-block` win over `.card-body` and `.btn` without escalating
+      specificities; and every colour in both sheets resolves through a `--gl-*`
+      property, so tokens.css has to be in the cascade for any of it to paint.
+
+      Before this, css/styles.css referenced `--navy*`/`--gold*` that nothing
+      defined: the declarations were invalid and the eight interior pages fell
+      back to inherited colour, which is why they rendered white-on-cream. -#}
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/tokens.css">
+
+  <!-- SEO & Social. Every value below is derived from `title`, `description`,
+       `canonical` and `ogTitle`, which pages declare in front matter and
+       pages.11tydata.js computes. Nothing here is hand-copied per page. -->
+  <meta name="description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:title" content="{{ ogTitle or title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ site.origin }}{{ ogImage or site.defaultOgImage }}">
+  <meta property="og:image:width" content="{{ site.ogImageWidth }}">
+  <meta property="og:image:height" content="{{ site.ogImageHeight }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ ogTitle or title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ site.origin }}{{ ogImage or site.defaultOgImage }}">
+  <link rel="canonical" href="{{ canonical }}">
+</head>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+
+{% include "partials/header.njk" %}
+
+{{ content | safe }}
+
+{% include "partials/modal.njk" %}
+{% include "partials/sticky-cta.njk" %}
+{% include "partials/footer.njk" %}
+
+<script src="js/main.js"></script>
+</body>
+</html>

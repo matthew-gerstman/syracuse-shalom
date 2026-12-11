@@ -1,0 +1,69 @@
+{
+  "_note": "Prose for neighborhoods.html. The four cards are one shape rendered four times; the eight card headers this page used to hold are now a single section partial.",
+  "label": "Where to Live in Syracuse",
+  "heading": "Every neighborhood.<br>Every price range.",
+  "intro": "The right neighborhood depends on your priorities: FM or JD school district, walking distance to Sha'arei Torah or Chabad, proximity to the JCC campus, commute to downtown or the Micron corridor. This guide covers all of it.",
+  "cards": [
+    {
+      "badge": "FM School District · A+ Niche",
+      "badgeTone": "accent",
+      "name": "Fayetteville",
+      "price": "$415,000",
+      "priceNote": "FM district median sale, Oct 2026",
+      "facts": [
+        { "label": "To Chabad", "value": "~12 min drive", "tone": "plain" },
+        { "label": "To JCC/Day School", "value": "~8 min drive", "tone": "plain" },
+        { "label": "School District", "value": "Fayetteville-Manlius (A+)", "tone": "forest" }
+      ],
+      "body": "Fayetteville is the closest thing to a quintessential Upstate NY suburban village — tree-lined streets, a walkable main street with a library and post office, established neighborhoods with mature landscaping. At $400,000–$550,000 you get 3–4 bedrooms, a garage, and a real yard. The FM school district is the draw: #28 of 597 in New York State (Niche 2027), a 95–98% graduation rate, and 11 national cross-country championships.",
+      "infoBox": ""
+    },
+    {
+      "badge": "FM School District · A+ Niche",
+      "badgeTone": "accent",
+      "name": "Manlius",
+      "price": "$441,400",
+      "priceNote": "Average sale, year to date through Nov 10, 2026",
+      "facts": [
+        { "label": "To Chabad", "value": "~15 min drive", "tone": "plain" },
+        { "label": "To JCC/Day School", "value": "~10 min drive", "tone": "plain" },
+        { "label": "School District", "value": "Fayetteville-Manlius (A+)", "tone": "forest" }
+      ],
+      "body": "Manlius sits at the higher end of the FM district — more new construction and larger lots. The Manlius village green has a historic feel. Buyers at $500,000+ here get 4–5 bedrooms, 2,500+ sq ft, and often newer kitchens and systems. The Town of Manlius STAR exemption (Enhanced: $88,500; Basic: $30,000) applies here.",
+      "infoBox": ""
+    },
+    {
+      "badge": "JD School District · Niche A · #3 in Syracuse Area",
+      "badgeTone": "primary",
+      "name": "DeWitt",
+      "price": "$422,500",
+      "priceNote": "JD district median sale, Oct 2026",
+      "facts": [
+        { "label": "To Chabad", "value": "~5 min drive", "tone": "plain" },
+        { "label": "To JCC/Day School", "value": "~5 min drive", "tone": "plain" },
+        { "label": "School District", "value": "Jamesville-DeWitt (A, #3 Syracuse area)", "tone": "plain" }
+      ],
+      "body": "DeWitt is the Jewish community's home base. The Federation, JCC, and Hebrew Day School are all on Thompson Road in DeWitt. Sha'arei Torah and Temple Adath Yeshurun are nearby. Chabad is a short drive. The JD district median was $422,500 in October 2026, edging past FM; that buys a genuine family home (yard, garage) in the #3-ranked district in the Syracuse area (Niche 2027). DeWitt has among the highest STAR exemptions in the county: Enhanced $88,500, Basic $30,300 (NY State, Apr 2026).",
+      "infoBox": "<strong>The DeWitt advantage for observant families:</strong> The highest concentration of Jewish infrastructure in the Syracuse area is within a 10-minute radius of DeWitt — making it the closest thing in CNY to a walkable Jewish neighborhood."
+    },
+    {
+      "badge": "JD School District · Niche A",
+      "badgeTone": "primary",
+      "name": "Jamesville",
+      "price": "$365,000",
+      "priceNote": "Median sold, Realtor.com, Apr 2026",
+      "facts": [
+        { "label": "To Chabad", "value": "~12 min drive", "tone": "plain" },
+        { "label": "To JCC/Day School", "value": "~10 min drive", "tone": "plain" },
+        { "label": "School District", "value": "Jamesville-DeWitt (A, #3 Syracuse area)", "tone": "plain" }
+      ],
+      "body": "Jamesville is the more rural end of the JD district — quiet streets, more land, the Jamesville Reservoir nearby. At $365K median you get more space than DeWitt proper. Buyers looking for a bigger yard, more privacy, or newer construction find Jamesville appealing. Still about 20 minutes to downtown Syracuse and 10 to the JCC.",
+      "infoBox": ""
+    }
+  ],
+  "cta": {
+    "heading": "Get the full <span class=\"accent\">neighborhood map.</span>",
+    "subtitle": "The guide includes a detailed map showing every neighborhood relative to Jewish institutions, school district boundaries, and current available inventory by price range.",
+    "button": "Download the Free Guide →"
+  }
+}

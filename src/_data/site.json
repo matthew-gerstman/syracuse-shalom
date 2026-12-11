@@ -1,0 +1,175 @@
+{
+  "_note": [
+    "Site-wide strings and link sets. Everything that nine hand-written pages",
+    "used to repeat lives here once.",
+    "",
+    "`variants` holds the forms that genuinely differ per page. A page picks one",
+    "by name in its own front matter, so the pages that differ say so on the",
+    "page that makes them -- and the majority form is the default."
+  ],
+
+  "origin": "https://shalomsyracuse.com",
+  "name": "Shalom Syracuse",
+  "defaultOgImage": "/og-image.png",
+  "ogImageWidth": "1200",
+  "ogImageHeight": "630",
+
+  "interiorNav": [
+    { "href": "index.html", "label": "Home" },
+    { "href": "community.html", "label": "Jewish Community" },
+    { "href": "cost-of-living.html", "label": "Cost of Living" },
+    { "href": "schools.html", "label": "Schools" },
+    { "href": "climate.html", "label": "Climate" },
+    { "href": "micron.html", "label": "Economy" },
+    { "href": "visit.html", "label": "Plan a Visit" }
+  ],
+  "interiorNavCta": { "href": "agent.html", "label": "Get the Guide" },
+
+  "greenLakesNav": [
+    { "href": "community.html", "label": "Jewish community" },
+    { "href": "cost-of-living.html", "label": "Homes & costs" },
+    { "href": "schools.html", "label": "Schools" },
+    { "href": "neighborhoods.html", "label": "Neighborhoods" },
+    { "href": "visit.html", "label": "Visit" }
+  ],
+  "greenLakesNavCta": { "href": "agent.html", "label": "Get the guide" },
+
+  "footerColumns": [
+    {
+      "heading": "The Case",
+      "links": [
+        { "href": "community.html", "label": "Jewish Community" },
+        { "href": "cost-of-living.html", "label": "Cost of Living" },
+        { "href": "schools.html", "label": "Schools" },
+        { "href": "climate.html", "label": "Climate" },
+        { "href": "micron.html", "label": "Economy" }
+      ]
+    },
+    {
+      "heading": "Get Moving",
+      "links": [
+        { "href": "neighborhoods.html", "label": "Neighborhoods" },
+        { "href": "visit.html", "label": "Plan a Visit" },
+        { "href": "agent.html", "label": "Meet Your Agent" }
+      ]
+    }
+  ],
+
+  "communityLinks": [
+    {
+      "href": "https://jewishfederationcny.org",
+      "label": "Jewish Federation CNY"
+    },
+    { "href": "https://jccsyr.org", "label": "JCC of Syracuse" },
+    {
+      "href": "https://chabadsyracuse.com",
+      "label": "Chabad of CNY"
+    }
+  ],
+
+  "greenLakesFooterColumns": [
+    {
+      "heading": "Explore",
+      "links": [
+        { "href": "community.html", "label": "Jewish community" },
+        { "href": "cost-of-living.html", "label": "Homes & costs" },
+        { "href": "schools.html", "label": "Schools" },
+        { "href": "neighborhoods.html", "label": "Neighborhoods" },
+        { "href": "climate.html", "label": "Climate" },
+        { "href": "micron.html", "label": "Economy" }
+      ]
+    },
+    {
+      "heading": "Come see",
+      "links": [
+        { "href": "visit.html", "label": "Plan a visit" },
+        { "href": "agent.html", "label": "Meet your agent" },
+        { "href": "agent.html", "label": "Download the guide" }
+      ]
+    },
+    {
+      "heading": "Community",
+      "links": [
+        {
+          "href": "https://jewishfederationcny.org",
+          "label": "Jewish Federation of CNY"
+        },
+        { "href": "https://jccsyr.org", "label": "Sam Pomeranz JCC" },
+        { "href": "https://chabadsyracuse.com", "label": "Chabad of CNY" },
+        { "href": "https://templeconcord.org", "label": "Temple Concord" }
+      ]
+    }
+  ],
+
+  "photoCredits": [
+    {
+      "caption": "Round Lake, Green Lakes State Park.",
+      "author": "DASonnenfeld",
+      "authorUrl": "https://commons.wikimedia.org/wiki/File:Round-Lake-GLSP-2016-09.jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "caption": "Green Street, Syracuse.",
+      "author": "Michael Scialdone",
+      "authorUrl": "https://commons.wikimedia.org/wiki/File:Green_Street,_Syracuse,_New_York.jpg",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "caption": "Thornden Park lily pond.",
+      "author": "DASonnenfeld",
+      "authorUrl": "https://commons.wikimedia.org/wiki/File:Thornden-Park-lily-pond-2016-07.jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "caption": "Temple Society of Concord interior.",
+      "author": "Noahedits",
+      "authorUrl": "https://commons.wikimedia.org/wiki/File:Temple_Society_of_Concord_interior_2.jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "caption": "Westcott, Syracuse.",
+      "author": "Idawriter",
+      "authorUrl": "https://commons.wikimedia.org/wiki/File:Westcott,_Syracuse,_NY_13210,_USA_-_panoramio.jpg",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+
+  "variants": {
+    "tagline": {
+      "short": "The Jewish family's guide to relocating in Central New York.",
+      "long": "The Jewish family's guide to relocating in Central New York. Real community, real numbers, real homes.",
+      "home": "A guide for Jewish families considering Central New York."
+    },
+    "legal": {
+      "realestate": {
+        "lead": "Real estate:",
+        "agent": "[Agent Name], Licensed NYS"
+      },
+      "services": {
+        "lead": "Real estate services:",
+        "agent": "[Agent Name], Licensed NYS Real Estate Agent"
+      },
+      "provided": {
+        "lead": "Real estate services provided by",
+        "agent": "[Agent Name], Licensed NYS Real Estate Agent"
+      }
+    },
+    "modal": {
+      "short": "The Jewish Family's Guide to Relocating to Syracuse — neighborhoods, community map, cost comparison, and more.",
+      "complete": "The Jewish Family's Complete Guide to Relocating to Syracuse — neighborhoods, community map, cost comparison, and more.",
+      "completeHome": "The Jewish Family's Complete Guide to Relocating to Syracuse — neighborhoods, schools, community map, cost comparison, and more."
+    },
+    "modalNote": {
+      "short": "No spam. Unsubscribe anytime.",
+      "home": "No spam. Unsubscribe anytime. Your email goes directly to a local Syracuse agent."
+    }
+  },
+
+  "modalSubmit": "Send Me the Guide →",
+  "stickyCta": "📖 Get the Free Jewish Family's Guide"
+}
