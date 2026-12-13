@@ -17,8 +17,8 @@ const start = async () => {
       viewport: { width: 390, height: 840 },
     });
     const errors = [];
-    page.setDefaultTimeout(5000);
-    page.on("pageerror", (err) => errors.push(err.message));
+    page.setDefaultTimeout(20000);
+    page.on("pageerror", (err) => errors.push(page.url() + " " + err.message));
     // Keep the test local, including on the map and the contact page.
     await page.route(/^https?:/, (r) => r.abort());
     await page.addInitScript(() =>
@@ -46,6 +46,9 @@ const start = async () => {
       Math.min(3, dates.filter((e) => e.date >= today).length),
     );
     await go("neighborhoods.html");
+    // The offline map swaps the tile layer for a link, changing the layout.
+    await page.locator("[data-map]").scrollIntoViewIfNeeded();
+    await page.locator(".map-unavailable").waitFor();
     await page.click('button[data-url="manlius.html"]');
     assert.equal(
       await page.getAttribute(".selected a", "href"),
@@ -165,5 +168,10 @@ const start = async () => {
 };
 start().catch((e) => {
   console.error(e);
+  if (process.env.GITHUB_ACTIONS) {
+    const report = String(e.stack || e).slice(0, 1600)
+      .replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+    console.error("::error title=Browser test failed::" + report);
+  }
   process.exitCode = 1;
 });

@@ -68,11 +68,14 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Guard the built site
-        run: |
-          npm run check:build
-          npm run check:text
-          npm run check:browser
+      - name: Check routes, assets and metadata
+        run: npm run check:build
+
+      - name: Check reviewed copy
+        run: npm run check:text
+
+      - name: Test browser interactions and layouts
+        run: npm run check:browser
 
       - uses: actions/upload-pages-artifact@v3
         with:
