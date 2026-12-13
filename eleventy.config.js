@@ -30,16 +30,20 @@ module.exports = function (config) {
     }),
   );
 
-  config.addFilter("photoSizes", (key) => {
-    const widths = fs
-      .readdirSync("src/public/photos")
-      .map((f) => f.match(/^(.+)-(\d+)\.webp$/))
-      .filter((m) => m && m[1] === key)
-      .map((m) => Number(m[2]))
-      .sort((a, b) => a - b);
-    if (widths.length < 2) throw new Error("Missing responsive images for " + key);
-    return widths;
-  });
+  config.addWatchTarget("photos");
+  config.addWatchTarget("tools/images.cjs");
+  const { buildImages } = require("./tools/images.cjs");
+  config.addGlobalData("images", () => buildImages("_site"));
+  config.addFilter("fallback", (variants) => variants.find((v) => v.jpg));
+  config.addFilter("candidates", (variants, format, max = Infinity) =>
+    variants
+      .filter((v) => v.width <= max || v === variants[0])
+      .map((v) => v[format].url + " " + v.width + "w")
+      .join(", "),
+  );
+  config.addFilter("localPhoto", (ref) =>
+    ref.startsWith("photo:") ? ref.slice(6) : "",
+  );
   config.addFilter("jsonAttr", JSON.stringify);
   config.addFilter("uris", encodeURIComponent);
   config.addFilter("children", (pages, parent) =>

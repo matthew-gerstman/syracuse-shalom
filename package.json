@@ -10,12 +10,14 @@
     "check:palette": "python3 tools/check_palette.py",
     "check:build": "python3 tools/check_build.py",
     "check:text": "python3 tools/check_rendered_text.py",
-    "check": "npm run check:palette && npm run build && npm run check:build && npm run check:text",
-    "check:browser": "node tools/check_browser.cjs"
+    "check": "npm run check:palette && npm run build && npm run check:build && npm run check:images && npm run check:text",
+    "check:browser": "node tools/check_browser.cjs",
+    "check:images": "node tools/check_images.cjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
-    "playwright-core": "^1.66.0"
+    "playwright-core": "^1.66.0",
+    "sharp": "0.35.6"
   },
   "dependencies": {
     "leaflet": "^1.9.4"

@@ -1,5 +1,5 @@
 // Shared by the editor and Eleventy. Never interpolate unchecked links or path components.
-function validate(homes) {
+function validate(homes, localKeys) {
   if (!Array.isArray(homes)) throw Error("Expected a property list.");
   const ids = new Set();
   for (const h of homes) {
@@ -32,7 +32,14 @@ function validate(homes) {
     }
     if (!Array.isArray(h.images) || !h.images.length)
       throw Error("Include at least one approved photograph.");
-    for (const url of [h.source, ...h.images, ...(h.plan ? [h.plan] : [])]) {
+    const remote = [];
+    for (const ref of h.images) {
+      if (typeof ref === "string" && /^photo:[a-z0-9-]+$/.test(ref)) {
+        if (localKeys && !localKeys.has(ref.slice(6)))
+          throw Error("Unknown local photo: " + ref);
+      } else remote.push(ref);
+    }
+    for (const url of [h.source, ...remote, ...(h.plan ? [h.plan] : [])]) {
       if (
         typeof url !== "string" ||
         !url.startsWith("https://") ||

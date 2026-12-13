@@ -5,9 +5,9 @@
   <h1>{{ h.address|escape }}</h1>
   <div class="gallery">
     {% for src in h.images %}
-      <a href="{{ src|escape }}">
-        <img src="{{ src|escape }}"
-             alt="View {{ loop.index }} of {{ h.address|escape }}">
+      {% set key = src|localPhoto %}
+      <a href="{{ (images[key].standard|last).webp.url if key else src }}">
+        {{ propertyPhoto(src, 'View '+loop.index+' of '+h.address, 'listing', loop.first) }}
       </a>
     {% endfor %}
   </div>

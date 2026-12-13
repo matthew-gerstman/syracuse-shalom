@@ -6,6 +6,61 @@ const { chromium } = require("playwright-core");
 const { validate } = require("../src/js/property");
 const dates = require("../src/_content/events.json");
 const base = pathToFileURL(path.resolve("_site") + "/");
+// Each context has an empty cache so a large image from the previous
+// device cannot satisfy a test of a smaller one.
+async function checkResponsiveImages(browser) {
+  for (const [width, dpr, slow] of [
+    [382, 1, false],
+    [382, 3, false],
+    [382, 3, true],
+    [1440, 2, false],
+  ]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 720 },
+      deviceScaleFactor: dpr,
+      isMobile: width < 500,
+    });
+    try {
+      const requested = [];
+      await page.route(/^https?:/, (route) => route.abort());
+      await page.addInitScript(
+        (slow) =>
+          Object.defineProperty(navigator, "connection", {
+            value: { saveData: slow, effectiveType: slow ? "3g" : "4g" },
+          }),
+        slow,
+      );
+      page.on("request", (request) => {
+        if (request.url().includes("/photos/")) requested.push(request.url());
+      });
+      await page.goto(new URL("index.html", base).href);
+      await page.locator(".school").scrollIntoViewIfNeeded();
+      const [hero, school] = await page.evaluate(async () => {
+        const photos = [".hero img", ".school img"].map((sel) =>
+          document.querySelector(sel),
+        );
+        await Promise.all(photos.map((img) => img.decode()));
+        return photos.map((img) => img.currentSrc);
+      });
+      assert.equal(hero.includes("-portrait-"), width < 500);
+      assert.match(hero, /\.avif$/);
+      const pixels = (url) => Number(url.match(/-(\d+)\.avif$/)[1]);
+      assert(
+        pixels(hero) >= width * dpr && pixels(hero) < width * dpr * 1.4,
+        hero,
+      );
+      if (slow) assert(pixels(school) <= 800, school);
+      for (const key of ["round-lake", "childhood"])
+        assert.equal(
+          requested.filter((url) => url.includes("/" + key + "-")).length,
+          1,
+          "Duplicate request for " + key,
+        );
+    } finally {
+      await page.close();
+    }
+  }
+}
 const start = async () => {
   const browser = await chromium.launch(
     process.env.CHROME_PATH
@@ -33,7 +88,9 @@ const start = async () => {
     const openContact = async (selector) => {
       await page.click(selector);
       await page.waitForURL("**/agent.html?**");
-      await page.waitForFunction(() => !!document.querySelector("#contact")?.onsubmit);
+      await page.waitForFunction(
+        () => !!document.querySelector("#contact")?.onsubmit,
+      );
     };
     const value = (s) => page.inputValue(s);
     const text = (s) => page.innerText(s);
@@ -204,6 +261,7 @@ const start = async () => {
       ),
       "light",
     );
+    await checkResponsiveImages(browser);
     assert.deepEqual(errors, []);
     console.log(
       "PASS",

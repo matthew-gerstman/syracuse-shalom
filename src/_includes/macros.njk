@@ -10,9 +10,45 @@
     <path d="M5 19 19 5M6 5h13v13" />
   </svg>
 {% endmacro %}
-{% macro picture(key,shape='story',eager=false) %}
-  {% set widths = key|photoSizes %}
-  <img src="photos/{{ key }}-{{ widths[1] }}.webp" alt="{{ photos[key][0]|escape }}" srcset="{% for w in widths %}photos/{{ key }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{% if shape=='hero' %}(max-width: 1050px) 1080px, 100vw{% elif shape=='half' %}(max-width: 850px) 95vw, (max-width: 1180px) 680px, 55vw{% else %}(max-width: 850px) 95vw, 36vw{% endif %}" {% if shape=='hero' or eager %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+{% macro sources(variants, sizes, media='', priority=false) %}
+  <source type="image/avif" {% if not priority %}data-economy{% endif %}
+          media="{% if media %}{{ media }} and {% endif %}(prefers-reduced-data: reduce)"
+          srcset="{{ variants|candidates('avif', 800) }}" sizes="100vw">
+  {% for format in ['avif', 'webp'] %}
+    <source type="image/{{ format }}" {% if media %}media="{{ media }}"{% endif %}
+            srcset="{{ variants|candidates(format) }}" sizes="{{ sizes }}">
+  {% endfor %}
+{% endmacro %}
+
+{% macro picture(key,shape='story',eager=false,alt='') %}
+  {% set photo = images[key] %}
+  {% set fallback = photo.standard|fallback %}
+  {% set priority = eager or shape=='hero' %}
+  {% set slots = {
+    hero: '100vw',
+    half: '(max-width: 580px) 100vw, (max-width: 850px) 50vw, 52vw',
+    story: '(max-width: 580px) 91vw, (max-width: 850px) 37vw, 30vw',
+    listing: '(max-width: 520px) 90vw, 80vw'
+  } %}
+  <picture>
+    {% if photo.portrait.length %}
+      {{ sources(photo.portrait, '100vw', '(max-width: 580px) and (orientation: portrait)', true) }}
+    {% endif %}
+    {{ sources(photo.standard, slots[shape] if priority else 'auto, '+slots[shape], '', priority) }}
+    <img src="{{ fallback.jpg.url }}" alt="{{ alt or photos[key][0] }}"
+         width="{{ fallback.width }}" height="{{ fallback.height }}"
+         {% if priority %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+  </picture>
+{% endmacro %}
+
+{% macro propertyPhoto(ref,alt,shape,eager=false) %}
+  {% set key = ref|localPhoto %}
+  {% if key %}
+    {{ picture(key,shape,eager,alt) }}
+  {% else %}
+    <img src="{{ ref|escape }}" alt="{{ alt|escape }}"
+         {% if eager %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+  {% endif %}
 {% endmacro %}
 {% macro more(id,txt) %}<a class="link" href="{{ id }}.html">{{ txt }} {{ arrow() }}</a>{% endmacro %}
 {% macro cards(items) %}

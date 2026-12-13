@@ -6,7 +6,7 @@ const read = (name) =>
 const { validate } = require("../js/property.js");
 module.exports = () => {
   const homes = read("homes");
-  validate(homes);
+  validate(homes, new Set(Object.keys(require("./photos.json"))));
   const places = require("../_content/areas.js");
   const sections = require("../_content/guides.js");
   const pages = [

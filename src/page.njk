@@ -7,9 +7,10 @@ pagination:
 permalink: "{{ item.id }}.html"
 ---
 
-{% from 'macros.njk' import arrow, picture, cards, more, feature with context -%}
+{% from 'macros.njk' import arrow, picture, propertyPhoto, cards, more, feature with context -%}
 {% set id = item.id %}{% set title = item.title+' · '+site.name %}{% set canonical = site.origin+'/'+id+'.html' %}
-{% set social = site.origin+'/photos/round-lake-1280.webp' %}
+{% set preview = images['round-lake'].standard|fallback %}
+{% set social = site.origin+'/'+preview.jpg.url %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -28,8 +29,8 @@ permalink: "{{ item.id }}.html"
     <meta property="og:url" content="{{ canonical }}">
     <meta property="og:description" content="{{ item.intro|escape }}">
     <meta property="og:image" content="{{ social }}">
-    <meta property="og:image:width" content="1280">
-    <meta property="og:image:height" content="720">
+    <meta property="og:image:width" content="{{ preview.width }}">
+    <meta property="og:image:height" content="{{ preview.height }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ title|escape }}">
     <meta name="twitter:description" content="{{ item.intro|escape }}">
@@ -40,6 +41,22 @@ permalink: "{{ item.id }}.html"
           as="font"
           type="font/ttf"
           crossorigin>
+    {# Select the smaller candidates before deferred photos enter the viewport. #}
+    <script>
+      (() => {
+        const network = navigator.connection;
+        if (!network?.saveData && !["slow-2g","2g","3g"].includes(network?.effectiveType)) return;
+        const observer = new MutationObserver(records => {
+          for (const record of records) {
+            for (const element of record.addedNodes) {
+              if (element.matches?.("source[data-economy]")) element.media = "all";
+            }
+          }
+        });
+        observer.observe(document.documentElement, {childList: true, subtree: true});
+        document.addEventListener("DOMContentLoaded", () => observer.disconnect(), {once:true});
+      })();
+    </script>
     {% if id in ["neighborhoods","index","retro","things-to-do"] %}
       <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
       <script defer src="vendor/leaflet/leaflet.js"></script>

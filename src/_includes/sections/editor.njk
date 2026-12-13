@@ -39,7 +39,7 @@
       Leah’s note<textarea required name="note"></textarea>
     </label>
     <label class="wide-field">
-      Approved photo URLs, one per line<textarea required name="images"></textarea>
+      Approved HTTPS photo URLs or local photo keys (photo:example), one per line<textarea required name="images"></textarea>
     </label>
     <label class="check wide-field">
       <input type="checkbox" required>
@@ -59,5 +59,6 @@
   <label>
     Load catalog<input type="file" accept="application/json" data-import>
   </label>
+  <template id="local-keys">{% for key,photo in photos %}{{ key }} {% endfor %}</template>
   <template id="initial">{{ catalog.homes|jsonAttr|escape }}</template>
 </section>

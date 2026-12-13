@@ -82,6 +82,9 @@ button {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }
+picture {
+  display: contents;
+}
 img {
   display: block;
   width: 100%;

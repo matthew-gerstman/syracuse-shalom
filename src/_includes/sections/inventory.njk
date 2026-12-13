@@ -15,9 +15,7 @@
            data-price="{{ h.price }}"
            data-status="{{ h.status }}">
           <div class="photo">
-            <img src="{{ h.images[0]|escape }}"
-                 loading="lazy"
-                 alt="{{ h.address|escape }}">
+            {{ propertyPhoto(h.images[0], h.address, 'story') }}
           </div>
           <div class="when">{{ h.status }} · {{ h.price|money }}</div>
           <h3>{{ h.address|escape }}</h3><p>{{ h.beds }} beds · {{ h.baths }} baths · {{ h.sqft }} sq ft<br>{{ h.broker|escape }} · Checked {{ h.checked }}</p><span class="link">Property details {{ arrow() }}</span></a>{% endfor %}

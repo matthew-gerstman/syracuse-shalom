@@ -6,3 +6,6 @@ node_modules/
 
 # Python bytecode from the tools.
 __pycache__/
+
+# Compiled responsive photos
+.cache/images/

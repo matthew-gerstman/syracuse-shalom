@@ -3,12 +3,15 @@ const select = (selector) => document.querySelector(selector);
 const notify = (message) => (select("[data-message]").textContent = message);
 const key = "syracuse-catalog-draft";
 const published = JSON.parse(select("#initial").content.textContent);
+const localKeys = new Set(
+  select("#local-keys").content.textContent.trim().split(/\s+/),
+);
 let homes = published;
 try {
   const draft = JSON.parse(localStorage.getItem(key));
   if (draft) {
     const saved = Array.isArray(draft) ? draft : draft.items;
-    validate(saved);
+    validate(saved, localKeys);
     const differs = JSON.stringify(published) !== JSON.stringify(saved);
     const warning =
       draft.base !== JSON.stringify(published)
@@ -48,7 +51,7 @@ function show() {
   });
 }
 function save(next) {
-  validate(next);
+  validate(next, localKeys);
   homes = next;
   form.reset();
   show();
