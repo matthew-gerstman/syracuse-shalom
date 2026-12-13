@@ -23,6 +23,8 @@ on:
   push:
     branches: ["main", "release/**"]
   pull_request:
+  schedule:
+    - cron: "17 10 * * 1"
   workflow_dispatch:
 
 # Least privilege: read the repo, write Pages, and mint the OIDC token
@@ -57,26 +59,20 @@ jobs:
       - name: Install
         run: npm ci
 
-      # The palette assertions from child A. They run first because they need no
-      # build and they guard tools/tokens.json, which this build now consumes.
       - name: Assert the palette has a single source
         run: python3 tools/check_palette.py
+
+      - name: Refresh public calendar
+        run: python3 tools/refresh_events.py
 
       - name: Build
         run: npm run build
 
-      # Assertions on the built tree. Each one fails on a specific way the build
-      # can be wrong while looking fine:
-      #
-      #   * a permalink regression turns every flat URL into a directory
-      #   * a stray src/public/ file emits a junk index.html
-      #   * an asset picks up template treatment and stops being byte-identical
-      #   * a front-matter mistake renders a page with empty copy and exit 0
-      #   * a template literal ships to the browser
       - name: Guard the built site
         run: |
-          python3 tools/check_build.py
-          python3 tools/check_rendered_text.py --urls-only
+          npm run check:build
+          npm run check:text
+          npm run check:browser
 
       - uses: actions/upload-pages-artifact@v3
         with:

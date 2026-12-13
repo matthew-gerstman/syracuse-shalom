@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Voltage Video Games",
+    "lat": 43.0473,
+    "lng": -76.1506,
+    "label": "Cartridges & consoles",
+    "url": "https://voltagevideogames.com/",
+    "stop": "Voltage Video Games Syracuse NY",
+    "retro": true
+  },
+  {
+    "title": "The Sound Garden",
+    "lat": 43.0479,
+    "lng": -76.156,
+    "label": "Vinyl & movies",
+    "url": "https://www.sgrecordshop.com/",
+    "stop": "The Sound Garden Syracuse NY",
+    "retro": true
+  },
+  {
+    "title": "Play the Game, Read the Story",
+    "lat": 43.0695,
+    "lng": -76.171,
+    "label": "Games & comics at Destiny USA",
+    "url": "https://www.playthegamereadthestory.com/",
+    "stop": "Play the Game Read the Story Destiny USA Syracuse NY",
+    "retro": true
+  },
+  {
+    "title": "Books End",
+    "lat": 43.069,
+    "lng": -76.114,
+    "label": "Used books",
+    "url": "https://www.thebooksend.com/",
+    "stop": "2443 James St Syracuse NY",
+    "retro": true
+  },
+  {
+    "title": "RetroGameCon",
+    "lat": 43.0432,
+    "lng": -76.1486,
+    "label": "Check the convention dates",
+    "url": "https://www.retrogamecon.com/",
+    "stop": "Oncenter Syracuse NY",
+    "retro": true
+  },
+  {
+    "title": "Green Lakes",
+    "lat": 43.058,
+    "lng": -75.969,
+    "label": "State park",
+    "url": "outdoors.html",
+    "stop": "Green Lakes State Park NY"
+  },
+  {
+    "title": "Armory Square",
+    "lat": 43.0477,
+    "lng": -76.156,
+    "label": "Dinner and music",
+    "url": "date-night.html",
+    "stop": "Armory Square Syracuse NY"
+  },
+  {
+    "title": "Thornden Park",
+    "lat": 43.042,
+    "lng": -76.124,
+    "label": "Rose garden",
+    "url": "outdoors.html",
+    "stop": "Thornden Park Syracuse NY"
+  },
+  {
+    "title": "Harborview Aquarium",
+    "lat": 43.061,
+    "lng": -76.164,
+    "label": "Inner Harbor",
+    "url": "family-days.html",
+    "stop": "Harborview Aquarium Syracuse NY"
+  },
+  {
+    "title": "Rosamond Gifford Zoo",
+    "lat": 43.042,
+    "lng": -76.183,
+    "label": "Animal exhibits",
+    "url": "family-days.html",
+    "stop": "Rosamond Gifford Zoo NY"
+  }
+]

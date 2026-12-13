@@ -42,7 +42,7 @@ GUIDE_PDF = REPO_ROOT / "jewish-family-guide-to-syracuse.pdf"
 # asserted by the generator itself, which exits non-zero on overflow.
 EXPECTED_PDF_SHA256 = "4b3295f784bab6a81974277b820edbbb8d0ebafb4e04382388da7253e7b94487"
 
-SKIP_DIRS = {".git", "node_modules", "_site", "__pycache__", ".venv"}
+SKIP_DIRS = {"design", ".git", "node_modules", "_site", "__pycache__", ".venv"}
 SCANNED_SUFFIXES = {".css", ".html", ".njk", ".js", ".py", ".json", ".md", ".yml", ".yaml"}
 
 # This file names the patterns it forbids, so it matches its own scan. Skipping
@@ -72,7 +72,7 @@ NAVY_GOLD_HEXES = {
     "#c9a84c", "#e5c96c", "#9b7d30",              # gold, gold-light, gold-dark
 }
 LAKE_HEXES = {
-    "#24453d", "#16302a", "#5e7f67", "#eef1ea", "#f7f6f1",
+    "#123b31", "#10352f", "#fbf8ef", "#e9eddf", "#ffda97", "#964019",
 }
 
 

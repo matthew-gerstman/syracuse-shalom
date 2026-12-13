@@ -1,0 +1,169 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+const { chromium } = require("playwright-core");
+const { validate } = require("../src/js/property");
+const dates = require("../src/_content/events.json");
+const base = pathToFileURL(path.resolve("_site") + "/");
+const start = async () => {
+  const browser = await chromium.launch(
+    process.env.CHROME_PATH
+      ? { executablePath: process.env.CHROME_PATH }
+      : { channel: "chrome" },
+  );
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 840 },
+    });
+    const errors = [];
+    page.setDefaultTimeout(5000);
+    page.on("pageerror", (err) => errors.push(err.message));
+    // Keep the test local, including on the map and the contact page.
+    await page.route(/^https?:/, (r) => r.abort());
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, "clipboard", {
+        value: { writeText: async (s) => (window.copied = s) },
+      }),
+    );
+    const go = async (name) => {
+      await page.goto(new URL(name, base).href);
+    };
+    const value = (s) => page.inputValue(s);
+    const text = (s) => page.innerText(s);
+    await go("index.html");
+    await page.click(".menu");
+    assert(await page.isVisible("nav"));
+    await page.keyboard.press("Escape");
+    assert(!(await page.isVisible("nav")));
+    await page.click('[data-age="2"]');
+    assert.match(await text(".age:visible"), /MOST/);
+    const today = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "America/New_York",
+    }).format(new Date());
+    assert.equal(
+      await page.locator(".event:visible").count(),
+      Math.min(3, dates.filter((e) => e.date >= today).length),
+    );
+    await go("neighborhoods.html");
+    await page.click('button[data-url="manlius.html"]');
+    assert.equal(
+      await page.getAttribute(".selected a", "href"),
+      "manlius.html",
+    );
+    await page.locator("[data-compare]").first().selectOption("manlius");
+    assert.match(await text("[data-summary]"), /Manlius/);
+    await go("homes.html");
+    await page.click('[data-max="350000"]');
+    assert.match(
+      await page.getAttribute("[data-search]", "href"),
+      /price-na-350000$/,
+    );
+    await page.click("[data-showing]");
+    assert.equal(await value("[name=reason]"), "showing");
+    assert.match(await value("[name=message]"), /350,000/);
+    await go("cost-of-living.html?price=360000&tax=12000");
+    assert.equal(await value("[name=price]"), "360000");
+    await page.fill("[name=rate]", "0");
+    assert.equal(await text("#housing"), "$2,300");
+    await page.fill("[name=down]", "100");
+    assert.equal(await text("#housing"), "$1,500");
+    await page.click("[data-share]");
+    const saved = await page.evaluate(() => window.copied);
+    assert(saved.includes("#price=360000"));
+    await go("index.html");
+    await page.goto(saved);
+    assert.equal(await text("#housing"), "$1,500");
+    await page.fill("[name=down]", "101");
+    assert(await page.isDisabled("[data-share]"));
+    await go("visit.html?shabbat=1");
+    await page.selectOption("select", "Summer");
+    await page.check("[name=park]");
+    await page.check("[name=kids]");
+    const plan = await text("#itinerary");
+    assert(plan.indexOf("Saturday") < plan.indexOf("Sunday morning"));
+    assert(plan.indexOf("Sunday morning") < plan.indexOf("Green Lakes"));
+    assert.equal(await page.locator("[data-directions] a").count(), 2);
+    await page.click("[data-share]");
+    const trip = await page.evaluate(() => window.copied);
+    await go("index.html");
+    await page.goto(trip);
+    assert.equal(await text("#itinerary"), plan);
+    await page.click("[data-arrange]");
+    assert.equal(await value("[name=reason]"), "both");
+    await page.click("[data-copy]");
+    assert.match(
+      await page.evaluate(() => window.copied),
+      /Hi Leah,[\s\S]*Green Lakes/,
+    );
+    await go("editor.html");
+    const data = {
+      id: "sample-id",
+      address: "Test & Example",
+      checked: "2026-10-02",
+      beds: "3",
+      baths: "2.5",
+      sqft: "1600",
+      price: "399000",
+      tax: "5000",
+      district: "Example",
+      broker: "Test",
+      note: "Test only",
+      source: "https://example.org/",
+      images: "https://example.org/one.jpg\nhttps://example.org/two.jpg",
+    };
+    for (const [name, v] of Object.entries(data))
+      await page.fill("#property [name=" + name + "]", v);
+    await page.check("#property [type=checkbox]");
+    assert(
+      await page.evaluate(() =>
+        document.querySelector("#property").checkValidity(),
+      ),
+    );
+    await page.click("#property .cta");
+    await page.click("[data-export]");
+    const draft = JSON.parse(await page.evaluate(() => window.copied));
+    validate(draft);
+    const sample = draft.at(-1);
+    assert.equal(sample.baths, 2.5);
+    assert.equal(sample.images.length, 2);
+    assert.throws(() => validate([sample, sample]));
+    assert.throws(() =>
+      validate([{ ...sample, source: "javascript:void(0)" }]),
+    );
+    await page.locator("[data-existing] button").last().click();
+    assert.equal(await value("[name=address]"), data.address);
+    await page.selectOption("[name=status]", "Pending");
+    await page.check("#property [type=checkbox]");
+    await page.click("#property .cta");
+    assert.match(await text("[data-existing]"), /Pending/);
+    const filenames = fs.readdirSync(base).filter((f) => f.endsWith(".html"));
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const file of filenames) {
+        if (file === "editor.html") page.once("dialog", (d) => d.dismiss());
+        await go(file);
+        await page.evaluate(() => document.fonts.ready);
+        assert.equal(await page.locator("h1").count(), 1, file);
+        assert(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth + 1,
+          ),
+          file + " overflows at " + width,
+        );
+      }
+    }
+    assert.deepEqual(errors, []);
+    console.log(
+      "PASS",
+      filenames.length,
+      "pages on mobile and desktop, visit, contact, budget, calendar, map, listing and editor flows",
+    );
+  } finally {
+    await browser.close();
+  }
+};
+start().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

@@ -24,6 +24,9 @@ rather than against a copy of itself.
 from __future__ import annotations
 
 import hashlib
+import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
+from html import unescape
 import re
 import sys
 from pathlib import Path
@@ -43,12 +46,13 @@ PAGES = [
     "visit",
 ]
 
-# The eleven protected files, hashed from production. These are the sha256 values
+PAGES = sorted(set(PAGES) | {p.stem for p in SITE_DIR.glob("*.html")})
+
+# The ten protected files, hashed from production. These are the sha256 values
 # of origin/main @ 29f6a87; a mismatch means a passthrough file was rewritten.
 EXPECTED_ASSETS = {
     "CNAME": "53696f93ad2979182d4cb0c9bb4833ca999360c110811128e2428de40c973cb6",
     "robots.txt": "8524caef0774c8cc4ccbf4b1a5b7a9f6f91902bd866cc543d472532d62819aed",
-    "sitemap.xml": "f17df996c6b5a967025c49dffca0a55d95ccd04b1e389572deb4b61f245ac132",
     "og-image.png": "4b0e4d82b9f5f4f9be4400fe150994daad7ada375be4cc2371e3413b3bc537fa",
     "jewish-family-guide-to-syracuse.pdf":
         "4b3295f784bab6a81974277b820edbbb8d0ebafb4e04382388da7253e7b94487",
@@ -141,18 +145,7 @@ def check_no_inline_styles(failures: list[str]) -> None:
 
 
 def check_metadata(failures: list[str]) -> None:
-    """Per-page metadata, derived not copied.
-
-    Two things here are about not "improving" the site by accident:
-
-    * canonical and og:url must name each page's own path, INCLUDING a trailing
-      .html. The homepage canonical is .../index.html while sitemap.xml uses the
-      bare domain -- an inconsistency production has always had, and sitemap.xml
-      is protected as a byte-identical asset, so neither gets tidied here.
-    * there is no twitter:url on any production page. Criterion 1's wording
-      mentions one, but adding it would be new SEO work, which is out of scope.
-      It is asserted absent so nobody adds one later thinking it was missing.
-    """
+    """The sitemap, canonical and social metadata all use flat URLs."""
     titles: dict[str, str] = {}
     for page in PAGES:
         path = SITE_DIR / f"{page}.html"
@@ -211,6 +204,33 @@ def check_no_junk_pages(failures: list[str]) -> None:
             failures.append(f"junk page emitted at {junk}")
 
 
+def check_links(failures: list[str]) -> None:
+    expected = [f"{ORIGIN}/{p}.html" for p in PAGES if p != "editor"]
+    try:
+        locations = ET.parse(SITE_DIR / "sitemap.xml").findall(".//{*}loc")
+        if sorted(node.text or "" for node in locations) != sorted(expected):
+            failures.append("The sitemap must include every public page exactly once.")
+    except (OSError, ET.ParseError) as error:
+        failures.append(f"Invalid sitemap: {error}")
+    for page in SITE_DIR.glob("*.html"):
+        raw = page.read_text()
+        if "&lt;svg" in raw or raw.count("<h1") != 1 or "[Agent Name]" in raw:
+            failures.append(f"Check headings, icons and placeholders in {page.name}")
+        links = re.findall(r'\s(?:href|src|data-url)="([^"]*)"', raw)
+        for group in re.findall(r'\ssrcset="([^"]*)"', raw):
+            links.extend(item.split()[0] for item in group.split(","))
+        for href in set(links):
+            target = urlsplit(unescape(href))
+            if target.scheme in ("https", "mailto", "tel"):
+                continue
+            path = SITE_DIR / (target.path or page.name)
+            if target.scheme or target.netloc or not href or not path.is_file():
+                failures.append(f"Broken local link in {page.name}: {href}")
+            elif target.fragment and "=" not in target.fragment and path.suffix == ".html":
+                if f'id="{target.fragment}"' not in path.read_text():
+                    failures.append(f"Missing anchor in {page.name}: {href}")
+
+
 def main() -> int:
     if not SITE_DIR.is_dir():
         print("_site/ does not exist; run npm run build", file=sys.stderr)
@@ -219,6 +239,7 @@ def main() -> int:
     failures: list[str] = []
     check_flat_urls(failures)
     check_assets(failures)
+    check_links(failures)
     check_no_inline_styles(failures)
     check_metadata(failures)
     check_no_junk_pages(failures)

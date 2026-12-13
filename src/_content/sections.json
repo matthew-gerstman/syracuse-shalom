@@ -1,0 +1,93 @@
+[
+  {
+    "id": "index",
+    "title": "A Jewish family’s guide to Syracuse, New York",
+    "intro": "See what growing up Jewish in Syracuse could look like. Explore schools, Shabbat dinners, weekend plans and homes for sale in Central New York.",
+    "photo": "round-lake"
+  },
+  {
+    "id": "schools",
+    "title": "Growing up in Syracuse",
+    "photo": "childhood",
+    "label": "Schools and childhood",
+    "intro": "A child starting preschool and a teenager looking for a jazz band need different things from a move. Start with the age you’re thinking about."
+  },
+  {
+    "id": "community",
+    "title": "Jewish life in Syracuse",
+    "photo": "friday",
+    "label": "Meet people",
+    "intro": "The first thing you join might be a congregation. It might also be a Sunday chess game at the JCC. Here’s where to go when you don’t know anyone yet."
+  },
+  {
+    "id": "things-to-do",
+    "title": "What are we doing Saturday?",
+    "photo": "autumn",
+    "label": "The weekend guide",
+    "intro": "Make plans for a rainy afternoon, a night downtown or the first warm day when everyone wants to be outside."
+  },
+  {
+    "id": "homes",
+    "title": "Homes for sale",
+    "photo": "living",
+    "label": "Greater Syracuse",
+    "intro": "Try a price ceiling. See homes for sale across Onondaga County, check recent sales and ask Leah to arrange a showing."
+  },
+  {
+    "id": "cost-of-living",
+    "title": "What would change each month?",
+    "photo": "office",
+    "label": "Your household budget",
+    "intro": "Compare what you spend now with a house you’re considering. Put in your take-home pay, the actual tax bill and the costs you’d pick up or leave behind."
+  },
+  {
+    "id": "neighborhoods",
+    "title": "Take the long way home",
+    "photo": "westcott",
+    "label": "Twelve places to explore",
+    "intro": "Drop into a village on market day. Take the route you’d drive to work. Walk a few blocks past the house you saved."
+  },
+  {
+    "id": "micron",
+    "title": "A city under construction",
+    "label": "Why Syracuse now",
+    "photo": "sunrise",
+    "intro": "A semiconductor plant is going up north of the city. Downtown, founders have a new place to work. Start with what’s already here, then see what’s planned."
+  },
+  {
+    "id": "visit",
+    "title": "Come for a weekend",
+    "label": "Plan your visit",
+    "photo": "hanover",
+    "intro": "Leave room for a second cup of coffee. Pick a few things you’d like to try and build a weekend around them."
+  },
+  {
+    "id": "agent",
+    "title": "Meet Leah Gerstman",
+    "label": "Tours and showings",
+    "photo": "skaneateles-table",
+    "intro": "Have a street in mind, a house you saved or a free Sunday next month? Send Leah a note to arrange a local tour or a few showings."
+  },
+  {
+    "id": "events",
+    "title": "On the calendar",
+    "label": "Syracuse this week",
+    "photo": "drinks",
+    "intro": "Start with the Jewish Federation calendar, then check the local weekend roundup for live music, festivals and family outings."
+  },
+  {
+    "id": "credits",
+    "title": "Photography and sources",
+    "label": "About this guide",
+    "photo": "boat",
+    "intro": "Local landscapes appear alongside illustrative photography. The people pictured aren’t presented as residents, customers or students. Interior photographs outside individual listings are for inspiration."
+  },
+  {
+    "id": "editor",
+    "title": "Property editor",
+    "photo": "desk",
+    "label": "Shalom Syracuse",
+    "intro": "Prepare approved properties for publication. Changes stay on this device until you save the catalog to the site repository.",
+    "hidden": true
+  }
+]

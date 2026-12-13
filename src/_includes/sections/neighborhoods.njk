@@ -1,0 +1,23 @@
+<section class="band">
+  {% include "sections/map.njk" %}
+</section>
+<section class="band pale">
+  <h2>Compare two places</h2>
+  <p class="lead">Village lines and school districts don’t always match. Look up the property and confirm the assigned school with the district before making an offer.</p>
+  <div class="pair">
+    <a class="link"
+       href="https://nces.ed.gov/programs/edge/Geographic/DistrictBoundaries">School district boundaries {{ arrow() }}</a><a class="link" href="https://ocfintax.ongov.net/imate/index.aspx">Onondaga County tax records {{ arrow() }}</a>
+    <a class="link"
+       href="https://www.madisoncounty.ny.gov/248/How-To-Determine-Your-Estimated-Taxes">Madison County taxes {{ arrow() }}</a>
+  </div>
+  <div class="compare">{% for place in [catalog.places[0],catalog.places[4]] %}<div><label>Area {{ loop.index }}<select data-compare>{% for p in catalog.places %}<option value="{{ p.id }}"{% if p.id==place.id %} selected{% endif %}>{{ p.title }}</option>{% endfor %}</select></label>
+    <div data-summary></div>
+    </div>
+  {% endfor %}
+</div>
+{% for p in catalog.places %}<template id="summary-{{ p.id }}"><h3>{{ p.label }}</h3><p>{{ p.housing }}</p><p>{{ p.drive }}</p><p>District to check by address · {{ p.district }}</p>{{ more(p.id,'Explore '+p.title) }}</template>{% endfor %}
+</section>
+<section class="band">
+  <h2>Neighborhood and village guides</h2>
+  {{ cards(catalog.places) }}
+</section>

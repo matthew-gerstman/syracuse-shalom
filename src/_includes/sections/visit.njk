@@ -1,0 +1,38 @@
+<section class="band planner">
+  <h2>Your two days here</h2>
+  <p>Choose interests to shape the itinerary. Check opening times, event dates and reservations before you travel.</p>
+  <form id="planner">
+    <div class="choices">
+      {% for name,id in {'Jewish life':'jewish','Schools':'school','Houses':'houses','Outdoors':'park','With kids':'kids','Retro games':'retro','Dinner downtown':'dinner'} %}
+        <label><input type="checkbox"
+                      name="{{ id }}"{% if loop.index<=3 %} checked{% endif %}>{{ name }}</label>{% endfor %}</div>
+    <label class="check">
+      <input type="checkbox" name="shabbat">Keep Shabbat free of driving, shopping and appointments
+    </label>
+    <label>
+      Time of year<select name="season">
+      <option>Spring</option>
+      <option>Summer</option>
+      <option>Fall</option>
+      <option>Winter</option>
+      </select>
+    </label>
+  </form>
+  <div class="timeline" id="itinerary" aria-live="polite"></div>
+  <div class="choices" data-directions></div>
+  <div class="pair">
+    <a href="agent.html" class="cta" data-arrange>Ask Leah about this visit {{ arrow() }}</a><button class="link" data-print>Print or save PDF</button><button class="link" data-share>Copy itinerary link</button>
+  </div>
+  <p role="status" data-message></p>
+</section>
+<section class="spread article pale">
+  <div>
+    <h2>Where to stay</h2>
+    <p>For an evening near the Landmark Theatre, start with the Marriott Syracuse Downtown. If you plan to walk to services, check the exact route from your lodging before booking. Confirm check-in arrangements, meals and any accessibility needs with your hosts.</p>
+    <div class="pair"><a class="link"
+                         href="https://www.visitsyracuse.com/directory/marriott-syracuse-downtown/">Downtown hotel {{ arrow() }}</a>{{ more('getting-here', 'Train and airport guide') }}{{ more('events', 'Check events') }}</div>
+  </div>
+  <figure>
+    {{ picture('brick', 'half') }}
+  </figure>
+</section>

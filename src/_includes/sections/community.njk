@@ -1,0 +1,26 @@
+{% if id=="index" %}
+  <section class="visit reverse">
+    <figure>
+      {{ picture('friday', 'half') }}
+    </figure>
+    <div>
+      <div class="eyebrow">Jewish life</div>
+      <h2>Who’s coming over <em>on Friday?</em></h2>
+      <p>Bring a favorite PJ Library book to story time. Take a seat at the JCC chess club, where even beginners can play without a membership. Or call a congregation ahead of your first Shabbat here.</p>
+      {{ more('community', 'Find your first gathering') }}
+    </div>
+  </section>
+{% else %}
+  <section class="band">
+    <div class="eyebrow">A little history</div>
+    <h2>In Syracuse since 1839</h2>
+    <p class="lead">Temple Concord started here before Syracuse became a city. Today, you can spend a Sunday at a JCC film screening, take your toddler to a Friday night service or find a place at a community seder.</p>
+    <div class="pair">
+      <a class="link" href="https://templeconcord.org/home/about-us/">Temple Concord’s history {{ arrow() }}</a>
+      <a class="link"
+         href="https://www.jewishfederationcny.org/combating-antisemitism">Local responses to antisemitism {{ arrow() }}</a>
+    </div>
+    {{ cards(catalog.pages|children('community')) }}
+  </section>
+{% endif %}
+{% include "sections/calendar.njk" %}

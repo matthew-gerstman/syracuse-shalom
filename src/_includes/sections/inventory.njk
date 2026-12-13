@@ -1,0 +1,32 @@
+<section class="band inventory">
+  <div class="eyebrow">Onondaga County</div>
+  <h2>What’s your price range?</h2>
+  <div class="choices" aria-label="Maximum asking price">
+    {% for n in [250000,350000,450000,600000,800000,1000000,0] %}
+      <button type="button"
+              data-max="{{ n }}"
+              aria-pressed="{{ 'true' if n==0 else 'false' }}">{% if n %}Up to {{ n|money }}{% else %}All prices{% endif %}</button>{% endfor %}
+  </div>
+  {% if catalog.homes.length %}
+    <div class="stories properties">
+      {% for h in catalog.homes %}
+        <a class="story"
+           href="home-{{ h.id }}.html"
+           data-price="{{ h.price }}"
+           data-status="{{ h.status }}">
+          <div class="photo">
+            <img src="{{ h.images[0]|escape }}"
+                 loading="lazy"
+                 alt="{{ h.address|escape }}">
+          </div>
+          <div class="when">{{ h.status }} · {{ h.price|money }}</div>
+          <h3>{{ h.address|escape }}</h3><p>{{ h.beds }} beds · {{ h.baths }} baths · {{ h.sqft }} sq ft<br>{{ h.broker|escape }} · Checked {{ h.checked }}</p><span class="link">Property details {{ arrow() }}</span></a>{% endfor %}
+      </div>
+  {% endif %}
+  <p data-search-note
+     aria-live="polite">Browse all current listings on Realtor.com. Send the addresses you like to Leah for a showing.</p>
+  <div class="pair">
+    <a data-search href="{{ site.search }}" class="cta">See current listings {{ arrow() }}</a><a href="agent.html?reason=showing" class="link" data-showing>Ask Leah for a shortlist {{ arrow() }}</a>
+    <a href="{{ site.listings }}" class="link">Leah’s listings on Homes.com {{ arrow() }}</a>
+  </div>
+</section>

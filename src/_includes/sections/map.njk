@@ -1,0 +1,24 @@
+{% set nodes = catalog.places %}
+{% if id in ["retro","things-to-do"] %}
+  {% set nodes = catalog.stops %}
+{% endif %}
+<div class="map-shell" data-map>
+  <div class="map" aria-label="Explore approximate locations on the map"></div>
+  <div class="map-info">
+    <div class="choices">
+      {% for point in nodes %}
+        {% if id!="retro" or point.retro %}
+          <button type="button"
+                  data-lat="{{ point.lat }}"
+                  data-lng="{{ point.lng }}"
+                  data-detail="{{ point.intro or point.label }}"
+                  data-url="{{ point.url or point.id+'.html' }}"
+                  data-stop="{{ point.stop }}{% if not point.url %}, NY{% endif %}"
+                  aria-pressed="false">{{ point.title }}</button>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="selected" aria-live="polite"></div>
+  </div>
+</div>
+<p class="note">Pins mark approximate areas. Use directions for an exact destination.</p>

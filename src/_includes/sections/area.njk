@@ -1,0 +1,21 @@
+<div class="reading">
+  <section>
+    <h2>Start on foot</h2>
+    <p>{{ item.walk }}</p>
+    <a class="link"
+       href="https://www.google.com/maps/search/?api=1&amp;query={{ (item.stop+', New York')|uris }}">Map the first stop {{ arrow() }}</a>
+  </section>
+  <section>
+    <h2>On a showing</h2>
+    <p>{{ item.housing }}</p>
+    <a class="link"
+       href="{{ site.search|replace('Onondaga-County',item.title) if item.district!='Syracuse City' else 'https://www.realtor.com/realestateandhomes-search/Syracuse_NY' }}">See listings in {% if item.district=="Syracuse City" %}Syracuse{% else %}{{ item.title }}{% endif %} {{ arrow() }}</a></section>
+  <section>
+    <h2>On a weekday</h2>
+    <p>{{ item.drive }}</p>
+    <p>One district to look up here is {{ item.district }}. Confirm the assigned school directly with the district for the exact address. Village, postal and school boundaries can differ.</p>
+    <div class="pair"><a class="link"
+                         href="https://nces.ed.gov/ccd/districtsearch/">District directory {{ arrow() }}</a>{{ more('schools', 'Local schools') }}</div>
+  </section>
+</div>
+<section class="band pale"><h2>Another stop nearby</h2>{% set next = catalog.places %}<div class="choices">{% for n in next %}{% if n.id!=id %}<a href="{{ n.id }}.html">{{ n.title }}</a>{% endif %}{% endfor %}</div>{{ more('neighborhoods', 'Back to the map') }}</section>

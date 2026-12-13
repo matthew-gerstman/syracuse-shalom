@@ -1,0 +1,59 @@
+<section class="band calculator">
+  <div class="eyebrow">Monthly comparison</div>
+  <h2>Start with your numbers</h2>
+  <p>These are editable examples in US dollars. Your entries stay in this tab unless you save a file or copy a link.</p>
+  <form id="budget">
+    <div class="fields">
+      <fieldset>
+        <legend>Buying here</legend>
+        {% for field in [['price','Purchase price',400000,50000000],['down','Down payment (%)',20,100],['rate','Annual interest rate (%)',6.5,100],['years','Term in years',30,50],['tax','Property tax per year',9000],['insurance','Home insurance per year',1800],['other','Monthly PMI, HOA and upkeep',350]] %}
+          <label>{{ field[1] }}<input name="{{ field[0] }}"
+                                      type="number"
+                                      min="{{ 1 if field[0]=='years' else 0 }}"
+                                      step="any"
+                                      required
+                                      value="{{ field[2] }}"
+                                      max="{{ field[3] or 1000000 }}"></label>{% endfor %}</fieldset>
+      <fieldset>
+        <legend>Each month</legend>
+        <div class="row"><span></span><b>Now</b><b>Syracuse</b></div>
+        {% for k,label,a,b in [['pay','Take-home pay',10000,10000],['housing','Housing',4600,0],['care','Childcare',1500,1500],['transit','Cars and travel',300,800],['heat','Utilities and heat',200,350],['extra','Other spending',2000,2000]] %}
+          <div class="row">
+            <span>{{ label }}</span><input aria-label="{{ label }} now"
+                                           required
+                                           type="number"
+                                           step="any"
+                                           min="0"
+                                           max="1000000"
+                                           name="{{ k }}0"
+                                           value="{{ a }}">
+            {% if k=="housing" %}
+              <output id="housing" aria-label="Monthly ownership costs"></output>
+            {% else %}
+              <input aria-label="{{ label }} in Syracuse"
+                     required
+                     type="number"
+                     step="any"
+                     min="0"
+                     max="1000000"
+                     name="{{ k }}1"
+                     value="{{ b }}">
+            {% endif %}
+          </div>
+        {% endfor %}
+        <p class="note">For current housing, include rent or your full monthly ownership costs. Enter income after deductions.</p>
+      </fieldset>
+    </div>
+    <div class="results" aria-live="polite">
+      <h3 id="difference"></h3>
+      <p id="breakdown"></p>
+      <p id="annual"></p>
+    </div>
+    <div class="pair">
+      <button type="button" class="cta" data-print>Print or save PDF</button><button type="button" class="link" data-share>Copy comparison link</button><button type="reset" class="link">Reset</button>
+    </div>
+    <p role="status" data-message></p>
+  </form>
+  <p class="note">The link includes all figures. Only share it with someone you trust. Estimates assume a fixed rate and exclude closing costs, moving expenses and future changes in taxes, insurance and home value. Add mortgage insurance if your loan requires it. Check whether the seller’s exemptions apply to you.</p>
+  <div class="pair"><a class="link" href="https://ocfintax.ongov.net/imate/index.aspx">Find the actual tax bill {{ arrow() }}</a><a href="https://www.consumerfinance.gov/owning-a-home/" class="link">Consumer mortgage guide {{ arrow() }}</a>{{ more('homes', 'See available homes') }}</div>
+</section>

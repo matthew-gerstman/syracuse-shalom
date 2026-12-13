@@ -1,0 +1,10 @@
+<section class="band">
+  <h2>About the reporting</h2>
+  <p class="lead">Each guide links to schools, event hosts, local venues and original reporting. The first three district profiles follow the 2027 Niche ranking for the Syracuse area. Housing figures identify their geography and period. Check today’s listing status, school assignment and tax bills before making an offer.</p>
+  <p>Photographs of activities, homes and people are illustrative unless identified as a particular location or listing. No affiliation or endorsement is implied.</p>
+  <h2>Photographers</h2>
+  <p>Photos are resized, converted to WebP and cropped for display. The Creative Commons versions below retain their respective licenses. Each source links to the original photograph.</p>
+  <ul class="sources">{% for key,p in photos %}<li><a href="{{ p[1]|escape }}">{{ p[0]|escape }} · {{ p[2]|escape }}</a>
+  {% if p[3] %}<a href="https://creativecommons.org/licenses/by-sa/{{ p[3] }}/">CC BY-SA {{ p[3] }}</a>{% else %}<a href="https://unsplash.com/license">Unsplash License</a>{% endif %}</li>{% endfor %}</ul>
+<p>Typefaces · <a href="fonts/fraunces-OFL.txt">Fraunces</a> and <a href="fonts/dm-sans-OFL.txt">DM Sans</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+</section>

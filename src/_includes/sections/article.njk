@@ -1,0 +1,14 @@
+{% for part in item.parts %}
+  <section class="spread article {% if loop.index is even %}pale reverse{% endif %}">
+    <div>
+      <h2>{{ part[0] }}</h2>
+      <p>{{ part[1] }}</p>
+      <div class="pair">{% for name,link in part[3] %}<a href="{{ link|escape }}"
+                                                         class="link">{{ name }} {{ arrow() }}</a>{% endfor %}</div></div>
+    <figure>
+      {{ picture(part[2],'half') }}
+    </figure>
+  </section>
+{% endfor %}
+{% if id=="retro" %}<section class="band pale"><h2>Plan a shop crawl</h2>{% include "sections/map.njk" %}</section>{% endif %}
+<section class="band"><h2>Keep exploring</h2><div class="choices">{% for other in catalog.pages|children(item.parent) %}{% if other.id!=id %}<a href="{{ other.id }}.html">{{ other.title }}</a>{% endif %}{% endfor %}<a href="{{ item.parent }}.html">{{ parent.title }} {{ arrow() }}</a></div></section>

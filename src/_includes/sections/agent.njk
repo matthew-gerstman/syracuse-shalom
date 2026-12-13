@@ -1,0 +1,47 @@
+<section class="band contact">
+  <div>
+    <div class="eyebrow">Contact Leah</div>
+    <h2>What would you like to see?</h2>
+    <p>The button opens a draft in your email app. Review it there and press send. A visit is confirmed when you hear back from Leah.</p>
+    <a class="link" href="mailto:{{ site.email }}">{{ site.email }} {{ arrow() }}</a>
+    <br>
+    <a href="{{ site.profile }}" class="link">Leah’s HUNT profile {{ arrow() }}</a>
+    <p class="note">
+      {{ site.broker }}
+      <br>
+      {{ site.office }}
+    </p>
+  </div>
+  <form id="contact" data-email="{{ site.email }}">
+    <label>
+      Your name<input name="name" required autocomplete="name" maxlength="100">
+    </label>
+    <label>
+      Reply email<input type="email"
+                        required
+                        name="email"
+                        autocomplete="email"
+                        maxlength="180">
+    </label>
+    <label>
+      Interested in<select name="reason">
+      <option value="visit">A tour of Syracuse</option>
+      <option value="showing">Seeing homes</option>
+      <option value="both">A tour and showings</option>
+      <option value="question">Asking a question</option>
+      </select>
+    </label>
+    <label>
+      When are you thinking of coming? (optional)<input name="dates" maxlength="100">
+    </label>
+    <label>
+      Addresses, budget or questions<textarea name="message" maxlength="1000" rows="6"></textarea>
+    </label>
+    <div class="pair">
+      <button class="cta">Open email to Leah {{ arrow() }}</button><button type="button"
+                                                                           class="link"
+                                                                           data-copy>Copy message</button>
+    </div>
+    <p data-message role="status"></p>
+  </form>
+</section>

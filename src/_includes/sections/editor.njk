@@ -1,0 +1,63 @@
+<section class="band">
+  <h2>Featured homes</h2>
+  <p>Only add addresses, listing copy and images cleared by the broker and rights holders. Use the sale price for sold homes. The first photo is the cover.</p>
+  <div data-existing class="choices"></div>
+  <form id="property" class="fields">
+    <label>
+      Property ID<input required
+                        pattern="[a-z0-9][a-z0-9\-]{0,80}"
+                        name="id"
+                        placeholder="12-maple-st">
+    </label>
+    <label>
+      Full address<input required name="address">
+    </label>
+    <label>
+      Status<select name="status">
+      <option>Active</option>
+      <option>Pending</option>
+      <option>Sold</option>
+      </select>
+    </label>
+    <label>
+      Verified on<input required type="date" name="checked">
+    </label>
+    {% for key,name in {price:'Price in dollars',beds:'Bedrooms',baths:'Bathrooms',sqft:'Square feet',tax:'Annual property taxes' } %}<label>{{ name }}<input required type="number" min="0" step="any" name="{{ key }}"></label>{% endfor %}
+    <label>
+      School district<input required name="district">
+    </label>
+    <label>
+      Listing brokerage<input required name="broker">
+    </label>
+    <label>
+      Original listing URL<input required type="url" name="source">
+    </label>
+    <label>
+      Floor plan URL (optional)<input type="url" name="plan">
+    </label>
+    <label>
+      Leah’s note<textarea required name="note"></textarea>
+    </label>
+    <label class="wide-field">
+      Approved photo URLs, one per line<textarea required name="images"></textarea>
+    </label>
+    <label class="check wide-field">
+      <input type="checkbox" required>
+      I’ve checked the details and have permission to publish.
+    </label>
+    <div class="pair wide-field">
+      <button class="cta">Save draft</button><button type="reset" class="link">New property</button><button class="link" type="button" data-delete hidden>Remove</button>
+    </div>
+  </form>
+  <p role="status" data-message></p>
+  <h3>Publish the catalog</h3>
+  <p>Copy the full catalog, open the repository editor and replace the file contents. Review the diff and commit through GitHub. Only authorized collaborators can publish. You can also save a backup or import a catalog from a file.</p>
+  <div class="pair">
+    <button class="cta" data-export>Copy catalog</button><a class="link"
+                                                            href="https://github.com/matthew-gerstman/syracuse-shalom/edit/main/src/_content/homes.json">Open GitHub editor {{ arrow() }}</a><button class="link" data-download>Download JSON</button>
+  </div>
+  <label>
+    Load catalog<input type="file" accept="application/json" data-import>
+  </label>
+  <template id="initial">{{ catalog.homes|jsonAttr|escape }}</template>
+</section>

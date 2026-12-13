@@ -1,0 +1,37 @@
+{% set h = item.property %}
+<section class="band">
+  <a class="back" href="homes.html">← All homes</a>
+  <div class="eyebrow">{{ h.status }} · Checked {{ h.checked }}</div>
+  <h1>{{ h.address|escape }}</h1>
+  <div class="gallery">
+    {% for src in h.images %}
+      <a href="{{ src|escape }}">
+        <img src="{{ src|escape }}"
+             alt="View {{ loop.index }} of {{ h.address|escape }}">
+      </a>
+    {% endfor %}
+  </div>
+  <div class="compare">
+    <div>
+      <h2>{{ h.price|money }}</h2>
+      <p class="lead">{{ h.beds }} beds · {{ h.baths }} baths · {{ h.sqft }} sq ft</p>
+      <p>{{ h.note|escape }}</p>
+      <p>
+        Annual property tax · {{ h.tax|money }}
+        <br>
+        School district · {{ h.district|escape }}
+      </p>
+      <p>Listed by {{ h.broker|escape }}. Confirm price, status, taxes and school assignment directly.</p>
+    </div>
+    <div><a href="agent.html?reason=showing&amp;home={{ h.address|uris }}"
+            class="cta">{% if h.status=="Active" %}Request a showing{% else %}Ask about similar homes{% endif %} {{ arrow() }}</a>
+      <div class="choices">
+        <a href="{{ h.source|escape }}">Original listing {{ arrow() }}</a>
+        {% if h.plan %}<a href="{{ h.plan|escape }}">Floor plan {{ arrow() }}</a>{% endif %}
+        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ h.address|uris }}">Map and directions {{ arrow() }}</a>
+        <a href="cost-of-living.html?price={{ h.price }}&amp;tax={{ h.tax }}">Monthly cost {{ arrow() }}</a>
+        <a href="{{ site.search }}">Nearby listings {{ arrow() }}</a>
+      </div>
+    </div>
+  </div>
+</section>

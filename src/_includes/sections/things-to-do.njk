@@ -1,0 +1,8 @@
+<section class="band">
+  <div class="spread">
+    <h2>Pick an afternoon</h2>
+    {{ more('events', 'What’s happening this week') }}
+  </div>
+  {{ cards(catalog.pages|children('things-to-do')) }}
+</section>
+<section class="band pale"><h2>Make a day of it</h2>{% include "sections/map.njk" %}</section>

@@ -1,0 +1,17 @@
+{% include "sections/inventory.njk" %}
+<section class="band pale">
+  <div class="eyebrow">Recent sales · December 2026 snapshot</div>
+  <h2>What buyers paid</h2>
+  <p class="lead">Syracuse city’s median sale price was $210,000 over the three months ending November 2026. The county includes very different markets. Here are three completed sales, each with a link to the property record.</p>
+  <div class="timeline">
+    <a href="https://www.realtor.com/realestateandhomes-detail/126-River-Park-Dr_Liverpool_NY_13090_M33475-45640"><strong>$284,900</strong><span>126 River Park Dr, Liverpool · 4 beds, 2 baths</span>{{ arrow() }}</a>
+    <a href="https://www.realtor.com/realestateandhomes-detail/1113-N-Glencove-Rd_Syracuse_NY_13206_M43291-32492"><strong>$310,000</strong><span>1113 N Glencove Rd, Syracuse · 3 beds, 3½ baths</span>{{ arrow() }}</a>
+    <a href="https://www.realtor.com/realestateandhomes-detail/4233-Halfmoon-Cir_Liverpool_NY_13090_M49079-30663"><strong>$415,000</strong><span>4233 Halfmoon Cir, Liverpool · 4 beds, 2½ baths</span>{{ arrow() }}</a>
+  </div>
+  <div class="pair"><a class="link"
+                       href="https://www.redfin.com/city/18606/NY/Syracuse/housing-market">Redfin city figures {{ arrow() }}</a><a class="link" href="{{ site.search }}/show-recently-sold">More recorded sales {{ arrow() }}</a></div>
+</section>
+<section class="band">
+  <h2>Before you book a showing</h2>
+  {{ cards([catalog.byId['cost-of-living'],catalog.byId.neighborhoods,catalog.byId.buying]) }}
+</section>

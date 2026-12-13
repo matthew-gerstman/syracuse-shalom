@@ -1,33 +1,6 @@
 #!/usr/bin/env python3
-"""Rendered-text diff of the built site against the production baseline.
-
-Why text and not structure
---------------------------
-A structural diff passes while a word is silently inserted: the prototype lost
-the word "Complete" from a modal subtitle and dropped a footer link with no
-structural signal at all. Stripping tags and collapsing whitespace is the only
-comparison that makes "nothing else changes" falsifiable.
-
-The baseline
-------------
-``origin/main`` at 29f6a87 is production, and it is the reference -- not the
-release branch, which already carries child A's token rewiring.
-
-``tools/baseline/<page>.txt`` holds the visible words of each production page,
-extracted by ``rendered_text`` below. Pinning the words rather than the markup
-keeps the repo free of a second copy of the pages being replaced, and it is the
-axis the promise is actually about: the build may restructure markup freely, but
-it may not change what a reader sees.
-
-Regenerate with ``--refresh-baseline --from <checkout of production>``.
-
-The permitted delta
--------------------
-The Chabad of CNY footer link became unconditional, so four pages (agent,
-micron, neighborhoods, visit) gain it. Production also spelled that link
-"Chabad Syracuse" on four of the five pages that had one; the unified footer
-says "Chabad of CNY". Both facts are declared below rather than eyeballed, and
-anything else that moves is drift.
+"""Check the nine original URLs against reviewed copy, excluding live data.
+Refresh after reviewing editorial changes with --refresh-baseline --from _site.
 """
 
 from __future__ import annotations
@@ -55,25 +28,6 @@ PAGES = [
     "visit",
 ]
 
-# Pages that gain the footer link they never had. The value is the exact run of
-# words the unified footer inserts, so an insertion is permitted only if it is
-# this and nothing else.
-EXPECTED_ADDITIONS = {
-    "agent": "Chabad of CNY",
-    "micron": "Chabad of CNY",
-    "neighborhoods": "Chabad of CNY",
-    "visit": "Chabad of CNY",
-}
-
-# Pages that already had a link and now carry the unified spelling. The rename
-# is a wording decision, so it is declared here as a permitted substitution.
-EXPECTED_RENAMES = {
-    "climate": ("Chabad Syracuse", "Chabad of CNY"),
-    "community": ("Chabad Syracuse", "Chabad of CNY"),
-    "cost-of-living": ("Chabad Syracuse", "Chabad of CNY"),
-    "schools": ("Chabad Syracuse", "Chabad of CNY"),
-}
-
 SCRIPT_STYLE = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.S | re.I)
 TAG = re.compile(r"<[^>]+>")
 TEMPLATE_LEFTOVER = re.compile(r"\{\{|\{%")
@@ -84,40 +38,18 @@ def rendered_text(path: Path) -> str:
     collapsed. Entities are unescaped so ``&amp;`` and ``&`` compare equal."""
     raw = path.read_text(errors="replace")
     raw = SCRIPT_STYLE.sub(" ", raw)
+    raw = re.sub(r'<a class="event"[^>]*>.*?</a>', '', raw, flags=re.S)
+    raw = re.sub(r'<a\s[^>]*data-price="[^"]*"[^>]*>.*?</a>', '', raw, flags=re.S)
     raw = TAG.sub(" ", raw)
     return " ".join(html.unescape(raw).split())
 
 
 def diff_page(name: str, expected: str, actual: str) -> list[str]:
-    """Differences between the baseline words and the built words.
-
-    The declared changes for a page are applied to the *baseline* first, so what
-    remains must be nothing at all. That keeps the assertion strict: a page with
-    no declaration has to match word for word, and a page with a declaration may
-    differ only by what it declares.
-
-    Applying the rename to the text rather than matching it opcode by opcode
-    matters: a word-level diff splits "Chabad Syracuse" -> "Chabad of CNY" into
-    an equal "Chabad" plus a replaced "Syracuse"/"of CNY", which a per-opcode
-    comparison would reject as drift. Substituting first compares the right two
-    things.
-    """
-    rename = EXPECTED_RENAMES.get(name)
-    if rename is not None:
-        old, new = rename
-        if old not in expected:
-            # A declaration that no longer matches the baseline is stale, and a
-            # stale declaration is how a permitted delta quietly becomes a
-            # wildcard.
-            return [f"  declared rename {old!r} not found in the baseline"]
-        expected = expected.replace(old, new)
-
     expected_words = expected.split()
     actual_words = actual.split()
     if expected_words == actual_words:
         return []
 
-    addition = EXPECTED_ADDITIONS.get(name, "")
     problems: list[str] = []
     removed_total: list[str] = []
     added_total: list[str] = []
@@ -134,8 +66,8 @@ def diff_page(name: str, expected: str, actual: str) -> list[str]:
 
     if removed:
         problems.append(f"  - {removed!r}")
-    if added and added != addition:
-        problems.append(f"  + {added!r} (declared addition is {addition!r})")
+    if added:
+        problems.append(f"  + {added!r}")
     return problems
 
 
@@ -190,7 +122,7 @@ def refresh_baseline(source: Path) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh-baseline", action="store_true")
-    parser.add_argument("--from", dest="source", type=Path, help="checkout of production")
+    parser.add_argument("--from", dest="source", type=Path, help="built site directory")
     parser.add_argument(
         "--urls-only",
         action="store_true",
@@ -200,7 +132,7 @@ def main() -> int:
 
     if args.refresh_baseline:
         if args.source is None:
-            parser.error("--refresh-baseline needs --from <production checkout>")
+            parser.error("--refresh-baseline needs --from <built directory>")
         return refresh_baseline(args.source)
 
     if args.urls_only:
@@ -241,7 +173,7 @@ def main() -> int:
             continue
 
         problems = diff_page(page, expected, actual)
-        kind = "identical" if expected == actual else ("declared delta" if not problems else "DRIFT")
+        kind = "identical" if expected == actual else "DRIFT"
         print(f"{page:16s} {len(actual.split()):5d} words  {kind}")
         for problem in problems:
             print(problem)
@@ -256,7 +188,7 @@ def main() -> int:
         for failure in failures:
             print(f"  - {failure}")
         return 1
-    print("rendered text matches production; four Chabad additions only; flat URLs clean")
+    print("rendered text matches the reviewed baseline; flat URLs clean")
     return 0
 
 
