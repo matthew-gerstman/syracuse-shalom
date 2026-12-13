@@ -29,6 +29,12 @@ const start = async () => {
     const go = async (name) => {
       await page.goto(new URL(name, base).href);
     };
+    // The contact page uses a deferred script to prefill the form from the URL.
+    const openContact = async (selector) => {
+      await page.click(selector);
+      await page.waitForURL("**/agent.html?**");
+      await page.waitForFunction(() => !!document.querySelector("#contact")?.onsubmit);
+    };
     const value = (s) => page.inputValue(s);
     const text = (s) => page.innerText(s);
     await go("index.html");
@@ -62,7 +68,7 @@ const start = async () => {
       await page.getAttribute("[data-search]", "href"),
       /price-na-350000$/,
     );
-    await page.click("[data-showing]");
+    await openContact("[data-showing]");
     assert.equal(await value("[name=reason]"), "showing");
     assert.match(await value("[name=message]"), /350,000/);
     await go("cost-of-living.html?price=360000&tax=12000");
@@ -92,7 +98,7 @@ const start = async () => {
     await go("index.html");
     await page.goto(trip);
     assert.equal(await text("#itinerary"), plan);
-    await page.click("[data-arrange]");
+    await openContact("[data-arrange]");
     assert.equal(await value("[name=reason]"), "both");
     await page.click("[data-copy]");
     assert.match(
