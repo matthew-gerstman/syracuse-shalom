@@ -1,0 +1,39 @@
+{
+  "New York City": [
+    ["JFK", "John F. Kennedy", "Delta, JetBlue"],
+    ["LGA", "LaGuardia", "Delta"]
+  ],
+  "Northeast and Washington": [
+    ["BOS", "Boston", "American, JetBlue"],
+    ["PHL", "Philadelphia", "American"],
+    ["DCA", "Washington National", "American"],
+    ["IAD", "Washington Dulles", "United"]
+  ],
+  "Midwest and West": [
+    ["ORD", "Chicago O’Hare", "American, United"],
+    ["DEN", "Denver", "United"],
+    ["DTW", "Detroit", "Delta"],
+    ["LAS", "Las Vegas", "Breeze"],
+    ["MSP", "Minneapolis–St. Paul", "Delta, Sun Country", "Seasonal"]
+  ],
+  "South and Texas": [
+    ["ATL", "Atlanta", "Delta"],
+    ["CHS", "Charleston, SC", "Breeze"],
+    ["CLT", "Charlotte", "American"],
+    ["DFW", "Dallas–Fort Worth", "American"],
+    ["MYR", "Myrtle Beach", "Allegiant", "Seasonal"],
+    ["BNA", "Nashville", "Allegiant", "Seasonal"],
+    ["RDU", "Raleigh–Durham", "Breeze"]
+  ],
+  "Florida": [
+    ["FLL", "Fort Lauderdale", "Allegiant, JetBlue"],
+    ["RSW", "Fort Myers", "Breeze"],
+    ["MIA", "Miami", "American", "Seasonal"],
+    ["MCO", "Orlando International", "Frontier, JetBlue"],
+    ["SFB", "Orlando Sanford", "Allegiant"],
+    ["PGD", "Punta Gorda", "Allegiant", "Seasonal"],
+    ["SRQ", "Sarasota–Bradenton", "Allegiant"],
+    ["PIE", "St. Pete–Clearwater", "Allegiant"],
+    ["TPA", "Tampa", "Breeze"]
+  ]
+}

@@ -17,7 +17,7 @@
       <fieldset>
         <legend>Each month</legend>
         <div class="row"><span></span><b>Now</b><b>Syracuse</b></div>
-        {% for k,label,a,b in [['pay','Take-home pay',10000,10000],['housing','Housing',4600,0],['care','Childcare',1500,1500],['transit','Cars and travel',300,800],['heat','Utilities and heat',200,350],['extra','Other spending',2000,2000]] %}
+        {% for k,label,a,b in [['pay','Take-home pay',10000,10000],['housing','Housing',4600,0],['care','Childcare',1500,1500],['transit','Transportation',0,0],['heat','Utilities and heat',200,350],['extra','Other spending',2000,2000]] %}
           <div class="row">
             <span>{{ label }}</span><input aria-label="{{ label }} now"
                                            required
@@ -41,7 +41,7 @@
             {% endif %}
           </div>
         {% endfor %}
-        <p class="note">For current housing, include rent or your full monthly ownership costs. Enter income after deductions.</p>
+        <p class="note">For current housing, include rent or your full monthly ownership costs. Enter income after deductions. Transportation starts at $0 on both sides. Add your own costs for cars, transit and flights.</p>
       </fieldset>
     </div>
     <div class="results" aria-live="polite">

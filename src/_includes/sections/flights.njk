@@ -1,0 +1,28 @@
+<section class="flight-cover">
+  {{ picture(item.photo, 'hero') }}
+  <div class="eyebrow">Syracuse Hancock International · SYR</div>
+  <h1>{{ item.title }}</h1>
+  <p>Choose a destination to see which days you can fly.</p>
+</section>
+<section class="band flights">
+  {% for region, routes in flights %}
+    <section class="region">
+      <h2>{{ region }}</h2>
+      <div class="routes">
+        {% for code, destination, airlines, season in routes %}
+          <a href="https://www.flightconnections.com/flights-from-syr-to-{{ code|lower }}">
+            <strong>{{ code }}</strong>
+            <span>{{ destination }}<small>{{ airlines }}{% if season %} · {{ season }}{% endif %}</small></span>
+            {{ arrow() }}
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+  <p class="note">Routes reviewed in December 2026. Airlines and days of service vary by season. Check both dates when booking.</p>
+  <div class="pair">
+    <a class="link" href="https://syrairport.org/destinations/">Airport route directory {{ arrow() }}</a>
+    <a class="link" href="https://flymyairport.com/from/SYR">Search flights by date {{ arrow() }}</a>
+    {{ more('visit','Plan a weekend in Syracuse') }}
+  </div>
+</section>

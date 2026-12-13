@@ -2,8 +2,20 @@
 permalink: "css/tokens.css"
 eleventyExcludeFromCollections: true
 ---
-:root {
-{%- for name, value in tokens.site %}
+{% macro palette(colors) -%}
+{%- for name, value in colors %}
   --{{ name | replace("_", "-") }}: {{ value }};
 {%- endfor %}
+{%- endmacro %}
+:root {
+  color-scheme: light;
+  {{ palette(tokens.site) }}
+  background: var(--paper);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    {{ palette(tokens.dark) }}
+  }
 }

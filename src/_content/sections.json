@@ -17,7 +17,7 @@
     "title": "Jewish life in Syracuse",
     "photo": "friday",
     "label": "Meet people",
-    "intro": "The first thing you join might be a congregation. It might also be a Sunday chess game at the JCC. Here’s where to go when you don’t know anyone yet."
+    "intro": "The first thing you join might be a congregation. It might also be a Sunday chess game at the JCC. Here’s where to meet people on your first visit."
   },
   {
     "id": "things-to-do",
@@ -74,6 +74,15 @@
     "label": "Syracuse this week",
     "photo": "drinks",
     "intro": "Start with the Jewish Federation calendar, then check the local weekend roundup for live music, festivals and family outings."
+  },
+  {
+    "id": "getting-here",
+    "parent": "micron",
+    "kind": "flights",
+    "title": "Nonstop flights from Syracuse",
+    "label": "Travel",
+    "photo": "sunrise",
+    "intro": "Friday dinner in Queens, a long weekend in Chicago or spring break in Florida. Fly nonstop from Syracuse to JFK, LaGuardia and airports across the country."
   },
   {
     "id": "credits",

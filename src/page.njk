@@ -15,6 +15,9 @@ permalink: "{{ item.id }}.html"
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ tokens.site.paper }}">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ tokens.dark.paper }}">
     <title>{{ title|escape }}</title>
     <meta name="description" content="{{ item.intro|escape }}">
     <link rel="canonical" href="{{ canonical }}">
@@ -68,7 +71,7 @@ permalink: "{{ item.id }}.html"
       </button>
     </header>
     <main id="main">
-      {% if id!="index" and item.kind!="listing" %}
+      {% if id!="index" and item.kind not in ["listing", "flights"] %}
         <section class="intro">
           <div>
             {% if item.parent %}{% set parent = catalog.byId[item.parent] %}<a class="back"

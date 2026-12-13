@@ -14,6 +14,9 @@ function toggleMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   nav.classList.toggle("open", open);
 }
+matchMedia("(max-width: 850px)").addEventListener("change", () =>
+  toggleMenu(false),
+);
 menu.onclick = () => toggleMenu(!nav.classList.contains("open"));
 document.addEventListener("click", (e) => {
   if (!menu.contains(e.target)) toggleMenu(false);
@@ -111,7 +114,10 @@ for (const shell of all("[data-map]")) {
       scrollWheelZoom: false,
       attributionControl: true,
     });
-    map.fitBounds(points, { padding: [30, 30], maxZoom: 14 });
+    const bounds = { padding: [30, 30], maxZoom: 14, animate: false };
+    map.fitBounds(points, bounds);
+    // Reframe the pins if folding or rotating changes the map's dimensions.
+    map.on("resize", () => map.fitBounds(points, bounds));
     const tiles = L.tileLayer(
       "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       {

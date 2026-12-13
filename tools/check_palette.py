@@ -141,13 +141,19 @@ def check_generator_reads_tokens(report: Report, source: str, tokens: dict) -> N
 
 
 def check_token_sections(report: Report, tokens: dict) -> None:
-    for section in ("site", "guide", "figures"):
+    for section in ("site", "dark", "guide", "figures"):
         present = isinstance(tokens.get(section), dict) and bool(tokens[section])
         report.check(
             present,
             f"tokens.json defines a non-empty `{section}` section",
             f"tokens.json is missing a non-empty `{section}` section",
         )
+
+    report.check(
+        set(tokens.get("dark", {})) == set(tokens.get("site", {})),
+        "light and dark palettes provide matching properties",
+        "light and dark palettes must provide the same properties",
+    )
 
     # Two palettes are intentional: Green Lakes for the site, navy/gold for the
     # print guide. The invariant that matters is that neither palette carries the

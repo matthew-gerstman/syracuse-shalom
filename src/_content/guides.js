@@ -111,7 +111,7 @@ guide(
   ],
   [
     "Before signing a lease",
-    "A postal address won’t tell you which elementary school a child will attend. Contact J-D with the street number and ask about registration, transportation and after-school arrangements for that building.",
+    "Give J-D the street address to confirm your child’s elementary school. Ask about registration, bus routes and after-school programs at that building.",
     "westcott",
     { "Jamesville-DeWitt district": jd, "State school data": edu },
   ],
@@ -207,7 +207,7 @@ guide(
   ],
   [
     "Bring the book they love",
-    "PJ Library sends children’s books to eligible families and organizes local gatherings. The other parent at story time may have read the same book aloud every night this week.",
+    "PJ Library sends children’s books to eligible families and organizes local gatherings. The parent beside you at story time might know every word of your toddler’s favorite book.",
     "play",
     { "Meet PJ Library in Central New York": pj },
   ],
@@ -315,7 +315,7 @@ guide(
   "Shopping for Shabbat",
   "Keeping kosher",
   "dinner",
-  "If you keep kosher, bring your regular shopping list on the first trip. Restaurant options are limited, and the selection varies by store.",
+  "Bring your Friday shopping list. Start with challah, then ask the local community where they buy meat and prepared food.",
   [
     "Start with Friday dinner",
     "Check the kosher sections at Wegmans and Price Chopper. Ask the store about meat, challah and prepared foods before making a special trip. Check the certification on the package and confirm any supervision you rely on with your rabbi.",
@@ -327,7 +327,7 @@ guide(
   ],
   [
     "Plan for a weekend away",
-    "Contact your host about meals, confirm current dining options with the local community and consider lodging with a kitchen. The restaurants in our downtown guide are general recommendations. We make no claim of kosher certification for them.",
+    "Contact your host about meals, confirm current dining options with the local community and consider lodging with a kitchen. For any restaurant in the downtown guide, verify kosher certification directly before you book.",
     "loaf",
     { Congregations: "congregations.html", "Plan a visit": "visit.html" },
   ],
@@ -596,7 +596,7 @@ guide(
   "If you still remember the cover of your favorite childhood book, bring that description to James Street.",
   [
     "Eastwood",
-    "Books End buys and sells used books, including harder-to-find titles. Ask about the shelves you can’t see online. If you’re visiting with kids, have each person pick a book for somebody else.",
+    "Books End buys and sells used books, including harder-to-find titles. Ask what just came in. If you’re visiting with kids, have each person pick a book for somebody else.",
     "books",
     { "Books End address and hours": visit + "directory/books-end/" },
   ],
@@ -616,7 +616,7 @@ guide(
   "When the lights go down",
   "Shows and sports",
   "night",
-  "Some nights are worth planning the trip around. Check dates before booking your train.",
+  "Some nights are worth planning the trip around. Check the calendar before you book your flight.",
   [
     "Two very different theaters",
     "Look at the touring calendar at the Landmark Theatre downtown and the season at Syracuse Stage near the university. Check matinees, running time and age guidance when choosing a first show with the kids.",
@@ -680,7 +680,7 @@ guide(
     "remote",
     {
       "Compare take-home pay": "cost-of-living.html",
-      "Getting back to the city": "getting-here.html",
+      "Nonstop flights from Syracuse": "getting-here.html",
     },
   ],
   [
@@ -690,32 +690,6 @@ guide(
     {
       "INSPYRE’s first year":
         "https://centerstateceo.com/news/publications/podcast-transcripts/s4e17-nora-spillane-craig-witmer",
-    },
-  ],
-);
-guide(
-  why,
-  "getting-here",
-  "Getting back to the city",
-  "New York and the Bay Area",
-  "brick",
-  "Think about the trip you’ll make often, whether it’s a monthly office day or a week with grandparents.",
-  [
-    "From New York City",
-    "Search Empire Service departures between Moynihan Train Hall and the Syracuse Regional Transportation Center. Compare the return train with nonstop flights to New York. Include time to pick up a car if you’re touring outside downtown.",
-    "autumn",
-    {
-      "Amtrak schedules": "https://www.amtrak.com/empire-service-train",
-      "Airport destinations": "https://syrairport.org/destinations/",
-    },
-  ],
-  [
-    "From San Francisco",
-    "Price the entire round trip to SYR, including connections, luggage and airport transportation. If you work for a West Coast team, check how often you’re expected on site and put those trips into your monthly comparison.",
-    "desk",
-    {
-      "Syracuse airport": "https://syrairport.org/",
-      "Run the numbers": "cost-of-living.html",
     },
   ],
 );

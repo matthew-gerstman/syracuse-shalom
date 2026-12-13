@@ -156,6 +156,48 @@ const start = async () => {
         );
       }
     }
+    // Safari's compact outer display, expanded display and side-by-side view.
+    await page.emulateMedia({ colorScheme: "dark" });
+    await go("index.html");
+    for (const [width, height] of [
+      [382, 580],
+      [594, 368],
+      [669, 867],
+      [951, 585],
+      [385, 571],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => document.fonts.ready);
+      const metrics = await page.evaluate(() => ({
+        scheme: getComputedStyle(document.documentElement).colorScheme,
+        actions: document.querySelector(".hero .pair").getBoundingClientRect()
+          .bottom,
+        caption: document.querySelector(".caption").getBoundingClientRect()
+          .bottom,
+        overflow: document.documentElement.scrollWidth > innerWidth + 1,
+      }));
+      assert.equal(metrics.scheme, "dark");
+      assert(
+        metrics.actions <= height && metrics.caption <= height,
+        "Home content clipped at " + width,
+      );
+      assert(!metrics.overflow, "Home overflows at " + width);
+    }
+    await page.click('a[href="getting-here.html"]');
+    const routeCodes = await page.locator(".routes strong").allTextContents();
+    assert(routeCodes.includes("JFK") && routeCodes.includes("LGA"));
+    assert.equal(new Set(routeCodes).size, routeCodes.length);
+    assert.equal(
+      routeCodes.length,
+      Object.values(require("../src/_data/flights.json")).flat().length,
+    );
+    await page.emulateMedia({ colorScheme: "light" });
+    assert.equal(
+      await page.evaluate(
+        () => getComputedStyle(document.documentElement).colorScheme,
+      ),
+      "light",
+    );
     assert.deepEqual(errors, []);
     console.log(
       "PASS",
@@ -169,8 +211,11 @@ const start = async () => {
 start().catch((e) => {
   console.error(e);
   if (process.env.GITHUB_ACTIONS) {
-    const report = String(e.stack || e).slice(0, 1600)
-      .replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+    const report = String(e.stack || e)
+      .slice(0, 1600)
+      .replaceAll("%", "%25")
+      .replaceAll("\r", "%0D")
+      .replaceAll("\n", "%0A");
     console.error("::error title=Browser test failed::" + report);
   }
   process.exitCode = 1;
