@@ -37,10 +37,8 @@ TOKENS_PATH = REPO_ROOT / "tools" / "tokens.json"
 GENERATOR_PATH = REPO_ROOT / "tools" / "build_guide.py"
 GUIDE_PDF = REPO_ROOT / "jewish-family-guide-to-syracuse.pdf"
 
-# The guide PDF as committed to production. Byte-identity is the promise that
-# rewiring the generator changed no pixel; see --verify-pdf. Page count is
-# asserted by the generator itself, which exits non-zero on overflow.
-EXPECTED_PDF_SHA256 = "4b3295f784bab6a81974277b820edbbb8d0ebafb4e04382388da7253e7b94487"
+# Reviewed Jewish Syracuse guide. The generator checks for page overflow.
+EXPECTED_PDF_SHA256 = "3a7807879e539ef8ccfca63884448728fa9f11773774f9152b67681b84bdb1f3"
 
 SKIP_DIRS = {"design", ".git", "node_modules", "_site", "__pycache__", ".venv"}
 SCANNED_SUFFIXES = {".css", ".html", ".njk", ".js", ".py", ".json", ".md", ".yml", ".yaml"}
@@ -238,8 +236,8 @@ def check_pdf(report: Report) -> None:
     actual = hashlib.sha256(GUIDE_PDF.read_bytes()).hexdigest()
     report.check(
         actual == EXPECTED_PDF_SHA256,
-        f"guide PDF is byte-identical to production ({actual[:8]}...)",
-        f"guide PDF hash {actual} != production {EXPECTED_PDF_SHA256}",
+        f"guide PDF is byte-identical to the approved copy ({actual[:8]}...)",
+        f"guide PDF hash {actual} != expected {EXPECTED_PDF_SHA256}",
     )
 
 
@@ -248,7 +246,7 @@ def main() -> int:
     parser.add_argument(
         "--verify-pdf",
         action="store_true",
-        help="also compare the committed guide PDF against the production hash"
+        help="also compare the committed guide PDF against the approved hash"
         " (needs a rebuilt PDF; the hash alone does not prove the wiring)",
     )
     args = parser.parse_args()

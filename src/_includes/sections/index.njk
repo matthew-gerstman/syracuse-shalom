@@ -1,6 +1,6 @@
 <section class="hero">
   {{ picture('round-lake', 'hero') }}
-  <div class="eyebrow">Syracuse, New York</div>
+  <div class="eyebrow">Moving to Syracuse, New York</div>
   <h1>
     The kind of
     <br class="small">
@@ -8,9 +8,13 @@
     <br class="wide">
     you can <em>raise a family in.</em>
   </h1>
-  <p>A parent’s guide to Jewish life in Syracuse, from the first day of school to the last swim of summer.</p>
-  <div class="pair"><a href="schools.html" class="cta">See the schools {{ arrow() }}</a><a href="homes.html" class="link">Find a home {{ arrow() }}</a></div>
+  <p>Great public schools. Summers at the lake.<br>A Jewish community your children can grow up in.</p>
+  <div class="pair"><a href="#schools" class="cta">Explore the schools {{ arrow() }}</a><a href="homes.html" class="link">See homes {{ arrow() }}</a></div>
   <div class="spread">
+    <a class="scroll-link" href="#guide">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+      The guide
+    </a>
     <div class="caption">
       <svg viewBox="0 0 20 24"
            fill="none"
@@ -21,14 +25,6 @@
         <circle cx="10" cy="9" r="2.8" />
       </svg>Round Lake, Green Lakes State Park
     </div>
-    <svg class="waves"
-         viewBox="0 0 65 18"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="1.6"
-         aria-hidden="true">
-      <path d="M1 5q5-5 10 0t10 0 10 0 10 0 10 0 10 0M1 13q5-5 10 0t10 0 10 0 10 0 10 0 10 0" />
-    </svg>
   </div>
 </section>
 {% include "sections/facts.njk" %}
@@ -37,7 +33,7 @@
     {{ picture('childhood', 'half') }}
   </figure>
   <div>
-    <div class="eyebrow">Top local public schools</div>
+    <div class="eyebrow">Top public school districts</div>
     <h2>
       What did you do
       <br>
@@ -57,15 +53,18 @@
         <p>Each spring, the high school jazz ensemble takes its show outdoors for Jazz in the Plaza.</p>
       </a>
     </div>
-    <a class="link"
-       href="https://www.niche.com/k12/search/best-school-districts/m/syracuse-area/">See the 2027 Niche rankings {{ arrow() }}</a>
+    <div class="pair">
+      {{ more('schools', 'Compare schools') }}
+      <a class="link" href="https://www.niche.com/k12/search/best-school-districts/m/syracuse-area/">2027 Niche rankings {{ arrow() }}</a>
+    </div>
   </div>
 </section>
+{% include "sections/schools.njk" %}
 {% include "sections/community.njk" %}
 <section id="weekend" class="week">
-  <div class="eyebrow">Around Syracuse</div>
+  <div class="eyebrow">Things to do</div>
   <div class="spread">
-    <h2>A weekend <em>in Syracuse.</em></h2>
+    <h2>What are we doing <em>this weekend?</em></h2>
     <a class="link" href="{{ site.tldr }}">This week on TLDR Syracuse {{ arrow() }}</a>
   </div>
   <div class="stories">
@@ -74,12 +73,12 @@
       <div class="when">Friday night</div>
       <h3>Shabbat at five.</h3>
       <p>At Temple Concord’s Simchat Shabbat, little kids get the first service. Dinner follows at 5:30. Check the monthly date and reserve ahead.</p>
-      <a class="link" href="community.html">Meet people here {{ arrow() }}</a></article>
+      <a class="link" href="shabbat.html">Plan for Shabbat {{ arrow() }}</a></article>
     <article class="story">
       <div class="photo">{{ picture('popcorn', 'story') }}</div>
       <div class="when">Saturday afternoon</div>
       <h3>Rain in the forecast?</h3>
-      <p>At Destiny USA, the kids can ride the antique carousel, tackle a ropes course and catch an IMAX movie under one roof.</p>
+      <p>At Destiny USA, you can ride an antique carousel, try the ropes course at WonderWorks and still make the IMAX matinee.</p>
       <a class="link" href="destiny.html">Inside Destiny USA {{ arrow() }}</a></article>
     <article class="story">
       <div class="photo">{{ picture('cocktails', 'story') }}</div>
@@ -94,7 +93,38 @@
     <h2>Another weekend?</h2>
     {{ more('things-to-do', 'All city guides') }}
   </div>
-  {{ cards([catalog.byId.retro,catalog.byId.outdoors,catalog.byId['family-days']]) }}
+  <div class="picks">
+    {% for key,photo,label,detail in [
+      ['retro','cabinets','Games, comics & vinyl','Hunt for a Nintendo cartridge downtown, then dig through the record bins at the Sound Garden.'],
+      ['family-days','aquarium','Kids’ day out','Explore Harborview Aquarium, the MOST and the Rosamond Gifford Zoo.'],
+      ['bookstores','shelves','The used book trail','Give yourself an hour in the stacks at Books End on James Street.'],
+      ['shows','night','A night downtown','Catch a touring Broadway show at the Landmark Theatre.']
+    ] %}
+      <a href="{{ key }}.html">
+        <figure>{{ picture(photo) }}</figure>
+        <div><h3>{{ label }}</h3><p>{{ detail }}</p></div>
+        {{ arrow() }}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="band seasons">
+  <div class="eyebrow">Lakes, trails &amp; orchards</div>
+  <h2>A year <em>outdoors.</em></h2>
+  <div class="season-grid">
+    {% for key,photo,season,place in [
+      ['outdoors','thornden','Spring','The lily pond at Thornden Park'],
+      ['finger-lakes','boat','Summer','Out on Skaneateles Lake'],
+      ['autumn','leaves','Fall','Apple picking near LaFayette'],
+      ['climate','winter','Winter','Cross-country skiing at Highland Forest']
+    ] %}
+      <a href="{{ key }}.html">
+        <figure>{{ picture(photo) }}</figure>
+        <h3>{{ season }} {{ arrow() }}</h3>
+        <p>{{ place }}</p>
+      </a>
+    {% endfor %}
+  </div>
 </section>
 <section class="visit">
   <figure>
@@ -103,27 +133,53 @@
   <div>
     <div class="eyebrow">Homes in Central New York</div>
     <h2>How many people <em>for dinner?</em></h2>
-    <p>Four on a Tuesday, fourteen for Passover? Start with your budget and see what’s available.</p>
-    {{ more('homes', 'Explore homes for sale') }}
+    <p>Four on a Tuesday, fourteen for Passover? Picture the table with both leaves in. Then see what’s for sale in your price range.</p>
+    <div class="pair">{{ more('homes', 'See homes and recent sales') }}<a class="link" href="agent.html?reason=showing">Ask Leah about homes {{ arrow() }}</a></div>
   </div>
 </section>
 {% include "sections/inventory.njk" %}
-<section class="band pale">
-  <h2>What would change each month?</h2>
-  <p class="lead">Compare your current rent, childcare and commute with the full cost of owning a house here. Include property taxes and a possible pay change.</p>
-  {{ more('cost-of-living', 'Compare two budgets') }}
-</section>
-<section class="band"><div class="spread"><h2>Get your bearings</h2>{{ more('neighborhoods', 'Compare neighborhoods') }}</div>{% include "sections/map.njk" %}</section>
-{{ feature('micron',true) }}
-{% include "sections/schools.njk" %}
-<section class="spread article">
+<section class="band pale budget">
   <div>
-    <div class="eyebrow">A first visit</div>
+    <div class="eyebrow">Cost of living</div>
+    <h2>What would change each month?</h2>
+  </div>
+  <div>
+    <p>Take a house you like and put its mortgage, property taxes and heating bills next to what you pay now. Adjust for childcare, commuting and changes in pay.</p>
+    {{ more('cost-of-living', 'Compare two budgets') }}
+  </div>
+</section>
+<section class="band">
+  <div class="eyebrow">Neighborhoods &amp; villages</div>
+  <div class="spread">
+    <h2>Twelve places to explore</h2>
+    {{ more('neighborhoods', 'Compare neighborhoods') }}
+  </div>
+  {% include "sections/map.njk" %}
+</section>
+<section class="visit reverse">
+  <figure>{{ picture('sunrise', 'half') }}</figure>
+  <div>
+    <div class="eyebrow">Why Syracuse now</div>
+    <h2>What’s taking shape <em>in Clay?</em></h2>
+    <p>In July 2026, Micron poured the first concrete for its chip factory in Clay, north of Syracuse. It’s the first phase of a planned $100 billion investment.</p>
+    <p>Downtown, founders have a new home at INSPYRE. The Creekwalk leads to another project, the new Harborview Aquarium.</p>
+    <div class="pair">
+      {{ more('micron', 'Follow the investment') }}
+      {{ more('careers', 'Explore local jobs') }}
+      {{ more('inner-harbor', 'The waterfront') }}
+    </div>
+  </div>
+</section>
+<section class="article">
+  <div>
+    <div class="eyebrow">Your first visit</div>
     <h2>Leave Sunday morning open.</h2>
     <p>Pick a school, take a walk and find a place for dinner. Save a little time for the street you liked enough to walk twice.</p>
-    {{ more('visit', 'Make a weekend plan') }}
+    <p>Flying in? Syracuse has nonstop service to JFK and LaGuardia, plus Boston, Chicago, Denver and more.</p>
+    <div class="pair">
+      <a class="cta" href="visit.html">Build your weekend {{ arrow() }}</a>
+      {{ more('getting-here', 'All nonstop flights') }}
+    </div>
   </div>
-  <figure>
-    {{ picture('boat', 'half') }}
-  </figure>
+  <figure>{{ picture('hanover', 'half') }}</figure>
 </section>

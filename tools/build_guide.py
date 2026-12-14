@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Build jewish-family-guide-to-syracuse.pdf, the lead magnet the site hands
-out on form submit.
+"""Build the standalone Jewish Syracuse family relocation guide.
 
 The guide is 12 US Letter pages. Every page is its own <section>, so content
 that overflows its page shows up as an extra page; the script fails unless the
@@ -59,10 +58,11 @@ def render_figures(text: str) -> str:
 
     return FIGURE_PLACEHOLDER.sub(lookup, text)
 
-BRAND = "Shalom Syracuse"
-DOMAIN = "shalomsyracuse.com"
-RUNNING_HEAD = "SHALOM SYRACUSE  |  THE JEWISH FAMILY'S GUIDE TO RELOCATING TO SYRACUSE"
-FOOTER = f"{DOMAIN}  |  Statistics cited from primary sources.  |  © 2026 {BRAND}"
+SITE = json.loads((REPO_ROOT / "src/_data/site.json").read_text())
+BRAND = SITE["name"]
+DOMAIN = SITE["origin"].removeprefix("https://")
+RUNNING_HEAD = f"{BRAND.upper()}  |  THE JEWISH FAMILY'S GUIDE TO RELOCATING TO SYRACUSE"
+FOOTER = f"{DOMAIN}  |  December 2026 edition  |  © 2026 {BRAND}"
 
 GSTATIC = "https://fonts.gstatic.com/s"
 FONT_FACES = [
@@ -176,9 +176,9 @@ ol.q li { margin-bottom: 4.5pt; padding-left: 2pt; }
 .back .gold { width: 60pt; height: 2pt; background: %(gold)s; margin: 14pt auto; }
 .back h2 { font-size: 20pt; }
 .contact { display: flex; justify-content: center; gap: 14pt; margin: 22pt 0; }
-.contact div { width: 150pt; border: 0.75pt solid %(rule)s; padding: 10pt; background: %(cream)s; }
+.contact > div { width: 215pt; border: 0.75pt solid %(rule)s; padding: 10pt; background: %(cream)s; }
 .contact .lbl { font: 600 7.3pt 'Inter'; letter-spacing: 0.14em; color: %(gold_dark)s; }
-.contact .val { font-weight: 600; color: %(navy)s; margin-top: 3pt; }
+.contact .val, .contact a { font-size: 9pt; font-weight: 600; color: %(navy)s; margin-top: 3pt; }
 .agent { margin: 18pt auto 0; max-width: 360pt; }
 .agent .name { font: 700 15pt 'Playfair Display'; color: %(navy)s; }
 .closing-quote { font: 400 14pt 'Playfair Display'; color: %(navy)s; margin-top: 26pt; }
@@ -190,23 +190,23 @@ PAGES: list[str] = []
 # 1. Cover --------------------------------------------------------------------
 PAGES.append(f"""
 <section class="cover">
-  <div class="eyebrow">THE JEWISH FAMILY'S COMPLETE GUIDE TO RELOCATING TO</div>
-  <h1>SYRACUSE</h1>
-  <div class="spaced">A SHALOM SYRACUSE GUIDE</div>
+  <div class="eyebrow">A FAMILY’S GUIDE TO MOVING TO CENTRAL NEW YORK</div>
+  <h1>{BRAND}</h1>
+  <div class="spaced">DECEMBER 2026</div>
   <div class="rule"></div>
-  <div class="quote">"A house in walking distance of Chabad.<br>Four hours from Manhattan."</div>
+  <div class="quote">The kind of place you can raise a family in.</div>
   <div class="stats">
-    <div class="stat"><div class="big">$«city_median_home_short»</div><div class="label">Median Home Price</div>
+    <div class="stat"><div class="big">$«city_median_home_short»</div><div class="label">Median city sale price</div>
       <div class="small">vs. $730K NYC metro (Redfin &amp; Zillow, Oct 2026)</div></div>
-    <div class="stat"><div class="big">«jewish_community_founded»</div><div class="label">Year Jewish Community Founded</div>
-      <div class="small">Temple Concord, 9th oldest in the US</div></div>
+    <div class="stat"><div class="big">«jewish_community_founded»</div><div class="label">Temple Concord founded</div>
+      <div class="small">Before Syracuse became a city</div></div>
     <div class="stat"><div class="big">A+</div><div class="label">FM School District, Niche 2027</div>
       <div class="small">#28 of 597 in NY State, #1 in the Syracuse area</div></div>
-    <div class="stat"><div class="big">$«micron_investment»</div><div class="label">Micron Investment, Clay, NY</div>
+    <div class="stat"><div class="big">$«micron_investment»</div><div class="label">Planned Micron investment, Clay, NY</div>
       <div class="small">Groundbreaking Jan 2026, first concrete July 2026</div></div>
   </div>
   <div class="foot">Prepared by <b>{BRAND}</b>  |  {DOMAIN}<br>
-    [Your Agent Name]  *  [Phone Number]  *  [Email Address]</div>
+    Tours and showings with {SITE["agent"]}  |  {SITE["broker"]}</div>
 </section>
 """)
 
@@ -218,7 +218,7 @@ PAGES.append("""
   <p class="sub">The same money, a very different life.</p>
   <p class="lede">New York State lost a net 137,000 residents to domestic migration in the twelve months ending
   July 1, 2025. The median asking rent across New York City hit $4,100/month in October 2026 (StreetEasy).
-  Meanwhile, Micron Technology broke ground on a $100 billion semiconductor campus 15 minutes from downtown
+  Meanwhile, Micron Technology broke ground on a $100 billion semiconductor campus in Clay, north of
   Syracuse on January 16, 2026, and poured its first concrete on July 9, 2026. Harvard Center for the
   Environment reporting named the Great Lakes region among America's climate havens.</p>
 
@@ -270,7 +270,7 @@ PAGES.append("""
   <div class="reason"><div class="n">03</div><h3>Micron &amp; Economy</h3>
     <p>$«micron_investment» campus: groundbreaking January 2026, first concrete July 9, 2026. 9,000 direct jobs at a $100K+ average
     salary once the fabs are running; about 600 construction workers are on site today. Syracuse home prices up
-    «city_home_price_yoy»% year over year (Redfin, Oct 2026). The first fab opens in late 2030 and the second in late 2033.</p></div>
+    «city_home_price_yoy»% year over year (Redfin, Oct 2026). Micron targets late 2030 for its first fab and late 2033 for its second.</p></div>
 
   <div class="reason"><div class="n">04</div><h3>Jewish Community</h3>
     <p>Temple Concord, founded «jewish_community_founded», is older than the city. Six congregations. Daily minyan. The JCC, Hebrew Day
@@ -367,41 +367,36 @@ PAGES.append("""
 PAGES.append("""
 <section>
   <div class="kicker">Neighborhood Guide</div>
-  <h2>Four neighborhoods near the community</h2>
-  <p class="sub">Two top school districts. Every one a short drive to the JCC.</p>
+  <h2>Four places to explore</h2>
+  <p class="sub">Compare housing across the Jamesville-DeWitt and Fayetteville-Manlius districts.</p>
   <div class="grid2">
     <div>
       <div class="card"><div class="tag">DeWitt  |  JD District</div><div class="price">$«jd_district_median»</div>
-        <div class="meta">JD district median sale, Oct 2026  |  Niche A, #3 in the Syracuse area<br>
-        Chabad ~5 min  |  JCC/Day School ~5 min</div>
+        <div class="meta">JD district median sale, Oct 2026  |  Niche A, #3 in the Syracuse area</div>
         <p>The Jewish community's home base. The Federation, JCC, and Hebrew Day School are all on Thompson Road in
         DeWitt, with Sha'arei Torah and Temple Adath Yeshurun nearby. Among the highest STAR exemptions in the county:
         Enhanced $«star_enhanced», Basic $«star_basic» (NY State, Apr 2026).</p></div>
       <div class="card"><div class="tag">Jamesville  |  JD District</div><div class="price">$365,000</div>
-        <div class="meta">Median sold, Realtor.com, Apr 2026  |  Niche A<br>
-        Chabad ~12 min  |  JCC/Day School ~10 min</div>
+        <div class="meta">Median sold, Realtor.com, Apr 2026  |  Niche A</div>
         <p>The more rural end of the JD district: quiet streets, more land, Jamesville Reservoir nearby. More space
-        per dollar than DeWitt proper. About 20 minutes to downtown.</p></div>
+        per dollar than DeWitt proper.</p></div>
     </div>
     <div>
       <div class="card"><div class="tag">Fayetteville  |  FM District</div><div class="price">$«fm_district_median»</div>
-        <div class="meta">FM district median sale, Oct 2026  |  Niche A+, #28 in NY State<br>
-        Chabad ~12 min  |  JCC/Day School ~8 min</div>
+        <div class="meta">FM district median sale, Oct 2026  |  Niche A+, #28 in NY State</div>
         <p>A classic Upstate NY village: tree-lined streets and a walkable main street. At $400K to $550K, expect
         3-4 bedrooms, a garage, and a real yard. Fayetteville home values were up 10% year over year as of April 2026
         (Zillow).</p></div>
       <div class="card"><div class="tag">Manlius  |  FM District</div><div class="price">$441,400</div>
-        <div class="meta">Average sale, year to date through Nov 10, 2026<br>
-        Chabad ~15 min  |  JCC/Day School ~10 min</div>
+        <div class="meta">Average sale, year to date through Nov 10, 2026</div>
         <p>The higher end of the FM district, with more new construction and larger lots around a historic village
         green. At $500K+: 4-5 bedrooms, 2,500+ sq ft. STAR exemption: Enhanced $«star_enhanced», Basic $30,000.</p></div>
     </div>
   </div>
   <div class="callout"><p><strong>The two districts now price alike.</strong> In October 2026 the JD median ($«jd_district_median»)
-  edged past FM ($«fm_district_median»). Choose on schools, commute, and distance to your congregation, not on price. City of
-  Syracuse homes start well below the $«city_median_home» citywide median.</p></div>
-  <p class="source">District medians: This is CNY / Central New York Information Service, Nov 2026. Drive times are
-  approximate.</p>
+  edged past FM ($«fm_district_median»). Compare specific houses, school assignments, taxes and your daily commute. City of
+  Syracuse’s citywide median was $«city_median_home» that month.</p></div>
+  <p class="source">District medians: This is CNY / Central New York Information Service, Nov 2026. Verify school boundaries by address.</p>
 </section>
 """)
 
@@ -517,7 +512,7 @@ PAGES.append("""
   </div>
   <div class="callout"><p><strong>On the snow:</strong> Syracuse averages «annual_snowfall_inches» inches a season (NOAA 1991-2020
   normal), and 2025-26 brought 143.1 inches. It's real. It is also part of why water is plentiful and the county
-  isn't debating retreat from rising seas. Song Mountain ski resort is 30 minutes south.</p></div>
+  isn't debating retreat from rising seas. Song Mountain offers downhill skiing.</p></div>
 </section>
 """)
 
@@ -527,7 +522,7 @@ PAGES.append("""
   <div class="kicker">Micron &amp; Economic Transformation</div>
   <h2>Construction is underway</h2>
   <p class="sub">Groundbreaking January 16, 2026. First concrete July 9, 2026.</p>
-  <p class="lede">The largest private investment in New York State history is being built 15 minutes north of downtown
+  <p class="lede">The largest private investment in New York State history is being built in Clay, north of
   Syracuse. Environmental permits were issued in December 2025. Federal backing: a $6.44B CHIPS Act award, reaffirmed
   in June 2025 and increased by $275M in 2026. Micron has since raised its planned US investment to more than
   $250 billion through 2035.</p>
@@ -548,8 +543,7 @@ PAGES.append("""
   </table>
 
   <h3>The housing signal</h3>
-  <p>Syracuse's median sale price is $«city_median_home», up «city_home_price_yoy»% year over year (Redfin, three months ending Oct 2026), and the
-  first fab doesn't open until late 2030.</p>
+  <p>Syracuse’s median sale price was $«city_median_home», up «city_home_price_yoy»% year over year (Redfin, three months ending Oct 2026), and Micron targets late 2030 for its first fab.</p>
   <table>
     <tr><th>City (Semiconductor Anchor)</th><th>Median Home Price</th><th>Status</th></tr>
     <tr class="hl"><td>Syracuse, NY (Micron)</td><td class="num">$«city_median_home»</td><td>Pre-ramp: first fab late 2030</td></tr>
@@ -568,8 +562,8 @@ PAGES.append("""
 PAGES.append("""
 <section>
   <div class="kicker">Your First Week in the Community</div>
-  <h2>Four steps. One month to knowing people.</h2>
-  <p class="sub">The size that sounds like a limitation is the feature.</p>
+  <h2>Where to meet people</h2>
+  <p class="sub">Start with a program you’d like to try.</p>
   <div class="steps">
     <div class="step"><div class="badge">STEP 1</div><div><h3>Subscribe to the Jewish Observer</h3>
       <p>The Federation's monthly publication and the calendar for Jewish community events in Central New York.
@@ -578,8 +572,7 @@ PAGES.append("""
       <p>Founded 1918. They know everyone. (315) 445-0161. They will connect you to the right congregation and
       programs for your family.</p></div></div>
     <div class="step"><div class="badge">STEP 3</div><div><h3>Attend a Shabbat service at any congregation</h3>
-      <p>All welcome visitors. Chabad is open-door: no membership required, just show up. chabadsyracuse.com for
-      times.</p></div></div>
+      <p>Call ahead to ask about guest arrangements, meal reservations and service times.</p></div></div>
     <div class="step"><div class="badge">STEP 4</div><div><h3>Join the JCC</h3>
       <p>5655 Thompson Road, DeWitt. Membership means a gym, kids' programs, and the people you will run into every
       week. jccsyr.org</p></div></div>
@@ -588,7 +581,7 @@ PAGES.append("""
   <h3>10 Questions to Ask Your Agent Before You Make an Offer</h3>
   <ol class="q">
     <li>Which specific streets in this neighborhood feed into the FM vs. JD district?</li>
-    <li>What is the walking distance from this property to the nearest synagogue? Which denomination?</li>
+    <li>Which parks, stores and public transit stops can I walk to from here?</li>
     <li>How have Micron and the current rate environment affected prices here over the last 18 months?</li>
     <li>Is this property in a FEMA Special Flood Hazard Area or near the Onondaga Creek / Ley Creek corridors?</li>
     <li>Does this property qualify for Basic STAR? What is the Enhanced STAR exemption for this town?</li>
@@ -604,25 +597,22 @@ PAGES.append("""
 # 12. Back cover --------------------------------------------------------------
 PAGES.append(f"""
 <section class="back">
-  <div class="brand">SHALOM SYRACUSE</div>
+  <div class="brand">{BRAND.upper()}</div>
   <div class="gold"></div>
-  <h2>Ready to Take the Next Step?</h2>
-  <p class="sub">Schedule a 15-minute call. Plan a weekend visit. Browse listings.</p>
-  <p class="lede">The community is here. The math works. The community needs you.</p>
+  <h2>Come for a weekend</h2>
+  <p class="sub">Walk the streets you’ve saved. See a house or two. Stay for dinner.</p>
+  <p class="lede">Build a weekend at <a href="{SITE['origin']}/visit.html">{DOMAIN}/visit.html</a> and share your itinerary with Leah to arrange a tour or request showings.</p>
   <div class="agent">
-    <div class="name">[Your Agent's Name]</div>
-    <p class="muted">Licensed NYS Real Estate Agent  |  [Brokerage Name]</p>
-    <p>We moved here from [city]. We know exactly what questions you are asking, because we asked them too.</p>
+    <div class="name">{SITE['agent']}</div>
+    <p>{SITE['title']}<br>{SITE['broker']}<br>{SITE['office']}</p>
   </div>
   <div class="contact">
-    <div><div class="lbl">PHONE</div><div class="val">[Your Phone Number]</div></div>
-    <div><div class="lbl">EMAIL</div><div class="val">[Your Email Address]</div></div>
-    <div><div class="lbl">WEBSITE</div><div class="val">{DOMAIN}</div></div>
+    <div><div class="lbl">EMAIL LEAH</div><div class="val"><a href="mailto:{SITE['email']}">{SITE['email']}</a></div></div>
+    <div><div class="lbl">TOURS AND SHOWINGS</div><div class="val"><a href="{SITE['origin']}/agent.html">{DOMAIN}/agent.html</a></div></div>
   </div>
-  <p class="source">All statistics cited from primary sources, including Redfin, Zillow, Niche.com, GreatSchools,
-  NYSED, FEMA, First Street, MoneyGeek, Insurify, Micron Technology, and Empire State Development, as of December 2026.
-  Full citations at {DOMAIN}.</p>
-  <div class="closing-quote">"A house in walking distance of Chabad. Four hours from Manhattan."</div>
+  <p class="source">December 2026 edition. Housing figures reflect the dates and areas shown. Check listings,
+  property taxes and school assignments for the address you’re considering. Equal housing opportunity.</p>
+  <div class="closing-quote">The kind of place you can raise a family in.</div>
 </section>
 """)
 

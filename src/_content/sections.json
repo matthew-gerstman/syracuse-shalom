@@ -1,8 +1,8 @@
 [
   {
     "id": "index",
-    "title": "A Jewish family’s guide to Syracuse, New York",
-    "intro": "See what growing up Jewish in Syracuse could look like. Explore schools, Shabbat dinners, weekend plans and homes for sale in Central New York.",
+    "title": "Raising a family in Syracuse, New York",
+    "intro": "Thinking about moving to Syracuse? Compare schools, explore Jewish life, see homes for sale and plan a weekend in Central New York.",
     "photo": "round-lake"
   },
   {
@@ -10,7 +10,7 @@
     "title": "Growing up in Syracuse",
     "photo": "childhood",
     "label": "Schools and childhood",
-    "intro": "A child starting preschool and a teenager looking for a jazz band need different things from a move. Start with the age you’re thinking about."
+    "intro": "What could your kids try here? Pick an age to explore everything from swim lessons at the JCC to high school engineering."
   },
   {
     "id": "community",
@@ -49,24 +49,24 @@
   },
   {
     "id": "micron",
-    "title": "A city under construction",
+    "title": "Why Syracuse now?",
     "label": "Why Syracuse now",
     "photo": "sunrise",
-    "intro": "A semiconductor plant is going up north of the city. Downtown, founders have a new place to work. Start with what’s already here, then see what’s planned."
+    "intro": "Micron has broken ground in Clay. Downtown, entrepreneurs are moving into INSPYRE. Follow the construction, look at local jobs and see what’s taking shape along the Inner Harbor."
   },
   {
     "id": "visit",
     "title": "Come for a weekend",
     "label": "Plan your visit",
     "photo": "hanover",
-    "intro": "Leave room for a second cup of coffee. Pick a few things you’d like to try and build a weekend around them."
+    "intro": "Pick the things you’d want to do if you lived here. Build a weekend around them, send it to your partner and save time for a few house tours."
   },
   {
     "id": "agent",
     "title": "Meet Leah Gerstman",
     "label": "Tours and showings",
     "photo": "skaneateles-table",
-    "intro": "Have a street in mind, a house you saved or a free Sunday next month? Send Leah a note to arrange a local tour or a few showings."
+    "intro": "Send Leah a few addresses you’ve saved or the dates you’ll be in town. She can help you compare homes, plan a tour of Syracuse and arrange showings."
   },
   {
     "id": "events",
@@ -95,7 +95,7 @@
     "id": "editor",
     "title": "Property editor",
     "photo": "desk",
-    "label": "Shalom Syracuse",
+    "label": "Jewish Syracuse",
     "intro": "Prepare approved properties for publication. Changes stay on this device until you save the catalog to the site repository.",
     "hidden": true
   }

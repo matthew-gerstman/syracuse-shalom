@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 48 40" fill="none" aria-hidden="true"><g stroke="#bd5827" stroke-width="2" stroke-linecap="round"><path d="M24 2v7M5 11l6 5M43 11l-6 5M13 5l4 6M35 5l-4 6"/><path d="M14 23a10 10 0 0120 0" fill="#ed9f47" stroke="none"/></g><g stroke="#377967" stroke-width="2.5" stroke-linecap="round"><path d="M2 22q7-4 15 0t15 0 14 0M5 28q6-3 13 0t14 0 11 0M10 34q4-2 10 0t12 0l5-1"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="32" fill="#10352f"/>
+  <path d="M32 7 42.4 25H21.6ZM32 31 21.6 13H42.4Z" stroke="#ffda97" stroke-width="2.3" stroke-linejoin="round"/>
+  <g fill="#fbf8ef">
+    <path id="pine" d="M13 20 8 29h2L5 37h7v3h2v-3h7l-5-8h2Z"/>
+    <use href="#pine" x="38"/>
+    <path d="M6 39Q15 36 24 38T43 38Q51 36 58 39Q51 38 43 41T24 41T6 39Z"/>
+  </g>
+  <path d="M13 45q6-1.5 13 0t15 0l9-1M19 50q7 2 14 1t11-1M27 56h8" stroke="#fbf8ef" stroke-width="2" stroke-linecap="round"/>
+  <style>@media(prefers-color-scheme:dark){circle{stroke:#ffda97;stroke-width:2px}}</style>
+</svg>

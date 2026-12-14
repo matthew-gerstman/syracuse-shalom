@@ -1,4 +1,4 @@
-# Shalom Syracuse
+# Jewish Syracuse
 
 A static Eleventy guide for families exploring Syracuse. Install Node 22 or newer and Python 3.10 or newer, then run `npm ci`. Use `npm run dev` for local development. A clean release build uses `npm run clean && npm run check`. Open `_site/index.html` to review the result.
 
@@ -37,4 +37,10 @@ Browsers choose a format and size from the rendered markup. The reduced-data med
 
 `npm run check:browser` runs Playwright against the built files with local Google Chrome. Set `CHROME_PATH` to use another Chromium executable. The tests block outbound HTTP requests and do not send email.
 
-The Pages workflow uploads `_site` and deploys from main. GitHub Pages must use GitHub Actions as its source for that artifact to be served. The repository root and design studies are outside the deployed build. The earlier PDF is preserved at its old URL as a separate print artifact.
+The Pages workflow uploads `_site` and deploys from main. GitHub Pages must use GitHub Actions as its source for that artifact to be served. The repository root and design studies are outside the deployed build. The December 2026 guide is a separate print edition at its original URL. Its housing tables use the dated October snapshot. The website also includes November city sale data.
+
+## Brand and publication
+
+The public name is Jewish Syracuse. The origin remains `https://shalomsyracuse.com` until the custom domain changes. Coordinate any migration with Pages and DNS, then update the origin in `src/_data/site.json`, the CNAME and robots files, and the origin and asset checks in `tools/check_build.py`. Regenerate the guide so its links use the new domain.
+
+The print generator reads the website name, origin and agent details from the site data. After running `python3 tools/build_guide.py`, review all 12 pages and copy the root PDF into `src/public/`. Keep the two copies of `og-image.png` aligned when updating the homepage share image. After reviewing these assets, refresh their SHA-256 values in `tools/check_build.py` and the PDF value in `tools/check_palette.py`.

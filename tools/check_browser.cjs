@@ -95,7 +95,11 @@ const start = async () => {
     const value = (s) => page.inputValue(s);
     const text = (s) => page.innerText(s);
     await go("index.html");
+    assert.equal(await text("header .brand"), "Jewish Syracuse");
+    assert.equal(await page.locator(".facts > a").count(), 4);
+    assert.equal(await page.locator(".season-grid > a").count(), 4);
     await page.click(".menu");
+    assert(await page.isVisible("nav .mobile-contact"));
     assert(await page.isVisible("nav"));
     await page.keyboard.press("Escape");
     assert(!(await page.isVisible("nav")));
@@ -108,6 +112,16 @@ const start = async () => {
       await page.locator(".event:visible").count(),
       Math.min(3, dates.filter((e) => e.date >= today).length),
     );
+    for (const [action, reason, message] of [
+      [".cta", "visit", /arrange a tour/],
+      [".link", "showing", /see homes/],
+    ]) {
+      await go("index.html");
+      await openContact(".closing " + action);
+      assert.equal(await value("[name=reason]"), reason);
+      await page.click("[data-copy]");
+      assert.match(await page.evaluate(() => window.copied), message);
+    }
     await go("neighborhoods.html");
     // The offline map swaps the tile layer for a link, changing the layout.
     await page.locator("[data-map]").scrollIntoViewIfNeeded();

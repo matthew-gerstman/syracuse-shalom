@@ -1,8 +1,8 @@
 {
-  "name": "shalom-syracuse",
+  "name": "jewish-syracuse",
   "version": "1.0.0",
   "private": true,
-  "description": "Shalom Syracuse — the site, built with Eleventy.",
+  "description": "Jewish Syracuse — the site, built with Eleventy.",
   "scripts": {
     "build": "eleventy",
     "dev": "eleventy --serve",

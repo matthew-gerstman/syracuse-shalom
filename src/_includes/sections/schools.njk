@@ -1,15 +1,18 @@
-<section class="band ages" data-ages>
+<section class="band ages{% if id=="index" %} pale{% endif %}" data-ages>
   <div class="eyebrow">From preschool to senior year</div>
-  <h2>How old are your kids?</h2>
-  <div class="choices">{% for age in ['0–4','5–8','9–12','13–15','16–18'] %}<button type="button"
-                                                                                    data-age="{{ loop.index0 }}"
-                                                                                    aria-pressed="{{ 'true' if loop.first else 'false' }}">Ages {{ age }}</button>{% endfor %}</div>
+  <h2>What’s ahead for your kids?</h2>
+  <div class="choices" role="group" aria-label="Choose an age range">
+    {% for age in ['0–4','5–8','9–12','13–15','16–18'] %}
+      <button type="button" data-age="{{ loop.index0 }}"
+              aria-pressed="{{ 'true' if loop.first else 'false' }}">Ages {{ age }}</button>
+    {% endfor %}
+  </div>
   {% for age in [
     ['trail','Before kindergarten','Start with a visit to the JCC preschool in DeWitt. For a first outing, try a PJ Library event or take a stroller to the paved trails along Onondaga Lake.','early-years','Childcare options','first-month','Meet other parents'],
     ['swimmers','A summer in the pool','A camp week at the JCC includes swimming and Shabbat. During the school year, compare Hebrew day school with an afternoon program alongside public school.','camp','Summer camp','jewish-education','Jewish education'],
     ['robotics','Old enough to build it','Start with an afternoon at the MOST. For a child who keeps asking how things work, the Wellwood robotics workshop offers a glimpse of middle school.','family-days','Science and nature','fayetteville-manlius','Inside F-M'],
-    ['saxophone','Finding a group','See a school show and ask how students join stage crew. Compare rehearsal schedules, jazz ensemble and Jewish Culture Club against homework and evening rides.','jamesville-dewitt','J-D music','fayetteville-manlius','F-M clubs'],
-    ['campus','Looking ahead','Bring a course catalog to a counselor meeting. Ask which credits transfer, then look at electives such as drone operation in Skaneateles or engineering opportunities at J-D.','skaneateles-schools','Skaneateles courses','jamesville-dewitt','J-D activities']
+    ['saxophone','Onstage or backstage?','See a school show and ask how students join stage crew. Compare rehearsal schedules, jazz ensemble and Jewish Culture Club against homework and evening rides.','jamesville-dewitt','J-D music','fayetteville-manlius','F-M clubs'],
+    ['campus','Before graduation','Bring a course catalog to a counselor meeting. Ask which credits transfer, then look at electives such as drone operation in Skaneateles or engineering opportunities at J-D.','skaneateles-schools','Skaneateles courses','jamesville-dewitt','J-D activities']
   ] %}
     <div class="age" {% if not loop.first %}hidden{% endif %}><figure>{{ picture(age[0],'half') }}</figure><div><h3>{{ age[1] }}</h3><p>{{ age[2] }}</p><div class="pair">{{ more(age[3],age[4]) }}{{ more(age[5],age[6]) }}</div></div></div>
   {% endfor %}
@@ -27,4 +30,4 @@
     <h2>Childcare, camp and Jewish education</h2>
     {{ cards([catalog.byId['early-years'],catalog.byId.camp,catalog.byId['jewish-education']]) }}
   </section>
-{% else %}<section class="band pale"><h2>More for parents</h2>{{ cards([catalog.byId['early-years'],catalog.byId.camp,catalog.byId['jewish-education']]) }}</section>{% endif %}
+{% endif %}

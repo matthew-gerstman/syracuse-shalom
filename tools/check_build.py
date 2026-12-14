@@ -16,9 +16,8 @@ Every check here fails on a specific way a build can look fine and be wrong:
     and exits 0
   * a template literal ships to the browser
 
-Asset byte-identity is asserted against the hashes recorded from production
-(origin/main @ 29f6a87), so the promise is checked against the site that shipped
-rather than against a copy of itself.
+Asset checks use reviewed hashes so unexpected changes to the source or
+the copied assets are detected.
 """
 
 from __future__ import annotations
@@ -48,14 +47,13 @@ PAGES = [
 
 PAGES = sorted(set(PAGES) | {p.stem for p in SITE_DIR.glob("*.html")})
 
-# The ten protected files, hashed from production. These are the sha256 values
-# of origin/main @ 29f6a87; a mismatch means a passthrough file was rewritten.
+# SHA-256 values for reviewed passthrough assets.
 EXPECTED_ASSETS = {
     "CNAME": "53696f93ad2979182d4cb0c9bb4833ca999360c110811128e2428de40c973cb6",
     "robots.txt": "8524caef0774c8cc4ccbf4b1a5b7a9f6f91902bd866cc543d472532d62819aed",
-    "og-image.png": "4b0e4d82b9f5f4f9be4400fe150994daad7ada375be4cc2371e3413b3bc537fa",
+    "og-image.png": "685430f2fc9edd284ab1ff7f61c6a0ca406f83c2c830068214652427ec1891ce",
     "jewish-family-guide-to-syracuse.pdf":
-        "4b3295f784bab6a81974277b820edbbb8d0ebafb4e04382388da7253e7b94487",
+        "3a7807879e539ef8ccfca63884448728fa9f11773774f9152b67681b84bdb1f3",
     "assets/img/CREDITS.md":
         "d29427c2640dcc8c1fb9880dbb40341176c2283c6dda0b4a45db9be4c7ae1e13",
     "assets/img/green-street-autumn.jpg":
@@ -158,6 +156,13 @@ def check_metadata(failures: list[str]) -> None:
             failures.append(f"{page}.html has an empty <title>")
             continue
         titles[page] = title.group(1)
+        if not titles[page].endswith(" · Jewish Syracuse") or "Shalom Syracuse" in html:
+            failures.append(f"{page}.html has inconsistent branding")
+        image = re.search(r'property="og:image" content="([^"]*)"', html)
+        if image:
+            url = image.group(1)
+            if not url.startswith(ORIGIN + "/") or not (SITE_DIR / url[len(ORIGIN)+1:]).is_file():
+                failures.append(f"{page}.html has an invalid sharing image: {url}")
 
         description = DESCRIPTION.search(html)
         if not description or not description.group(1).strip():

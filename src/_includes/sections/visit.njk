@@ -1,7 +1,10 @@
 <section class="band planner">
   <h2>Your two days here</h2>
   <p>Choose interests to shape the itinerary. Check opening times, event dates and reservations before you travel.</p>
-  {{ more('getting-here', 'Explore nonstop flights') }}
+  <div class="pair">
+    {{ more('getting-here', 'Explore nonstop flights') }}
+    <a class="link" href="agent.html?reason=visit">Ask Leah for a tour {{ arrow() }}</a>
+  </div>
   <form id="planner">
     <div class="choices">
       {% for name,id in {'Jewish life':'jewish','Schools':'school','Houses':'houses','Outdoors':'park','With kids':'kids','Retro games':'retro','Dinner downtown':'dinner'} %}

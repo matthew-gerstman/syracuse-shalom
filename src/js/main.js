@@ -457,13 +457,17 @@ if (contact) {
       ? "I’m looking for homes up to " + usd(Number(params.get("budget"))) + "."
       : "")
   ).slice(0, 1000);
+  const request = {
+    visit: "I’d like to arrange a tour of Syracuse.",
+    showing: "I’d like to see homes in the Syracuse area.",
+    both: "I’d like to plan a tour of Syracuse and see a few homes.",
+    question: "I have a question about moving to Syracuse.",
+  };
   const body = () =>
     [
       "Hi Leah,",
-      "I’m interested in " +
-        fields.reason.selectedOptions[0].textContent.toLowerCase() +
-        ".",
-      fields.dates.value,
+      request[fields.reason.value],
+      fields.dates.value && "Possible dates: " + fields.dates.value,
       fields.message.value,
       "Thank you,",
       fields.name.value,

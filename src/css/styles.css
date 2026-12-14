@@ -118,12 +118,14 @@ footer .bottom {
   background: var(--paper);
 }
 .brand {
-  font-size: clamp(19px, 2.12vw, 37px);
+  font-size: clamp(22px, 2.25vw, 42px);
   letter-spacing: -0.045em;
   gap: 0.42em;
 }
 .logo {
-  width: 1.65em;
+  width: 1.5em;
+  height: auto;
+  flex: none;
 }
 nav {
   gap: 2.1vw;
@@ -191,7 +193,7 @@ footer .bottom button:hover {
   position: relative;
   isolation: isolate;
   background: var(--deep);
-  padding: clamp(83px, 11.1vw, 228px) var(--gutter) clamp(20px, 2.65vw, 50px);
+  padding: clamp(82px, 13svh, 195px) var(--gutter) clamp(20px, 2.65vw, 50px);
   color: var(--on-deep);
 }
 .hero img,
@@ -210,8 +212,8 @@ footer .bottom button:hover {
     linear-gradient(
       90deg,
       rgba(4, 29, 24, 0.76),
-      rgba(6, 32, 23, 0.39) 53%,
-      transparent 92%
+      rgba(6, 32, 23, 0.43) 49%,
+      transparent 88%
     ),
     linear-gradient(0deg, #061e1bb0, transparent 36%);
 }
@@ -239,7 +241,7 @@ footer .bottom button:hover {
   border-color: var(--honey);
 }
 h1 {
-  font-size: clamp(46px, 6.82vw, 136px);
+  font-size: clamp(46px, 6.55vw, 136px);
   letter-spacing: -0.049em;
   text-shadow: 0 1px 12px #0c241e52;
 }
@@ -268,13 +270,29 @@ h1 em {
   flex: none;
 }
 .hero .spread {
-  margin-top: clamp(64px, 9.25vw, 194px);
-  align-items: end;
+  margin-top: clamp(65px, 11svh, 165px);
+  align-items: center;
 }
-.waves {
-  width: clamp(55px, 6vw, 100px);
-  opacity: 0.9;
+.scroll-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  min-height: 44px;
+  font-size: var(--label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.scroll-link svg {
+  border: 1px solid;
+  border-radius: 50%;
+  padding: 0.6em;
+  width: 3em;
   color: var(--honey);
+  transition: transform 0.25s;
+}
+.scroll-link:hover svg {
+  transform: translateY(3px);
 }
 .school,
 .week {
@@ -409,6 +427,7 @@ footer .bottom .pair {
 }
 
 .small,
+.mobile-contact,
 .menu {
   display: none;
 }
@@ -418,7 +437,7 @@ footer .bottom .pair {
     padding-block: 12px;
   }
   .brand {
-    font-size: clamp(17px, 5vw, 23px);
+    font-size: clamp(17px, 5.35vw, 26px);
     gap: 0.3em;
   }
   .brand .logo {
@@ -444,6 +463,11 @@ footer .bottom .pair {
     background: var(--paper);
     padding: 10px var(--gutter) 25px;
     box-shadow: 0 12px 16px #102f2815;
+  }
+  nav .mobile-contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
   nav.open {
     display: grid;
@@ -500,13 +524,13 @@ footer .bottom .pair {
   .hero p {
     max-width: 24em;
     font-size: 16px;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   .hero .spread {
     margin-top: 82px;
   }
-  .waves {
-    width: 39px;
+  .scroll-link {
+    display: none;
   }
   .school {
     display: flex;
@@ -583,8 +607,7 @@ footer .bottom .pair {
     font-size: 12px;
   }
   header .cta svg,
-  footer .bottom .brand svg,
-  .waves {
+  footer .bottom .brand svg {
     display: none;
   }
   header .cta {
@@ -1147,15 +1170,190 @@ input[type="checkbox"] {
   flex: none;
 }
 .closing {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 6vw;
+  align-items: center;
   background: var(--closing);
 }
-.closing .eyebrow {
-  justify-content: center;
+.closing em,
+.seasons em {
+  color: var(--sage);
+}
+.closing h2 {
+  max-width: 13em;
 }
 .closing p {
-  max-width: 44ch;
-  margin: 1.2em auto 1.7em;
+  max-width: 49ch;
+  margin: 1.2em 0 1.7em;
+}
+.closing .note {
+  margin: 1.7em 0 0;
+}
+.closing figure {
+  align-self: stretch;
+  position: relative;
+  min-height: 26vw;
+}
+.closing img {
+  position: absolute;
+  inset: 0;
+}
+.closing figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: var(--small);
+  padding: 0.6em 0 0 1em;
+  background: var(--closing);
+}
+.visit em {
+  color: var(--honey);
+}
+.visit p + p {
+  margin-top: -0.6em;
+}
+.picks,
+.budget,
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5vw;
+}
+.picks,
+.season-grid {
+  margin-top: clamp(26px, 3.1vw, 68px);
+}
+.picks a {
+  display: grid;
+  grid-template-columns: 25% 1fr auto;
+  align-items: center;
+  gap: 1.4vw;
+  border-top: 1px solid var(--rule);
+  padding: 1.5em 0;
+}
+.picks h3,
+.season-grid h3 {
+  font-size: clamp(21px, 1.95vw, 40px);
+}
+.picks figure {
+  aspect-ratio: 1;
+}
+.picks p,
+.season-grid p {
+  font-size: var(--small);
+  margin-top: 0.5em;
+}
+.picks .arrow,
+.season-grid .arrow {
+  color: var(--copper);
+  width: 1.1rem;
+}
+.picks a:hover .arrow,
+.season-grid a:hover .arrow {
+  transform: translate(3px, -3px);
+}
+.seasons {
+  background: var(--faint);
+}
+.seasons h2 {
+  max-width: 15em;
+  text-wrap: pretty;
+}
+.season-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2vw;
+}
+.season-grid figure {
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.2em;
+}
+.season-grid h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.season-grid a:nth-child(even) {
+  margin-top: 3.75vw;
+}
+.budget {
+  align-items: center;
+}
+.budget p {
+  font-size: clamp(17px, 1.35vw, 24px);
+  max-width: 52ch;
+  margin-bottom: 1.2em;
+}
+.ages.pale .age {
+  grid-template-columns: 40% 1fr;
+}
+.ages.pale figure {
+  aspect-ratio: 1.8;
+}
+@media (max-width: 850px) {
+  .picks {
+    grid-template-columns: 1fr;
+  }
+  .picks a {
+    grid-template-columns: min(23%, 120px) 1fr auto;
+    gap: 3.5vw;
+    padding-block: 1em;
+  }
+  .picks figure {
+    align-self: stretch;
+    aspect-ratio: auto;
+    position: relative;
+    min-height: 92px;
+  }
+  .picks img {
+    position: absolute;
+    inset: 0;
+  }
+  .closing,
+  .budget {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .closing h2 {
+    max-width: 16em;
+  }
+  .closing figure {
+    aspect-ratio: 2.2;
+  }
+  .season-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 4vw;
+  }
+  .season-grid a:nth-child(even) {
+    margin-top: 0;
+  }
+  .season-grid figure {
+    aspect-ratio: 1.15;
+    margin-bottom: 0.85em;
+  }
+  .ages.pale .age {
+    grid-template-columns: 1fr;
+  }
+  .ages.pale figure {
+    aspect-ratio: 2;
+  }
+}
+@media (max-width: 580px) {
+  .closing .pair {
+    gap: 0.6em 1.1em;
+  }
+  .picks a {
+    grid-template-columns: 25% 1fr;
+  }
+  .picks .arrow {
+    display: none;
+  }
+  .picks figure {
+    max-height: 140px;
+  }
+  .season-grid figure {
+    aspect-ratio: 0.84;
+  }
 }
 .footer-links {
   display: grid;
@@ -1855,9 +2053,7 @@ footer .bottom {
   .hero .caption {
     font-size: 11px;
   }
-  .hero .waves {
-    width: 38px;
-  }
+
   .hero .pair > * {
     font-size: 14px;
   }

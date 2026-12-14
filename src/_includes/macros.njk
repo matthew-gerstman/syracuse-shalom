@@ -63,14 +63,3 @@
     {% endfor %}
   </div>
 {% endmacro %}
-{% macro feature(id,reverse=false) %}
-  {% set f = catalog.byId[id] %}
-  <section class="visit{% if reverse %} reverse{% endif %}"><figure>{{ picture(f.photo,'half') }}</figure>
-    <div>
-      <div class="eyebrow">{{ f.label }}</div>
-      <h2>{{ f.title }}</h2>
-      <p>{{ f.intro }}</p>
-      {{ more(id,'Follow the investment in Clay') }}
-    </div>
-  </section>
-{% endmacro %}
