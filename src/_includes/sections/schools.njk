@@ -1,33 +1,124 @@
-<section class="band ages{% if id=="index" %} pale{% endif %}" data-ages>
-  <div class="eyebrow">From preschool to senior year</div>
-  <h2>What’s ahead for your kids?</h2>
-  <div class="choices" role="group" aria-label="Choose an age range">
-    {% for age in ['0–4','5–8','9–12','13–15','16–18'] %}
-      <button type="button" data-age="{{ loop.index0 }}"
-              aria-pressed="{{ 'true' if loop.first else 'false' }}">Ages {{ age }}</button>
+{% set full = id == "schools" %}
+{% if full %}
+  <div class="school-nav">
+    <h1>{{ item.title }}</h1>
+    <div class="pair">
+      <a href="#schools">Hebrew day school</a>
+      <a href="#districts">F-M &amp; J-D</a>
+      <a href="#seventh">After sixth grade</a>
+      <a href="#skaneateles">Skaneateles</a>
+    </div>
+  </div>
+{% endif %}
+<section class="school" id="schools">
+  <figure>{{ picture('childhood', 'half', full) }}</figure>
+  <div>
+    <div class="eyebrow">Kindergarten through sixth grade</div>
+    <h2>Syracuse <em>Hebrew Day School</em></h2>
+    <p class="lead">At the JCC in DeWitt, children learn to read in English and Hebrew. They study math and science, read Torah and decorate the sukkah they’ll share with the rest of the community.</p>
+    <p>When school lets out at three, children enrolled in the JCC’s after-school program walk down the hall to join children from local public schools. Parents can pick up as late as six.</p>
+    {% if full %}
+      <dl class="school-facts">
+        <div><dt>School day</dt><dd><a href="{{ schools.daySchool.hours }}">8 a.m. to 3 p.m.</a></dd></div>
+        <div><dt>2026–27 tuition</dt><dd><a href="{{ schools.daySchool.tuition }}">$14,750 for the first child</a></dd></div>
+        <div><dt>Additional children</dt><dd>$13,750 each</dd></div>
+      </dl>
+      <p>Tuition covers supplies and field trips. The school offers need-based aid. The JCC handles after-school registration separately.</p>
+    {% endif %}
+    <div class="pair">
+      <a href="jewish-education.html" class="cta">{% if full %}Inside the day school{% else %}Curriculum &amp; tuition{% endif %} {{ arrow() }}</a>
+      <a class="link" href="{{ schools.daySchool.admissions }}">Arrange a school visit {{ arrow() }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="band ages pale" id="districts" data-ages>
+  <div class="eyebrow">Public schools</div>
+  <h2>Compare schools <em>by grade</em></h2>
+  <div class="choices" role="group" aria-label="Compare districts by grade">
+    {% for grade in schools.grades %}
+      <button type="button" data-age="{{ loop.index0 }}" aria-controls="grade-{{ loop.index0 }}"
+              aria-pressed="{{ 'true' if loop.index0==1 else 'false' }}">{{ grade.label }}</button>
     {% endfor %}
   </div>
-  {% for age in [
-    ['trail','Before kindergarten','Start with a visit to the JCC preschool in DeWitt. For a first outing, try a PJ Library event or take a stroller to the paved trails along Onondaga Lake.','early-years','Childcare options','first-month','Meet other parents'],
-    ['swimmers','A summer in the pool','A camp week at the JCC includes swimming and Shabbat. During the school year, compare Hebrew day school with an afternoon program alongside public school.','camp','Summer camp','jewish-education','Jewish education'],
-    ['robotics','Old enough to build it','Start with an afternoon at the MOST. For a child who keeps asking how things work, the Wellwood robotics workshop offers a glimpse of middle school.','family-days','Science and nature','fayetteville-manlius','Inside F-M'],
-    ['saxophone','Onstage or backstage?','See a school show and ask how students join stage crew. Compare rehearsal schedules, jazz ensemble and Jewish Culture Club against homework and evening rides.','jamesville-dewitt','J-D music','fayetteville-manlius','F-M clubs'],
-    ['campus','Before graduation','Bring a course catalog to a counselor meeting. Ask which credits transfer, then look at electives such as drone operation in Skaneateles or engineering opportunities at J-D.','skaneateles-schools','Skaneateles courses','jamesville-dewitt','J-D activities']
-  ] %}
-    <div class="age" {% if not loop.first %}hidden{% endif %}><figure>{{ picture(age[0],'half') }}</figure><div><h3>{{ age[1] }}</h3><p>{{ age[2] }}</p><div class="pair">{{ more(age[3],age[4]) }}{{ more(age[5],age[6]) }}</div></div></div>
-  {% endfor %}
+  <div aria-live="polite">
+    {% for grade in schools.grades %}
+      <div class="age" id="grade-{{ loop.index0 }}" {% if loop.index0!=1 %}hidden{% endif %}>
+        <figure>{{ picture(grade.photo,'half') }}</figure>
+        <div>
+          {% for district in schools.districts %}
+            <a class="district" href="{{ district.id }}.html#{{ grade.section }}">
+              <h3>{{ district.name }} {{ arrow() }}</h3>
+              <p>{{ grade.fm if loop.first else grade.jd }}</p>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  {% if full %}
+    <table class="district-data">
+      <caption>Districts at a glance</caption>
+      <thead><tr><th scope="col">District</th>{% for d in schools.districts %}<th scope="col">{{ d.short }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        <tr><th scope="row">Students<br>2024–25</th>{% for d in schools.districts %}<td><a href="https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2={{ d.nces }}">{{ d.enrollment }}</a></td>{% endfor %}</tr>
+        <tr><th scope="row">Syracuse area<br>Niche 2027</th>{% for d in schools.districts %}<td><a href="{{ schools.ranking }}">#{{ d.rank }}</a></td>{% endfor %}</tr>
+        <tr><th scope="row">Elementary</th><td>3 schools<br>K–4</td><td>3 schools<br>Pre-K–4</td></tr>
+        <tr><th scope="row">Middle</th><td>2 schools<br>5–8</td><td>1 school<br>5–8</td></tr>
+        <tr><th scope="row">High school</th><td>1 school<br>9–12</td><td>1 school<br>9–12</td></tr>
+        <tr><th scope="row">College credit</th><td><a href="fayetteville-manlius.html#high">Syracuse University courses</a></td><td><a href="jamesville-dewitt.html#high">Engineering and English</a></td></tr>
+        <tr><th scope="row">JCC aftercare<br>K–6</th><td>JCC bus</td><td>Arrange bus with school</td></tr>
+        <tr><th scope="row">Enrollment</th>{% for d in schools.districts %}<td><a href="{{ d.registration }}">Register at {{ d.short }}</a></td>{% endfor %}</tr>
+      </tbody>
+    </table>
+    <p class="note">Enrollment counts come from the National Center for Education Statistics. Niche ranks public districts across the Syracuse area. Confirm the school assignment for your exact address with the district.</p>
+    <div class="pair"><a class="link" href="{{ schools.ranking }}">All district rankings {{ arrow() }}</a><a class="link" href="https://data.nysed.gov/">New York school reports {{ arrow() }}</a></div>
+  {% else %}
+    <div class="pair school-links">
+      {{ more('schools', 'Compare schools and enrollment') }}
+      {{ more('skaneateles-schools', 'Skaneateles schools') }}
+    </div>
+  {% endif %}
 </section>
-{% if id=="schools" %}
-  <section class="band pale">
-    <div class="eyebrow">Schools and programs</div>
-    <h2>Three districts to look into</h2>
-    <p class="lead">Niche’s 2027 Syracuse-area ranking places Fayetteville-Manlius first, Skaneateles second and Jamesville-DeWitt third. Visit the buildings and check grade-level programs against what your child needs.</p>
-    <div class="pair"><a class="link"
-                         href="https://www.niche.com/k12/search/best-school-districts/m/syracuse-area/">Read the rankings {{ arrow() }}</a><a class="link" href="https://data.nysed.gov/">New York school reports {{ arrow() }}</a></div>
-    {{ cards([catalog.byId['fayetteville-manlius'],catalog.byId['skaneateles-schools'],catalog.byId['jamesville-dewitt']]) }}
+
+{% if full %}
+  <section class="article" id="seventh">
+    <div>
+      <h2>After sixth grade at the day school</h2>
+      <p>Both public districts start middle school in fifth grade. If your child is finishing sixth grade at Syracuse Hebrew Day School, you can plan the transition with the seventh-grade counselor.</p>
+      <p>At F-M, your street determines whether you’ll call Eagle Hill or Wellwood. J-D has one middle school and a counselor for each grade.</p>
+      <p>Bring a sixth-grade report card and a list of math and Hebrew coursework. Ask where your child would start in math and world languages, and when students choose band, chorus or orchestra.</p>
+      <div class="pair">{% for d in schools.districts %}<a class="link" href="{{ d.counseling }}">{{ d.short }} counselors {{ arrow() }}</a>{% endfor %}</div>
+    </div>
+    <figure>{{ picture('classroom','half') }}</figure>
   </section>
-  <section class="band">
-    <h2>Childcare, camp and Jewish education</h2>
-    {{ cards([catalog.byId['early-years'],catalog.byId.camp,catalog.byId['jewish-education']]) }}
+  <section class="article pale reverse">
+    <div>
+      <h2>Jewish life after the school bell</h2>
+      <p>The JCC offers care through sixth grade until 6 p.m. It provides a bus for F-M students. J-D families arrange transportation with their school. Aftercare requires a JCC family membership.</p>
+      <p>At Congregation Beth Sholom-Chevra Shas, religious school meets Sunday mornings from pre-K through seventh grade. Grades 3–7 also attend Syracuse Community Hebrew School.</p>
+      <div class="pair">
+        <a class="link" href="{{ schools.afterSchool }}">JCC care and buses {{ arrow() }}</a>
+        <a class="link" href="https://www.cbscs.org/learn">Religious school {{ arrow() }}</a>
+      </div>
+    </div>
+    <figure>{{ picture('hebrew','half') }}</figure>
+  </section>
+  <section class="band pair">
+    {{ more('early-years','Infant care and preschool') }}
+    {{ more('camp','JCC summer camp') }}
+    {{ more('jewish-education','Jewish education') }}
+  </section>
+  <section class="article pale" id="skaneateles">
+    <div>
+      <div class="eyebrow">West of Syracuse</div>
+      <h2>Skaneateles</h2>
+      <p>Skaneateles enrolled 1,226 students across four schools in 2024–25. Children move to State Street in third grade and start middle school in sixth. Niche ranked the district second in the Syracuse area for 2027.</p>
+      <div class="pair">
+        {{ more('skaneateles-schools', 'Skaneateles schools') }}
+        <a class="link" href="https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2=3626940">District data {{ arrow() }}</a>
+      </div>
+    </div>
+    <figure>{{ picture('lakefront','half') }}</figure>
   </section>
 {% endif %}

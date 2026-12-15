@@ -38,7 +38,7 @@ GENERATOR_PATH = REPO_ROOT / "tools" / "build_guide.py"
 GUIDE_PDF = REPO_ROOT / "jewish-family-guide-to-syracuse.pdf"
 
 # Reviewed Jewish Syracuse guide. The generator checks for page overflow.
-EXPECTED_PDF_SHA256 = "3a7807879e539ef8ccfca63884448728fa9f11773774f9152b67681b84bdb1f3"
+EXPECTED_PDF_SHA256 = "7ffde359e74d31afec85bf3ff02eef373103598abe86b0419fa14564104f1fb8"
 
 SKIP_DIRS = {"design", ".git", "node_modules", "_site", "__pycache__", ".venv"}
 SCANNED_SUFFIXES = {".css", ".html", ".njk", ".js", ".py", ".json", ".md", ".yml", ".yaml"}

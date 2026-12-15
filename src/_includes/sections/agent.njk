@@ -1,3 +1,4 @@
+{% if site.showAgent %}
 <section class="band contact">
   <div>
     <div class="eyebrow">Contact Leah</div>
@@ -12,7 +13,7 @@
       {{ site.office }}
     </p>
   </div>
-  <form id="contact" data-email="{{ site.email }}">
+  <form id="contact" data-name="{{ site.agent }}" data-email="{{ site.email }}">
     <label>
       Your name<input name="name" required autocomplete="name" maxlength="100">
     </label>
@@ -46,3 +47,14 @@
     <p data-message role="status"></p>
   </form>
 </section>
+{% else %}
+  <section class="band">
+    <h2>Choose your stops</h2>
+    <p>Use the map to pick a starting point. The weekend planner can leave time for open houses and keep Shabbat free of driving.</p>
+    <div class="pair">
+      <a href="visit.html" class="cta">Build a weekend {{ arrow() }}</a>
+      {{ more('neighborhoods', 'Compare neighborhoods') }}
+      {{ more('homes', 'Find homes for sale') }}
+    </div>
+  </section>
+{% endif %}

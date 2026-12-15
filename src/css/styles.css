@@ -232,11 +232,9 @@ footer .bottom button:hover {
   width: 2.5em;
   border-top: 1.5px solid;
 }
-.hero .eyebrow,
 .visit .eyebrow {
   color: var(--on-deep);
 }
-.hero .eyebrow:before,
 .visit .eyebrow:before {
   border-color: var(--honey);
 }
@@ -270,29 +268,9 @@ h1 em {
   flex: none;
 }
 .hero .spread {
+  justify-content: flex-end;
   margin-top: clamp(65px, 11svh, 165px);
   align-items: center;
-}
-.scroll-link {
-  display: flex;
-  align-items: center;
-  gap: 0.85em;
-  min-height: 44px;
-  font-size: var(--label);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.scroll-link svg {
-  border: 1px solid;
-  border-radius: 50%;
-  padding: 0.6em;
-  width: 3em;
-  color: var(--honey);
-  transition: transform 0.25s;
-}
-.scroll-link:hover svg {
-  transform: translateY(3px);
 }
 .school,
 .week {
@@ -320,37 +298,107 @@ h1 em {
   object-position: 50% 70%;
 }
 .school h2 {
-  max-width: 12em;
+  max-width: 13em;
 }
-.school em {
+.school em,
+.ages em {
   color: var(--sage);
 }
-.examples {
-  margin: clamp(17px, 2vw, 36px) 0 1.2em;
+.school .pair,
+.school-links.pair {
+  margin-top: 1.8em;
 }
-.example {
+.school-nav {
+  padding: calc(var(--space) * 0.7) var(--gutter);
+  color: var(--on-deep);
+  background: var(--deep);
+}
+.school-nav h1 {
+  font-size: clamp(36px, 5.25vw, 88px);
+}
+.school-nav .pair {
+  color: var(--honey);
+  margin-top: 1.5em;
+  font-size: var(--small);
+}
+.school-nav a,
+.school-facts a,
+.district-data a {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+.school-facts {
+  margin: 1.5em 0;
+}
+.school-facts div {
+  padding: 0.7em 0;
+  border-block-start: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1em;
+}
+.school-facts dt {
+  font-weight: 600;
+}
+.school-facts dd {
+  margin: 0;
+}
+.ages h2 {
+  font-size: clamp(30px, 3.7vw, 72px);
+}
+.age .district {
   display: block;
-  padding: clamp(10px, 1.18vw, 25px) 0;
+  padding: 1.3em 0;
   border-top: 1px solid var(--rule);
 }
-.example h3 {
+.district h3 {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  font-size: clamp(17px, 1.75vw, 35px);
-  letter-spacing: -0.022em;
-  line-height: 1.2;
+  align-items: center;
+  gap: 0.5em;
 }
-.example .arrow {
+.district:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.district .arrow {
+  width: 0.8em;
   color: var(--copper);
-  width: 0.87em;
 }
-.example:hover .arrow {
-  transform: translate(3px, -3px);
+.district-data {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: var(--space);
+  font-variant-numeric: tabular-nums;
 }
-.example p {
-  margin-top: 0.35em;
-  line-height: 1.44;
+.district-data caption {
+  text-align: left;
+  font: 500 clamp(28px, 2.8vw, 52px)/1.1 var(--serif);
+  letter-spacing: -0.035em;
+  margin-bottom: 0.75em;
+}
+.district-data :is(th, td) {
+  padding: 0.8em 0.25em 0.8em 0;
+  border-bottom: 1px solid var(--rule);
+}
+.district-data thead {
+  color: var(--copper);
+}
+@media (max-width: 580px) {
+  .district-data {
+    font-size: 14px;
+  }
+  .school-nav .pair {
+    gap: 0.9em 1.2em;
+  }
+  .school-facts {
+    font-size: 15px;
+  }
 }
 .school .link,
 .week .link {
@@ -527,10 +575,8 @@ footer .bottom .pair {
     text-wrap: balance;
   }
   .hero .spread {
+    justify-content: flex-start;
     margin-top: 82px;
-  }
-  .scroll-link {
-    display: none;
   }
   .school {
     display: flex;
@@ -539,22 +585,13 @@ footer .bottom .pair {
     gap: 26px;
   }
   .school figure {
-    aspect-ratio: 1.53;
+    aspect-ratio: 1.9;
   }
   .school img {
     object-position: center 72%;
   }
   h2 {
     font-size: clamp(33px, 7vw, 48px);
-  }
-  .example {
-    padding-block: 16px;
-  }
-  .example h3 {
-    font-size: 21px;
-  }
-  .example p {
-    margin-top: 0.5em;
   }
   .week .spread {
     display: block;
@@ -625,9 +662,6 @@ footer .bottom .pair {
 }
 .story:first-child img {
   object-position: 50% 78%;
-}
-.example p {
-  line-height: 1.43;
 }
 @media (max-width: 850px) {
   .hero .pair {
@@ -882,7 +916,6 @@ h3 {
   color: var(--copper);
 }
 .facts a:hover span,
-.example:hover h3,
 .story:hover h3 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -907,9 +940,11 @@ h3 {
   padding-top: 1.2em;
 }
 .age h3 {
-  font-size: clamp(30px, 3vw, 60px);
+  font-size: clamp(22px, 2.35vw, 42px);
 }
-.age p,
+.age p {
+  margin-top: 0.6em;
+}
 .compare p {
   margin: 1em 0;
 }
@@ -1284,11 +1319,11 @@ input[type="checkbox"] {
   max-width: 52ch;
   margin-bottom: 1.2em;
 }
-.ages.pale .age {
+.ages .age {
   grid-template-columns: 40% 1fr;
 }
-.ages.pale figure {
-  aspect-ratio: 1.8;
+.ages figure {
+  aspect-ratio: 1.34;
 }
 @media (max-width: 850px) {
   .picks {
@@ -1331,10 +1366,11 @@ input[type="checkbox"] {
     aspect-ratio: 1.15;
     margin-bottom: 0.85em;
   }
-  .ages.pale .age {
+  .ages .age {
     grid-template-columns: 1fr;
+    padding-top: 0;
   }
-  .ages.pale figure {
+  .ages figure {
     aspect-ratio: 2;
   }
 }
@@ -1760,9 +1796,6 @@ footer .bottom {
   .hero .caption {
     font-size: clamp(11px, 3vw, 13px);
   }
-  .hero .eyebrow {
-    margin-bottom: 1.1em;
-  }
   .hero .pair {
     gap: 1.25em;
   }
@@ -1843,9 +1876,6 @@ footer .bottom {
   }
   .hero .pair {
     gap: 0.85em;
-  }
-  .hero .spread {
-    column-gap: 8px;
   }
   .facts {
     gap: 1.25em 0.35em;
@@ -2032,10 +2062,6 @@ footer .bottom {
   .hero h1 em {
     display: inline;
     font-size: 1.02em;
-  }
-  .hero .eyebrow {
-    font-size: 10px;
-    margin-bottom: 8px;
   }
   .hero p {
     font-size: 15px;

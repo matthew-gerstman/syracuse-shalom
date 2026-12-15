@@ -23,6 +23,7 @@ the copied assets are detected.
 from __future__ import annotations
 
 import hashlib
+import json
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 from html import unescape
@@ -32,6 +33,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = REPO_ROOT / "_site"
+SITE = json.loads((REPO_ROOT / "src/_data/site.json").read_text())
 
 PAGES = [
     "index",
@@ -49,11 +51,11 @@ PAGES = sorted(set(PAGES) | {p.stem for p in SITE_DIR.glob("*.html")})
 
 # SHA-256 values for reviewed passthrough assets.
 EXPECTED_ASSETS = {
-    "CNAME": "53696f93ad2979182d4cb0c9bb4833ca999360c110811128e2428de40c973cb6",
-    "robots.txt": "8524caef0774c8cc4ccbf4b1a5b7a9f6f91902bd866cc543d472532d62819aed",
-    "og-image.png": "685430f2fc9edd284ab1ff7f61c6a0ca406f83c2c830068214652427ec1891ce",
+    "CNAME": "5f0a6310226952325b998ab487a805ff9daea543ada892ee66f00ddd8ffb0968",
+    "robots.txt": "d67a1983e65e6ca4ea140495e0fc6b811b1bb1c7c534e60c5b64f57798dcb455",
+    "og-image.png": "d4880f91670b06006d68068133c43d903b3fff49be1f5d7153dd92de74385696",
     "jewish-family-guide-to-syracuse.pdf":
-        "3a7807879e539ef8ccfca63884448728fa9f11773774f9152b67681b84bdb1f3",
+        "7ffde359e74d31afec85bf3ff02eef373103598abe86b0419fa14564104f1fb8",
     "assets/img/CREDITS.md":
         "d29427c2640dcc8c1fb9880dbb40341176c2283c6dda0b4a45db9be4c7ae1e13",
     "assets/img/green-street-autumn.jpg":
@@ -75,7 +77,7 @@ OG_URL = re.compile(r'property="og:url" content="([^"]*)"')
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]*)"')
 TWITTER_URL = re.compile(r"twitter:url", re.I)
 
-ORIGIN = "https://shalomsyracuse.com"
+ORIGIN = "https://jewishsyracuse.com"
 
 # The social and metadata tags production carries on every page. This list is
 # what shipped at 29f6a87; it is the set that has to survive.
@@ -210,7 +212,17 @@ def check_no_junk_pages(failures: list[str]) -> None:
 
 
 def check_links(failures: list[str]) -> None:
-    expected = [f"{ORIGIN}/{p}.html" for p in PAGES if p != "editor"]
+    hidden = {"editor"}
+    if not SITE["showAgent"]:
+        hidden.add("agent")
+        private = [SITE[key].lower() for key in ("agent", "email", "profile", "listings", "office", "broker")]
+        private.append(SITE["agent"].split()[0].lower())
+        for path in SITE_DIR.rglob("*"):
+            if path.suffix in {".html", ".js", ".xml", ".json", ".txt"}:
+                content = path.read_text().lower()
+                if any(value in content for value in private):
+                    failures.append(f"Agent information visible in {path.relative_to(SITE_DIR)}")
+    expected = [f"{ORIGIN}/{p}.html" for p in PAGES if p not in hidden]
     try:
         locations = ET.parse(SITE_DIR / "sitemap.xml").findall(".//{*}loc")
         if sorted(node.text or "" for node in locations) != sorted(expected):

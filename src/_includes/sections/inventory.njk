@@ -22,9 +22,14 @@
       </div>
   {% endif %}
   <p data-search-note
-     aria-live="polite">Browse all current listings on Realtor.com. Send the addresses you like to Leah for a showing.</p>
+     aria-live="polite">Browse current listings across Onondaga County on Realtor.com.</p>
   <div class="pair">
-    <a data-search href="{{ site.search }}" class="cta">See current listings {{ arrow() }}</a><a href="agent.html?reason=showing" class="link" data-showing>Ask Leah for a shortlist {{ arrow() }}</a>
+    <a data-search href="{{ site.search }}" class="cta">See current listings {{ arrow() }}</a>
+    {% if site.showAgent %}
+    <a href="agent.html?reason=showing" class="link" data-showing>Ask Leah for a shortlist {{ arrow() }}</a>
     <a href="{{ site.listings }}" class="link">Leah’s listings on Homes.com {{ arrow() }}</a>
+    {% else %}
+      {{ more('cost-of-living','Estimate monthly costs') }}
+    {% endif %}
   </div>
 </section>

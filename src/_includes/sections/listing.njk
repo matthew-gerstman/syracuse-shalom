@@ -23,8 +23,11 @@
       </p>
       <p>Listed by {{ h.broker|escape }}. Confirm price, status, taxes and school assignment directly.</p>
     </div>
-    <div><a href="agent.html?reason=showing&amp;home={{ h.address|uris }}"
+    <div>
+      {% if site.showAgent %}
+      <a href="agent.html?reason=showing&amp;home={{ h.address|uris }}"
             class="cta">{% if h.status=="Active" %}Request a showing{% else %}Ask about similar homes{% endif %} {{ arrow() }}</a>
+      {% endif %}
       <div class="choices">
         <a href="{{ h.source|escape }}">Original listing {{ arrow() }}</a>
         {% if h.plan %}<a href="{{ h.plan|escape }}">Floor plan {{ arrow() }}</a>{% endif %}

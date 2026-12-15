@@ -22,37 +22,216 @@ const downtown = "https://downtownsyracuse.com/diningout";
 const visit = "https://www.visitsyracuse.com/";
 const weekly =
   "https://www.tldrsyracuse.com/p/things-to-do-in-syracuse-this-week";
+const { districts, daySchool, afterSchool } = require("../_data/schools");
+const [fmDistrict, jdDistrict] = districts;
+const shds = "https://www.shds.org/student-experience/";
+const fmProfile = fm + "fayetteville-manlius-high-school/high-school-profile/";
+const jdCourses = jd + "academics/curriculum-guide/";
+
 guide(
   schools,
-  "fayetteville-manlius",
-  "Fayetteville-Manlius",
-  "Public district · F-M",
-  "robotics",
-  "One way to get a feel for F-M is to see what students sign up for on a Monday afternoon.",
+  "jewish-education",
+  "Syracuse Hebrew Day School",
+  "DeWitt · Kindergarten through grade 6",
+  "hebrew",
+  "At 5655 Thompson Road, the day school shares a building with the JCC. A child can go from Hebrew class to an afternoon with friends from several school districts without leaving the building.",
   [
-    "A machine with a sweet tooth",
-    "At Wellwood Middle School, 24 kids in grades five through eight spent four Mondays in fall 2026 working on a miniature crosswalk and a candy dispenser. The tricky part was getting the motor to respond to a button or a sensor. More than 70 students signed up, so the school drew names. Ask what’s running next term.",
-    "coding",
+    "Learning to read in two languages",
+    "Children start Hebrew with songs and stories. The iTaLAM program pairs printed readers with games for practice. As the children progress, they work with both modern Hebrew and the language of the Torah. In English, they study literature, write and present their work. Math, science and social studies round out the day.",
+    "classroom",
     {
-      "Inside the Wellwood workshop":
-        fm +
-        "wellwood-students-explore-coding-through-hands-on-robotics-workshop/",
+      "Hebrew and Judaic studies": shds + "hebrew-and-judaic-studies",
+      "General studies": shds + "general-studies",
     },
   ],
   [
-    "At the high school",
-    "A student can try the Jewish Culture Club, write songs, join Science Olympiad or build sets for the theater. The fall activities fair is a useful first stop for a teenager arriving from another district. Check rehearsal and late bus times before committing to a club.",
+    "A school year on the Jewish calendar",
+    "For Purim, students write cards to go with the mishloach manot they deliver to seniors at Menorah Park. Before Passover, they make matzah. The school play gives kids a choice between performing and working on the crew. Many clubs meet at lunch or recess.",
+    "braid",
+    {
+      "Holiday projects": shds + "hebrew-and-judaic-studies",
+      "Clubs and theater": shds + "clubs",
+    },
+  ],
+  [
+    "From drop-off to pickup",
+    "Drop-off begins at 7:45 a.m. School runs from 8 a.m. to 3 p.m. The JCC offers care starting at 7 a.m. and after school until 6 p.m. Families enroll separately with the JCC and need a family membership for those programs.",
+    "play",
+    { "School hours": daySchool.hours, "JCC child care": afterSchool },
+  ],
+  [
+    "Tuition for 2026–27",
+    "The school charges $14,750 for the first child and $13,750 for each sibling. Two children together cost $28,500 before aid. Supplies and class trips are included. Families can apply confidentially for need-based assistance through FACTS.",
+    "desk",
+    { "Tuition and financial aid": daySchool.tuition },
+  ],
+  [
+    "Visiting with your child",
+    "Email info@shds.org to request a tour. Include your child’s grade, when you hope to start and how much Hebrew they’ve studied. For a first-time Hebrew student, ask to see the class reader and how the teacher introduces the alphabet.",
     "books",
     {
-      "Browse student clubs":
+      "Email admissions": "mailto:info@shds.org",
+      "How to apply": daySchool.admissions,
+    },
+  ],
+  [
+    "Seventh grade",
+    "A sixth grader moving into Fayetteville-Manlius or Jamesville-DeWitt will be joining a middle school that starts in fifth grade. The two districts handle placement through different buildings. Start with a counselor and a copy of your child’s most recent report card.",
+    "coding",
+    {
+      "F-M middle schools": "fayetteville-manlius.html#middle",
+      "J-D Middle School": "jamesville-dewitt.html#middle",
+      "Seventh-grade contacts": "schools.html#seventh",
+    },
+  ],
+  [
+    "Hebrew alongside public school",
+    "Congregation Beth Sholom-Chevra Shas holds religious school on Sundays from 9 a.m. to noon for pre-K through seventh grade. Children in grades 3–7 also attend Syracuse Community Hebrew School. For teens, the congregation points families to the Epstein School of Jewish Studies.",
+    "torah",
+    {
+      "Beth Sholom-Chevra Shas": "https://www.cbscs.org/learn",
+      "Temple Adath Yeshurun": "https://www.adath.org/",
+      "Temple Concord": "https://templeconcord.org/",
+    },
+  ],
+);
+guide(
+  schools,
+  fmDistrict.id,
+  fmDistrict.name,
+  "Public district · F-M",
+  "robotics",
+  "F-M has three elementary schools, two middle schools and one high school. The district starts engineering enrichment in second grade. By eighth grade, students can take classes for high school credit.",
+  [
+    "Pre-K through fourth grade",
+    "F-M’s 2026–27 pre-K program runs for five hours each school day. In grades 2–4, every child takes part in enrichment. Classroom and enrichment teachers work together on engineering and design projects. Smaller groups change with the unit and the skills students are working on.",
+    "play",
+    {
+      "Pre-K schedule":
+        fm + "universal-prekindergarten-registration-to-open-jan-5/",
+      "Enrichment and acceleration":
+        fm + "academics/academic-enrichment-program/",
+    },
+    "elementary",
+  ],
+  [
+    "Eagle Hill or Wellwood?",
+    "Both teach grades 5–8. Enders Road students go on to Eagle Hill and Fayetteville Elementary students to Wellwood. Mott Road students split between the two. Check the street lists on the registration page, then contact the counselor for your child’s grade about language and math placement.",
+    "classroom",
+    {
+      "School zones and registration": fmDistrict.registration,
+      "Middle school counselors": fmDistrict.counseling,
+    },
+    "middle",
+  ],
+  [
+    "Coding at Wellwood",
+    "In fall 2026, students spent four Mondays programming motors and sensors to run a model crosswalk and a candy dispenser. The workshop had 24 seats for more than 70 applicants in grades 5–8. Wellwood chose participants by lottery.",
+    "coding",
+    {
+      "The Wellwood workshop":
+        fm +
+        "wellwood-students-explore-coding-through-hands-on-robotics-workshop/",
+      "Eagle Hill subjects by grade":
+        fm + "eagle-hill-middle-school/school-supply-list/",
+    },
+  ],
+  [
+    "College classes in high school",
+    "F-M offers AP courses from music theory to calculus and physics. Through Syracuse University Project Advance, students can study psychology, economics or statistics at the high school. Students seeking university credit enroll with the college and pay reduced tuition.",
+    "campus",
+    {
+      "High school profile": fmProfile,
+      "Course catalog": fm + "fayetteville-manlius-high-school/course-catalog/",
+    },
+    "high",
+  ],
+  [
+    "Where graduates go",
+    "F-M reported 355 graduates in 2025. Of that class, 78% went to four-year colleges and 11% to two-year colleges. The district publishes five years of results, including diploma types and test scores.",
+    "spire",
+    {
+      "College placement": fmProfile + "college-placement/",
+      "Diplomas and testing": fmProfile + "testing-profile/",
+    },
+  ],
+  [
+    "After school",
+    "The JCC provides a bus for F-M children enrolled in its after-school program through sixth grade. In high school, the activities list includes Jewish Culture Club, Science Olympiad, songwriting and theater production.",
+    "books",
+    {
+      "JCC buses and care": afterSchool,
+      "High school clubs":
         fm + "fayetteville-manlius-high-school/clubs-activities/",
     },
   ],
+);
+guide(
+  schools,
+  jdDistrict.id,
+  jdDistrict.name,
+  "Public district · J-D",
+  "saxophone",
+  "Jamesville-DeWitt brings three elementary schools together in fifth grade. Students can start an instrument in fourth grade and take engineering courses for potential college credit in high school.",
   [
-    "On a visit",
-    "F-M has several elementary and middle schools. Ask the registrar which building serves the exact address you’re considering. Try the route from that building to after-school care at pickup time.",
-    "autumn",
-    { "District office": fm, "New York report cards": edu },
+    "Elementary school placement",
+    "J-D offers full-day pre-K for four-year-olds through a separate application. For new elementary students the district considers class size, siblings, transportation and individual needs when assigning a building. Confirm placement with the registrar at 315-445-8300.",
+    "play",
+    {
+      "Pre-K and K–12 registration": jdDistrict.registration,
+      "District overview": jd + "about-us/",
+    },
+    "elementary",
+  ],
+  [
+    "Instrument lessons in fourth grade",
+    "Instrument lessons take place during school. Families supply the instrument, often using a local rental program. As students progress they can join a string ensemble or band. By fifth grade, the middle school concert calendar includes orchestra, band and chorus.",
+    "classroom",
+    {
+      "Elementary music handbook":
+        jd +
+        "wp-content/uploads/2017/12/Family-Handbook-2026-2027-1.pdf#page=27",
+      "Middle school concerts": jd + "j-d-middle-school/",
+    },
+  ],
+  [
+    "One middle school for grades 5–8",
+    "The counseling office lists a contact for each grade. For a child entering seventh grade, ask about world language placement and how students qualify for eighth-grade Algebra I. Bring a sample of recent math work along with the report card.",
+    "books",
+    {
+      "Grade-level counselors": jdDistrict.counseling,
+      "Subjects by grade": jd + "j-d-middle-school/middle-school-supplies/",
+    },
+    "middle",
+  ],
+  [
+    "Design a part, then build it",
+    "In J-D’s Project Lead the Way sequence, students model a part in 3D and later use computer-controlled equipment to build it. The manufacturing course covers robotics and automation. Students in qualifying courses can apply for Rochester Institute of Technology credit.",
+    "robotics",
+    {
+      "Engineering and RIT credit": jdCourses + "technology/",
+      "AP computer science": jdCourses + "computer-science/",
+    },
+    "high",
+  ],
+  [
+    "Six credits in English",
+    "Syracuse University Project Advance pairs a semester of Writing 105 with a semester of English 181. Students revise research papers in the writing workshop and examine how films and books portray social class in the literature course. The university charges discounted tuition for the six credits. Transfer policies vary by college.",
+    "campus",
+    {
+      "Syracuse University English": jdCourses + "english/",
+      "High school course guide": jdCourses,
+    },
+  ],
+  [
+    "After the last bell",
+    "Families enrolled in JCC aftercare arrange transportation through their J-D school. In high school, students can compete in Academic Decathlon or DECA, join the engineering club or play in the jazz ensemble, which performs outdoors at Jazz in the Plaza.",
+    "night",
+    {
+      "JCC care and transportation": afterSchool,
+      "Clubs and performing arts":
+        jd + "j-d-high-school/high-school-clubs-and-activities/",
+    },
   ],
 );
 guide(
@@ -61,7 +240,7 @@ guide(
   "Skaneateles schools",
   "Public district · Skaneateles",
   "stream",
-  "How do you explain erosion to a seven-year-old? Give them a river they can rearrange.",
+  "Children attend Waterman Primary through second grade, State Street for grades 3–5 and middle school for grades 6–8.",
   [
     "A river in the classroom",
     "At Waterman Primary, students can change the path of a miniature stream and watch the banks wash away. The next experiment is figuring out where to put a barrier and what happens to the water downstream. A local education foundation funded the equipment.",
@@ -78,42 +257,13 @@ guide(
     },
   ],
   [
-    "Try the school run",
-    "Walk down to the lake after your visit. Then time the trip to the activities your family would actually attend in Syracuse. A Saturday drive tells you little about a weekday rehearsal that ends after dark.",
+    "Registering a student",
+    "The district starts registration online. Its new-family page lists required forms, with a separate athletics form for students in grades 7–12 who plan to play a sport.",
     "lakefront",
-    { "District contacts": sk, "Explore Skaneateles": "skaneateles.html" },
-  ],
-);
-guide(
-  schools,
-  "jamesville-dewitt",
-  "Jamesville-DeWitt",
-  "Public district · J-D",
-  "saxophone",
-  "Come in spring and listen for the high school jazz ensemble playing outside.",
-  [
-    "Jazz in the Plaza",
-    "The ensemble rehearses outside school hours. Students play jazz, Latin music, blues, funk and rock. Most also take concert band or string orchestra. If your teenager already plays, ask the music department about joining midyear.",
-    "night",
     {
-      "Music and performing arts":
-        jd + "j-d-high-school/high-school-clubs-and-activities/",
+      Registration: sk + "districtpage.cfm?pageid=962",
+      "Schools by grade": sk + "districtpage.cfm?pageid=279",
     },
-  ],
-  [
-    "For the kid who likes a team",
-    "Look through the engineering club, Academic Decathlon and DECA. Ask students how often they travel for competitions and whether they need a ride when practice runs late. Those details can matter as much as the course list.",
-    "classroom",
-    {
-      "School activities":
-        jd + "j-d-high-school/high-school-clubs-and-activities/",
-    },
-  ],
-  [
-    "Before signing a lease",
-    "Give J-D the street address to confirm your child’s elementary school. Ask about registration, bus routes and after-school programs at that building.",
-    "westcott",
-    { "Jamesville-DeWitt district": jd, "State school data": edu },
   ],
 );
 guide(
@@ -160,35 +310,9 @@ guide(
     "Mark the last day of school and the first day back. Fill in camp weeks, then look closely at the gaps in August. Check early drop-off, late pickup and lunch arrangements before comparing weekly fees.",
     "swimmers",
     {
-      "School district guide": "schools.html",
+      "F-M schools": "fayetteville-manlius.html",
+      "J-D schools": "jamesville-dewitt.html",
       "Try the budget calculator": "cost-of-living.html",
-    },
-  ],
-);
-guide(
-  schools,
-  "jewish-education",
-  "Learning Hebrew in Syracuse",
-  "Jewish education",
-  "hebrew",
-  "Some families want Hebrew in the school day. Others want their children to learn alongside friends after school.",
-  [
-    "Kindergarten through sixth grade",
-    "Syracuse Hebrew Day School offers general and Jewish studies. When arranging a tour, tell the school how much Hebrew your child has had. Ask to see a lesson and talk through the transition into middle school.",
-    "classroom",
-    {
-      "Admissions and tuition questions":
-        "https://www.shds.org/admissions/faqs",
-    },
-  ],
-  [
-    "Around a public school schedule",
-    "Start with a congregation’s education director. Compare meeting days, transportation and the amount of Hebrew expected at your child’s grade. For teenagers, ask about youth groups, teaching younger students and holiday projects.",
-    "torah",
-    {
-      "Beth Sholom-Chevra Shas": "https://www.cbscs.org/",
-      "Temple Adath Yeshurun": "https://www.adath.org/",
-      "Temple Concord": "https://templeconcord.org/",
     },
   ],
 );
@@ -743,7 +867,7 @@ guide(
     {
       "Buying a house with the CFPB":
         "https://www.consumerfinance.gov/owning-a-home/",
-      "Talk to Leah": "agent.html",
+      "Homes and recent sales": "homes.html",
     },
   ],
 );

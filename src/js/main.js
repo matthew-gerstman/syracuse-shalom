@@ -191,14 +191,15 @@ for (const section of all(".inventory")) {
       h.hidden = limit > 0 && Number(h.dataset.price) > limit;
     const ceiling = limit ? " up to " + usd(limit) : " at all prices";
     search.href = root + (limit ? "/price-na-" + limit : "");
-    one("[data-showing]", section).href =
+    const showing = one("[data-showing]", section);
+    if (showing) showing.href =
       "agent.html?reason=showing" + (limit ? "&budget=" + limit : "");
     const empty = homes.length && homes.every((h) => h.hidden);
     one("[data-search-note]", section).textContent =
       (empty ? "No featured homes in this price range. " : "") +
       "Browse current county listings" +
       ceiling +
-      " on Realtor.com. Send the addresses you like to Leah for a showing.";
+      " on Realtor.com.";
   }
   for (const b of all("[data-max]", section)) b.onclick = () => select(b);
 }
@@ -292,6 +293,7 @@ if (budget) {
 }
 const planner = one("#planner");
 if (planner) {
+  const arrange = one("[data-arrange]");
   const checks = all("input", planner);
   if (hash.has("season")) {
     for (const input of checks) input.checked = hash.has(input.name);
@@ -361,9 +363,9 @@ if (planner) {
       add(
         "Sunday morning",
         x.houses
-          ? "Meet Leah by appointment for showings. Allow extra time between houses."
+          ? "Check open house times and walk the blocks around each home you saved."
           : "Have coffee and try the route to work or school.",
-        x.houses ? "agent" : "neighborhoods",
+        x.houses ? "homes" : "neighborhoods",
       );
     };
     if (x.shabbat) sunday();
@@ -394,7 +396,7 @@ if (planner) {
         day +
           (x.shabbat
             ? x.houses
-              ? " after showings"
+              ? " after house tours"
               : " after coffee"
             : " morning"),
         activity,
@@ -435,7 +437,7 @@ if (planner) {
         );
       sunday();
     }
-    one("[data-arrange]").href =
+    if (arrange) arrange.href =
       "agent.html?reason=" +
       (x.houses ? "both" : "visit") +
       "#plan=" +
@@ -465,7 +467,7 @@ if (contact) {
   };
   const body = () =>
     [
-      "Hi Leah,",
+      "Hi " + contact.dataset.name.split(" ")[0] + ",",
       request[fields.reason.value],
       fields.dates.value && "Possible dates: " + fields.dates.value,
       fields.message.value,

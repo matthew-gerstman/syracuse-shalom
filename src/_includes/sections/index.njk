@@ -1,20 +1,15 @@
 <section class="hero">
   {{ picture('round-lake', 'hero') }}
-  <div class="eyebrow">Moving to Syracuse, New York</div>
   <h1>
     The kind of
     <br class="small">
     place
     <br class="wide">
-    you can <em>raise a family in.</em>
+    you can <em>raise a family</em>
   </h1>
-  <p>Great public schools. Summers at the lake.<br>A Jewish community your children can grow up in.</p>
+  <p>A Hebrew day school. Top public schools.<br>Shabbat with friends. Summers at the lake.</p>
   <div class="pair"><a href="#schools" class="cta">Explore the schools {{ arrow() }}</a><a href="homes.html" class="link">See homes {{ arrow() }}</a></div>
   <div class="spread">
-    <a class="scroll-link" href="#guide">
-      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
-      The guide
-    </a>
     <div class="caption">
       <svg viewBox="0 0 20 24"
            fill="none"
@@ -28,37 +23,6 @@
   </div>
 </section>
 {% include "sections/facts.njk" %}
-<section class="school" id="schools">
-  <figure>
-    {{ picture('childhood', 'half') }}
-  </figure>
-  <div>
-    <div class="eyebrow">Top public school districts</div>
-    <h2>
-      What did you do
-      <br>
-      at school <em>today?</em>
-    </h2>
-    <div class="examples">
-      <a class="example" href="skaneateles-schools.html">
-        <h3>Skaneateles {{ arrow() }}</h3>
-        <p>At Waterman Primary, second graders built a river on a tabletop. Then they tried to keep its banks from washing away.</p>
-      </a>
-      <a class="example" href="fayetteville-manlius.html">
-        <h3>Fayetteville-Manlius {{ arrow() }}</h3>
-        <p>In a coding workshop at Wellwood Middle School, kids programmed a motor to dispense candy at the push of a button.</p>
-      </a>
-      <a class="example" href="jamesville-dewitt.html">
-        <h3>Jamesville-DeWitt {{ arrow() }}</h3>
-        <p>Each spring, the high school jazz ensemble takes its show outdoors for Jazz in the Plaza.</p>
-      </a>
-    </div>
-    <div class="pair">
-      {{ more('schools', 'Compare schools') }}
-      <a class="link" href="https://www.niche.com/k12/search/best-school-districts/m/syracuse-area/">2027 Niche rankings {{ arrow() }}</a>
-    </div>
-  </div>
-</section>
 {% include "sections/schools.njk" %}
 {% include "sections/community.njk" %}
 <section id="weekend" class="week">
@@ -134,7 +98,7 @@
     <div class="eyebrow">Homes in Central New York</div>
     <h2>How many people <em>for dinner?</em></h2>
     <p>Four on a Tuesday, fourteen for Passover? Picture the table with both leaves in. Then see what’s for sale in your price range.</p>
-    <div class="pair">{{ more('homes', 'See homes and recent sales') }}<a class="link" href="agent.html?reason=showing">Ask Leah about homes {{ arrow() }}</a></div>
+    <div class="pair">{{ more('homes', 'See homes and recent sales') }}{% if site.showAgent %}<a class="link" href="agent.html?reason=showing">Ask Leah about homes {{ arrow() }}</a>{% endif %}</div>
   </div>
 </section>
 {% include "sections/inventory.njk" %}

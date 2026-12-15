@@ -4,6 +4,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright-core");
 const { validate } = require("../src/js/property");
+const { showAgent } = require("../src/_data/site.json");
 const dates = require("../src/_content/events.json");
 const base = pathToFileURL(path.resolve("_site") + "/");
 // Each context has an empty cache so a large image from the previous
@@ -103,8 +104,50 @@ const start = async () => {
     assert(await page.isVisible("nav"));
     await page.keyboard.press("Escape");
     assert(!(await page.isVisible("nav")));
-    await page.click('[data-age="2"]');
-    assert.match(await text(".age:visible"), /MOST/);
+    assert.equal(
+      (await text(".hero h1")).replace(/\s+/g, " "),
+      "The kind of place you can raise a family",
+    );
+    assert.equal(
+      await page.locator(".hero .eyebrow, .hero .scroll-link").count(),
+      0,
+    );
+    for (const name of ["index", "schools"]) {
+      await go(name + ".html");
+      assert.equal(await text(".school h2"), "Syracuse Hebrew Day School");
+      assert.equal(
+        await page.locator(".school .cta").getAttribute("href"),
+        "jewish-education.html",
+      );
+      for (const [i, section] of [
+        "elementary",
+        "elementary",
+        "middle",
+        "middle",
+        "high",
+      ].entries()) {
+        await page.click('[data-age="' + i + '"]');
+        const panel = page.locator(".age:visible");
+        assert.equal(await panel.getAttribute("id"), "grade-" + i);
+        assert.deepEqual(
+          await panel
+            .locator("a")
+            .evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
+          [
+            "fayetteville-manlius.html#" + section,
+            "jamesville-dewitt.html#" + section,
+          ],
+        );
+      }
+      assert.equal(
+        await page.locator('a[href="skaneateles-schools.html"]').count(),
+        1,
+      );
+    }
+    await page.click(".age:visible .district:last-child");
+    await page.waitForURL("**/jamesville-dewitt.html#high");
+    assert.match(await text("#high"), /Rochester Institute/);
+    await go("index.html");
     const today = new Intl.DateTimeFormat("sv-SE", {
       timeZone: "America/New_York",
     }).format(new Date());
@@ -112,15 +155,23 @@ const start = async () => {
       await page.locator(".event:visible").count(),
       Math.min(3, dates.filter((e) => e.date >= today).length),
     );
-    for (const [action, reason, message] of [
-      [".cta", "visit", /arrange a tour/],
-      [".link", "showing", /see homes/],
-    ]) {
-      await go("index.html");
-      await openContact(".closing " + action);
-      assert.equal(await value("[name=reason]"), reason);
-      await page.click("[data-copy]");
-      assert.match(await page.evaluate(() => window.copied), message);
+    if (showAgent) {
+      for (const [action, reason, message] of [
+        [".cta", "visit", /arrange a tour/],
+        [".link", "showing", /see homes/],
+      ]) {
+        await go("index.html");
+        await openContact(".closing " + action);
+        assert.equal(await value("[name=reason]"), reason);
+        await page.click("[data-copy]");
+        assert.match(await page.evaluate(() => window.copied), message);
+      }
+    } else {
+      assert.equal(await page.locator('a[href*="agent.html"]').count(), 0);
+      await go("agent.html?reason=showing&budget=350000");
+      assert.equal(await page.locator("#contact").count(), 0);
+      assert.equal(await page.getAttribute('meta[name="robots"]', "content"), "noindex");
+      assert.equal(await page.getAttribute("main .cta", "href"), "visit.html");
     }
     await go("neighborhoods.html");
     // The offline map swaps the tile layer for a link, changing the layout.
@@ -139,9 +190,14 @@ const start = async () => {
       await page.getAttribute("[data-search]", "href"),
       /price-na-350000$/,
     );
-    await openContact("[data-showing]");
-    assert.equal(await value("[name=reason]"), "showing");
-    assert.match(await value("[name=message]"), /350,000/);
+    if (showAgent) {
+      await openContact("[data-showing]");
+      assert.equal(await value("[name=reason]"), "showing");
+      assert.match(await value("[name=message]"), /350,000/);
+    } else {
+      assert.equal(await page.locator("[data-showing]").count(), 0);
+      assert.match(await text("[data-search-note]"), /350,000/);
+    }
     await go("cost-of-living.html?price=360000&tax=12000");
     assert.equal(await value("[name=price]"), "360000");
     await page.fill("[name=rate]", "0");
@@ -169,13 +225,20 @@ const start = async () => {
     await go("index.html");
     await page.goto(trip);
     assert.equal(await text("#itinerary"), plan);
-    await openContact("[data-arrange]");
-    assert.equal(await value("[name=reason]"), "both");
-    await page.click("[data-copy]");
-    assert.match(
-      await page.evaluate(() => window.copied),
-      /Hi Leah,[\s\S]*Green Lakes/,
-    );
+    if (showAgent) {
+      await openContact("[data-arrange]");
+      assert.equal(await value("[name=reason]"), "both");
+      await page.click("[data-copy]");
+      assert.match(
+        await page.evaluate(() => window.copied),
+        /Hi Leah,[\s\S]*Green Lakes/,
+      );
+    } else {
+      assert.equal(await page.locator("[data-arrange]").count(), 0);
+      assert.match(plan, /open house/);
+      assert.equal(await page.locator('#itinerary a[href="homes.html"]').count(), 1);
+      assert.equal(await page.locator('a[href*="agent.html"]').count(), 0);
+    }
     await go("editor.html");
     const data = {
       id: "sample-id",

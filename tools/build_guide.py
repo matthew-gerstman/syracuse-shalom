@@ -128,7 +128,7 @@ td.num { white-space: nowrap; font-weight: 600; }
 .callout { background: %(cream)s; border-left: 3pt solid %(gold)s; padding: 8pt 11pt; margin: 10pt 0; }
 .callout p:last-child { margin-bottom: 0; }
 .navybox { background: %(navy)s; color: %(white)s; padding: 10pt 13pt; margin: 10pt 0; }
-.navybox strong { color: %(gold_light)s; }
+.navybox a, .navybox strong { color: %(gold_light)s; }
 .navybox p:last-child { margin-bottom: 0; }
 
 .reason { border-top: 1pt solid %(gold_light)s; padding: 9pt 0 4pt; }
@@ -194,7 +194,7 @@ PAGES.append(f"""
   <h1>{BRAND}</h1>
   <div class="spaced">DECEMBER 2026</div>
   <div class="rule"></div>
-  <div class="quote">The kind of place you can raise a family in.</div>
+  <div class="quote">The kind of place you can raise a family</div>
   <div class="stats">
     <div class="stat"><div class="big">$«city_median_home_short»</div><div class="label">Median city sale price</div>
       <div class="small">vs. $730K NYC metro (Redfin &amp; Zillow, Oct 2026)</div></div>
@@ -205,8 +205,7 @@ PAGES.append(f"""
     <div class="stat"><div class="big">$«micron_investment»</div><div class="label">Planned Micron investment, Clay, NY</div>
       <div class="small">Groundbreaking Jan 2026, first concrete July 2026</div></div>
   </div>
-  <div class="foot">Prepared by <b>{BRAND}</b>  |  {DOMAIN}<br>
-    Tours and showings with {SITE["agent"]}  |  {SITE["broker"]}</div>
+  <div class="foot">Prepared by <b>{BRAND}</b>  |  {DOMAIN}</div>
 </section>
 """)
 
@@ -277,10 +276,10 @@ PAGES.append("""
     School, and Federation share one DeWitt campus. Chabad, a mikvah, and Moishe Pod. An estimated 8,000 to 12,000
     Jewish residents.</p></div>
 
-  <div class="reason"><div class="n">05</div><h3>Free, Excellent Schools</h3>
-    <p>FM: A+ on Niche, #28 of 597 in New York State (Niche 2027), #1 in the Syracuse area. JD: A on Niche, #63 in the
-    state, #3 in the Syracuse area. Tuition at both: $0. NYC private school average: $«nyc_private_tuition»/year. Two kids for
-    13 years comes to $1.1M in tuition you don't pay, money that can build equity in your home instead.</p></div>
+  <div class="reason"><div class="n">05</div><h3>Schools</h3>
+    <p>Syracuse Hebrew Day School teaches children in English and Hebrew from kindergarten through sixth grade.
+    For public schools, Niche’s 2027 Syracuse-area rankings place Fayetteville-Manlius first and Jamesville-DeWitt third.
+    Students in both districts can earn Syracuse University credits during high school.</p></div>
 </section>
 """)
 
@@ -313,8 +312,7 @@ PAGES.append("""
         <p>5655 Thompson Rd, DeWitt. Full gym, two heated outdoor pools, early childhood program (6 weeks to pre-K,
         165-child capacity), 50+ weekly fitness classes, after-school program. Open to all.</p></div>
       <div class="card"><div class="tag">Syracuse Hebrew Day School</div>
-        <p>K-6, about 45 students, very small classes. On the same campus as the JCC and Federation. Rabbi Shore
-        teaches Talmud and Hebrew.</p></div>
+        <p>Grades K–6 in the JCC building. School runs from 8 a.m. to 3 p.m. For a tour, contact info@shds.org.</p></div>
     </div>
     <div>
       <div class="card"><div class="tag">Jewish Federation of CNY</div>
@@ -403,12 +401,18 @@ PAGES.append("""
 # 7. Schools ------------------------------------------------------------------
 PAGES.append("""
 <section>
-  <div class="kicker">Schools: Free Excellence</div>
-  <h2>The private school math, solved</h2>
-  <p class="sub">In FM or JD, buying a house is the whole admissions process.</p>
-  <p class="lede">NYC private school tuition averages $«nyc_private_tuition»/year; elite schools charge $67,000 to $75,300. NYC's
-  specialized public high schools admit 17.7% of SHSAT test-takers. Two children for 13 years at $«nyc_private_tuition» comes to
-  $1,110,928 in tuition, and none of it builds equity.</p>
+  <div class="kicker">Schools</div>
+  <h2>Syracuse Hebrew Day School</h2>
+  <p class="sub">Kindergarten through sixth grade at the JCC in DeWitt</p>
+  <p>Children study Hebrew alongside English, math, science and social studies. Before Purim, students write cards for the seniors
+  who receive their gift baskets at Menorah Park. At dismissal, children enrolled in the JCC’s after-school program walk down the hall
+  to join friends from local public schools.</p>
+  <div class="callout"><p><strong>2026–27 tuition</strong> is $14,750 for one child and $13,750 for each sibling. The school includes
+  supplies and trips and offers need-based aid. <a href="https://www.shds.org/admissions/tuition-and-financial-assistance">Tuition and aid</a>
+  · <a href="https://www.shds.org/admissions/admissions-process">Arrange a visit</a></p></div>
+  <h3>After sixth grade</h3>
+  <p>Both districts below start middle school in fifth grade. For a seventh grader arriving from the day school, bring a report card
+  to the counselor and discuss math, language placement and music before choosing courses.</p>
   <div class="grid2">
     <div class="card"><div class="tag">Niche A+  |  #28 of 597 in NY  |  #1 in Syracuse area</div>
       <h3>Fayetteville-Manlius (FM)</h3>
@@ -442,13 +446,13 @@ PAGES.append("""
 # 8. School comparison --------------------------------------------------------
 PAGES.append("""
 <section>
-  <div class="kicker">Schools: The Full Comparison</div>
-  <h2>$1.1M in tuition, or a house you own</h2>
-  <p class="sub">How FM and JD stack up against the NYC options.</p>
+  <div class="kicker">Public schools</div>
+  <h2>Comparing school costs</h2>
+  <p class="sub">Annual tuition and admissions in Central New York and New York City.</p>
   <table>
     <tr><th>Metric</th><th>FM District</th><th>JD District</th><th>NYC Private Avg</th><th>NYC Specialized HS</th></tr>
     <tr><td>Annual cost</td><td>$0</td><td>$0</td><td>$«nyc_private_tuition»/yr avg</td><td>$0, 17.7% admit</td></tr>
-    <tr><td>Access method</td><td>Buy a house</td><td>Buy a house</td><td>Tuition + apply</td><td>Pass the SHSAT</td></tr>
+    <tr><td>Access method</td><td>District residency</td><td>District residency</td><td>Tuition + apply</td><td>Pass the SHSAT</td></tr>
     <tr><td>Niche grade</td><td>A+ (2027)</td><td>A (2027)</td><td>N/A</td><td>Varies</td></tr>
     <tr><td>NY State rank</td><td>#28 of 597</td><td>#63 of 595</td><td>N/A</td><td>N/A</td></tr>
     <tr><td>Graduation rate</td><td>95-98%</td><td>93-96%</td><td>N/A</td><td>~98% (selective)</td></tr>
@@ -457,7 +461,7 @@ PAGES.append("""
     <tr><td>Median home</td><td>$«fm_district_median»</td><td>$«jd_district_median»</td><td>Rent or $1M+</td><td>Rent or $1M+</td></tr>
   </table>
 
-  <h3>The tuition you don't pay</h3>
+  <h3>Two children in private school in New York City</h3>
   <div class="grid2">
     <div class="card"><div class="tag">Mid-range NYC private</div><div class="price">$85,456/yr</div>
       <p>Two children at the $«nyc_private_tuition» average. Over 13 years of K-12: <b>$1.1 million</b>, before fees and
@@ -465,9 +469,8 @@ PAGES.append("""
     <div class="card"><div class="tag">Elite NYC private</div><div class="price">$140,000/yr</div>
       <p>Two children at about $70,000 each. High school alone, four years for two kids: <b>$560,000</b>.</p></div>
   </div>
-  <div class="navybox"><p><strong>In Fayetteville-Manlius or Jamesville-DeWitt, tuition is $0.</strong> The money
-  you would have spent on tuition goes into a home that builds equity, in districts with A+ and A Niche grades and
-  9/10 GreatSchools ratings.</p></div>
+  <div class="navybox"><p><strong>In Fayetteville-Manlius or Jamesville-DeWitt, tuition is $0.</strong> Families who rent or own can register with their district. Confirm the school assignment with the registrar.
+  <a href="https://www.fmschools.org/about-us/student-registration-change-of-address/">F-M registration</a> · <a href="https://www.jamesvilledewitt.org/about-us/student-registration/">J-D registration</a></p></div>
   <p class="source">Sources: Niche 2027, NYSED 2024-25, GreatSchools, Private School Review 2025, PLACE NYC (SHSAT
   2022-23 offers), This is CNY (Oct 2026 medians).</p>
 </section>
@@ -595,12 +598,8 @@ PAGES.append("""
 """)
 
 # 12. Back cover --------------------------------------------------------------
-PAGES.append(f"""
-<section class="back">
-  <div class="brand">{BRAND.upper()}</div>
-  <div class="gold"></div>
-  <h2>Come for a weekend</h2>
-  <p class="sub">Walk the streets you’ve saved. See a house or two. Stay for dinner.</p>
+if SITE["showAgent"]:
+    visit_options = f"""
   <p class="lede">Build a weekend at <a href="{SITE['origin']}/visit.html">{DOMAIN}/visit.html</a> and share your itinerary with Leah to arrange a tour or request showings.</p>
   <div class="agent">
     <div class="name">{SITE['agent']}</div>
@@ -610,9 +609,26 @@ PAGES.append(f"""
     <div><div class="lbl">EMAIL LEAH</div><div class="val"><a href="mailto:{SITE['email']}">{SITE['email']}</a></div></div>
     <div><div class="lbl">TOURS AND SHOWINGS</div><div class="val"><a href="{SITE['origin']}/agent.html">{DOMAIN}/agent.html</a></div></div>
   </div>
+"""
+else:
+    visit_options = f"""
+  <p class="lede">Build a weekend at <a href="{SITE['origin']}/visit.html">{DOMAIN}/visit.html</a>.
+  Choose a few stops and share your itinerary with someone coming along.</p>
+  <div class="contact">
+    <div><div class="lbl">NEIGHBORHOOD MAP</div><div class="val"><a href="{SITE['origin']}/neighborhoods.html">Explore twelve places</a></div></div>
+    <div><div class="lbl">HOMES</div><div class="val"><a href="{SITE['origin']}/homes.html">Listings and recent sales</a></div></div>
+  </div>
+"""
+PAGES.append(f"""
+<section class="back">
+  <div class="brand">{BRAND.upper()}</div>
+  <div class="gold"></div>
+  <h2>Come for a weekend</h2>
+  <p class="sub">Walk the streets you’ve saved. See a house or two. Stay for dinner.</p>
+  {visit_options}
   <p class="source">December 2026 edition. Housing figures reflect the dates and areas shown. Check listings,
   property taxes and school assignments for the address you’re considering. Equal housing opportunity.</p>
-  <div class="closing-quote">The kind of place you can raise a family in.</div>
+  <div class="closing-quote">The kind of place you can raise a family</div>
 </section>
 """)
 
@@ -631,7 +647,14 @@ def main() -> int:
         OUTPUT,
         metadata={"title": f"The Jewish Family's Guide to Relocating to Syracuse | {BRAND}", "author": BRAND},
     )
-    pages = len(PdfReader(OUTPUT).pages)
+    reader = PdfReader(OUTPUT)
+    if not SITE["showAgent"]:
+        for page in reader.pages:
+            links = [str(ann.get_object().get("/A", "")) for ann in page.get("/Annots", [])]
+            content = (page.extract_text() + " ".join(links)).lower()
+            if any(value.lower() in content for value in (SITE["agent"].split()[0], SITE["email"], SITE["broker"], SITE["profile"], SITE["listings"])):
+                raise ValueError("Agent details in the public PDF")
+    pages = len(reader.pages)
     print(f"wrote {OUTPUT.relative_to(REPO_ROOT)} ({pages} pages)")
     if pages != EXPECTED_PAGES:
         print(f"error: expected {EXPECTED_PAGES} pages; a section is overflowing its page", file=sys.stderr)

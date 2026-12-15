@@ -7,10 +7,11 @@
   },
   {
     "id": "schools",
-    "title": "Growing up in Syracuse",
+    "kind": "schools",
+    "title": "Schools in Syracuse",
     "photo": "childhood",
-    "label": "Schools and childhood",
-    "intro": "What could your kids try here? Pick an age to explore everything from swim lessons at the JCC to high school engineering."
+    "label": "A parent’s guide",
+    "intro": "Compare Syracuse Hebrew Day School and local public schools. Find tuition, after-school care, seventh-grade placement and courses that earn college credit."
   },
   {
     "id": "community",
@@ -31,7 +32,7 @@
     "title": "Homes for sale",
     "photo": "living",
     "label": "Greater Syracuse",
-    "intro": "Try a price ceiling. See homes for sale across Onondaga County, check recent sales and ask Leah to arrange a showing."
+    "intro": "Set a budget, browse listings across Onondaga County and see what buyers paid for nearby homes."
   },
   {
     "id": "cost-of-living",

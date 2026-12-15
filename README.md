@@ -10,7 +10,9 @@ A static Eleventy guide for families exploring Syracuse. Install Node 22 or newe
 4. Copy the catalog and open the GitHub editor from the page. Compare the existing catalog with your draft, especially if another person has made changes. Replace the contents of `src/_content/homes.json` and review the diff. Publishing requires repository write access and a successful deployment. Commit through a branch and pull request if required by the repository.
 5. Check each property page after deployment. Recheck prices, availability and photo rights when a listing changes. Remove a property when its publication rights end. An empty catalog is `[]` and leaves the external listing searches available.
 
-There is no MLS sync or private data store. Live searches open Realtor.com and Leah’s public Homes.com page. Tour requests open a visitor’s email application, with a copy fallback. The visitor sends the message. There is no server inbox or appointment reservation.
+There is no MLS sync or private data store. Live searches open Realtor.com. The weekend planner works independently of the real estate contact form.
+
+The agent profile and contact buttons are currently off. To restore them, set `showAgent` to `true` in `src/_data/site.json`, check the contact information, regenerate the print guide and refresh the reviewed text snapshots as described below. The form opens a draft that the visitor sends through their email app. With the profile off, `agent.html` is an unlisted, noindex page for old bookmarks. The switch controls published content only. Source files and Git history are public.
 
 ## Updating the guides
 
@@ -41,6 +43,6 @@ The Pages workflow uploads `_site` and deploys from main. GitHub Pages must use 
 
 ## Brand and publication
 
-The public name is Jewish Syracuse. The origin remains `https://shalomsyracuse.com` until the custom domain changes. Coordinate any migration with Pages and DNS, then update the origin in `src/_data/site.json`, the CNAME and robots files, and the origin and asset checks in `tools/check_build.py`. Regenerate the guide so its links use the new domain.
+The public name is Jewish Syracuse. The site is published at `https://jewishsyracuse.com`. Coordinate any migration with Pages and DNS, then update the origin in `src/_data/site.json`, the CNAME and robots files, and the origin and asset checks in `tools/check_build.py`. Regenerate the guide so its links use the new domain.
 
 The print generator reads the website name, origin and agent details from the site data. After running `python3 tools/build_guide.py`, review all 12 pages and copy the root PDF into `src/public/`. Keep the two copies of `og-image.png` aligned when updating the homepage share image. After reviewing these assets, refresh their SHA-256 values in `tools/check_build.py` and the PDF value in `tools/check_palette.py`.

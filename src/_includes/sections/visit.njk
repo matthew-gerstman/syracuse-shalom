@@ -3,7 +3,7 @@
   <p>Choose interests to shape the itinerary. Check opening times, event dates and reservations before you travel.</p>
   <div class="pair">
     {{ more('getting-here', 'Explore nonstop flights') }}
-    <a class="link" href="agent.html?reason=visit">Ask Leah for a tour {{ arrow() }}</a>
+    {% if site.showAgent %}<a class="link" href="agent.html?reason=visit">Ask Leah for a tour {{ arrow() }}</a>{% endif %}
   </div>
   <form id="planner">
     <div class="choices">
@@ -25,7 +25,9 @@
   <div class="timeline" id="itinerary" aria-live="polite"></div>
   <div class="choices" data-directions></div>
   <div class="pair">
-    <a href="agent.html" class="cta" data-arrange>Ask Leah about this visit {{ arrow() }}</a><button class="link" data-print>Print or save PDF</button><button class="link" data-share>Copy itinerary link</button>
+    {% if site.showAgent %}<a href="agent.html" class="cta" data-arrange>Ask Leah about this visit {{ arrow() }}</a>{% endif %}
+    <button class="{{ 'link' if site.showAgent else 'cta' }}" data-share>Copy itinerary link</button>
+    <button class="link" data-print>Print or save PDF</button>
   </div>
   <p role="status" data-message></p>
 </section>
