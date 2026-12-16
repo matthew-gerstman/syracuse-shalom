@@ -1,0 +1,619 @@
+.flight-guide {
+  --atlas: #0d2f34;
+  --map-ink: #10352f;
+  --radius-map: 16px;
+  width: min(1080px, calc(100% - 2 * var(--gutter)));
+  margin: clamp(15px, 2.2vw, 36px) auto var(--space);
+  line-height: 1.4;
+}
+@media (max-width: 660px) {
+  .flight-guide {
+    width: calc(100% - 26px);
+  }
+}
+.flight-guide .panel svg,
+.flight-guide .switch svg {
+  display: block;
+  flex-shrink: 0;
+}
+.flight-guide .heading,
+.flight-guide .switch,
+.flight-guide .regions,
+.flight-guide .ticket,
+.flight-guide .flight,
+.flight-guide .step,
+.flight-guide .rows a,
+.flight-guide .routes a,
+.flight-guide .browse,
+.flight-guide .credits,
+.flight-guide .find,
+.flight-guide .result {
+  display: flex;
+  align-items: center;
+}
+.flight-guide .heading {
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 10px 19px;
+}
+.flight-guide h1 {
+  text-shadow: none;
+  font-size: clamp(26px, 5.9vw, 60px);
+}
+.flight-guide h1 em {
+  color: inherit;
+  font-size: inherit;
+}
+.flight-guide .switch {
+  gap: 8px;
+  min-height: 42px;
+  border: 1px solid var(--choice-edge);
+  border-radius: 30px;
+  padding: 0 16px;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.flight-guide .switch:hover,
+.flight-guide .step:hover {
+  background: var(--faint);
+}
+.flight-guide .panel {
+  border-radius: var(--radius-map);
+  overflow: hidden;
+  isolation: isolate;
+  color: #fbf8ef;
+  position: relative;
+}
+.flight-guide .regions {
+  gap: clamp(8px, 2.7vw, 33px);
+  padding: 0 20px;
+  height: 53px;
+  justify-content: center;
+  font-size: clamp(13px, 1.9vw, 16px);
+  border-bottom: 1px solid #def2e82e;
+  background: var(--map-ink);
+}
+.flight-guide .regions button {
+  position: relative;
+  color: #deede6;
+  height: 100%;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.flight-guide .regions button:hover,
+.flight-guide .regions button[aria-pressed="true"] {
+  color: var(--honey);
+}
+.flight-guide .regions button[aria-pressed="true"]:after {
+  content: "";
+  height: 3px;
+  background: currentColor;
+  position: absolute;
+  inset: auto 0 -1px;
+}
+.flight-guide .regions button:focus-visible {
+  outline-offset: -3px;
+}
+
+.flight-guide .airspace {
+  background: var(--atlas);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.75;
+  container-type: inline-size;
+}
+.flight-guide .geo,
+.flight-guide .lines,
+.flight-guide .shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.flight-guide .geo {
+  width: auto;
+  height: auto;
+  max-width: none;
+  user-select: none;
+}
+.flight-guide .shade {
+  background:
+    linear-gradient(
+      180deg,
+      #06232045,
+      transparent 15%,
+      transparent 78%,
+      #041f22a3
+    ),
+    linear-gradient(90deg, #04202430, transparent 20%);
+}
+.flight-guide .labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.flight-guide .city,
+.flight-guide .origin,
+.flight-guide .sea,
+.flight-guide .pin,
+.flight-guide .count {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+.flight-guide .city,
+.flight-guide .origin {
+  font-size: clamp(12px, 1.83cqw, 18px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-shadow:
+    0 1px 3px #04231f,
+    0 0 5px #092f2b,
+    0 0 8px #092f2b;
+}
+.flight-guide .city {
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  padding: 6px 2px;
+  z-index: 2;
+  min-height: 24px;
+}
+.flight-guide .city:hover,
+.flight-guide .city:focus-visible {
+  color: var(--honey);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.flight-guide .city.on {
+  color: var(--honey);
+  z-index: 3;
+}
+.flight-guide .pin {
+  width: clamp(8px, 1.21cqw, 13px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fbf8ef;
+  box-shadow: 0 0 0 2px #123d36;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.flight-guide .pin:focus-visible {
+  outline-color: var(--honey);
+}
+.flight-guide .pin:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+.flight-guide .pin:hover,
+.flight-guide .pin.lit {
+  background: var(--honey);
+  box-shadow:
+    0 0 0 2px #10352f,
+    0 0 0 6px #ffda9766;
+}
+.flight-guide .pin.on {
+  background: var(--honey);
+  box-shadow:
+    0 0 0 2px #10352f,
+    0 0 0 4px var(--honey);
+  z-index: 1;
+}
+.flight-guide .origin {
+  transform: translate(-50%, -100%);
+  background: var(--honey);
+  color: var(--map-ink);
+  text-shadow: none;
+  padding: 5px 11px;
+  border-radius: 5px;
+  letter-spacing: -0.02em;
+  font-size: clamp(13px, 2cqw, 20px);
+}
+.flight-guide .origin:after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: -4px;
+  transform: rotate(45deg);
+  background: inherit;
+  height: 8px;
+  width: 8px;
+}
+.flight-guide .sea {
+  font: italic 400 clamp(10px, 1.7cqw, 17px) var(--serif);
+  color: #b1d0c4b8;
+  letter-spacing: 0.06em;
+  transform: translate(-50%, -50%);
+}
+.flight-guide .land {
+  font:
+    600 clamp(9px, 1.4cqw, 14px) "DM Sans",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  color: #d6eddd7a;
+}
+.flight-guide .count {
+  left: 3.6%;
+  bottom: 6%;
+  color: #f8f4e5;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  font-size: clamp(10px, 1.5cqw, 15px);
+  text-transform: uppercase;
+}
+.flight-guide .count strong {
+  display: block;
+  color: var(--honey);
+  font: 400 italic clamp(32px, 5.4cqw, 58px)/1 var(--serif);
+  letter-spacing: -0.05em;
+  margin-bottom: 3px;
+}
+.flight-guide .compass {
+  position: absolute;
+  top: 6%;
+  left: 3.8%;
+  width: clamp(24px, 4.5cqw, 55px);
+  color: var(--honey);
+  opacity: 0.9;
+}
+.flight-guide .city.lit {
+  color: var(--honey);
+}
+.flight-guide .lines path {
+  fill: none;
+  stroke: #bddbce;
+  stroke-width: 1.2;
+  stroke-opacity: 0.66;
+}
+.flight-guide .lines .active,
+.flight-guide .lines .lit {
+  stroke: var(--honey);
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+}
+.flight-guide .lines .under {
+  stroke: #123932;
+  stroke-opacity: 0.5;
+  stroke-width: 5;
+}
+.flight-guide .lines .aircraft {
+  stroke: #123932;
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+  fill: var(--honey);
+  paint-order: stroke;
+}
+.flight-guide .ticket {
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-map) var(--radius-map);
+  position: relative;
+}
+.flight-guide .to {
+  padding: 22px clamp(18px, 3.2vw, 42px);
+  width: 43%;
+}
+.flight-guide .flight {
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.flight-guide h2 {
+  font-size: clamp(27px, 4.65vw, 52px);
+  margin: 7px 0 14px;
+}
+.flight-guide .browse {
+  gap: 9px;
+}
+.flight-guide .step {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--choice-edge);
+  justify-content: center;
+}
+.flight-guide .step:first-child svg {
+  transform: rotate(180deg);
+}
+.flight-guide .rows {
+  flex: 1;
+  padding: 0 clamp(16px, 3.1vw, 40px);
+  position: relative;
+  border-left: 1px dashed var(--choice-edge);
+}
+.flight-guide .rows a {
+  gap: clamp(10px, 2vw, 26px);
+  padding: 14px 0;
+  text-decoration: none;
+}
+.flight-guide .rows a + a {
+  border-top: 1px solid var(--rule);
+}
+.flight-guide .rows a:hover .action {
+  text-decoration: underline;
+}
+.flight-guide .rows strong {
+  font-size: clamp(18px, 2.9vw, 32px);
+  letter-spacing: -0.03em;
+  min-width: 2.25em;
+}
+.flight-guide .airline {
+  display: block;
+  font-size: clamp(13px, 1.9vw, 17px);
+  font-weight: 600;
+}
+.flight-guide .airline small {
+  font-size: clamp(12px, 1.72vw, 16px);
+  color: var(--sage);
+  display: block;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.flight-guide .action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--copper);
+  font-weight: 600;
+  font-size: clamp(12px, 1.84vw, 16px);
+}
+.flight-guide .credits {
+  color: var(--ink);
+  font-size: clamp(12px, 1.2vw, 15px);
+  justify-content: space-between;
+  gap: 7px 16px;
+  padding-top: 14px;
+  flex-wrap: wrap;
+}
+.flight-guide .credits span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.flight-guide .directory {
+  background: var(--field);
+  color: var(--ink);
+  padding: 18px;
+  border: 1px solid var(--rule);
+  border-radius: 0 0 var(--radius-map) var(--radius-map);
+}
+.flight-guide .find {
+  background: var(--field);
+  border: 1px solid var(--field-edge);
+  border-radius: 7px;
+  padding: 0 13px;
+  gap: 10px;
+}
+.flight-guide input {
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: 100%;
+  min-height: 46px;
+  background: transparent;
+  font-size: 16px;
+}
+.flight-guide input::placeholder {
+  color: var(--sage);
+  opacity: 1;
+}
+.flight-guide input:focus-visible {
+  outline: 0;
+}
+
+.flight-guide.enhanced .routes {
+  max-height: 470px;
+  overflow: auto;
+  scroll-padding: 4px;
+}
+.flight-guide .result {
+  min-height: 62px;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--rule);
+  padding: 9px;
+}
+.flight-guide .result svg {
+  margin-left: auto;
+}
+.flight-guide .result strong {
+  width: 48px;
+}
+.flight-guide .result:hover,
+.flight-guide .result:focus-visible {
+  background: var(--faint);
+  outline-offset: -3px;
+}
+.flight-guide #found {
+  padding: 14px 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+@media (max-width: 660px) {
+  .flight-guide .heading {
+    padding-block: 8px 14px;
+  }
+  .flight-guide h1 {
+    font-size: 6.15vw;
+  }
+  .flight-guide .switch {
+    font-size: 13px;
+    padding: 0 11px;
+    gap: 6px;
+    min-height: 38px;
+  }
+  .flight-guide .switch span span {
+    display: none;
+  }
+  .flight-guide .regions {
+    height: 48px;
+    justify-content: space-evenly;
+    gap: 0;
+    padding: 0;
+    font-size: clamp(11px, 3.1vw, 14px);
+  }
+  .flight-guide .regions .long {
+    display: none;
+  }
+  .flight-guide .airspace {
+    aspect-ratio: 1.13;
+  }
+  .flight-guide .ticket {
+    display: block;
+    padding: 0 16px;
+  }
+  .flight-guide .to {
+    padding: 16px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    width: 100%;
+    column-gap: 4px;
+  }
+  .flight-guide .browse {
+    grid-row: 1/3;
+    grid-column: 2;
+    gap: 6px;
+  }
+  .flight-guide .step {
+    width: 40px;
+    height: 40px;
+  }
+  .flight-guide .rows {
+    padding: 0;
+    border: 0;
+    border-top: 1px dashed var(--choice-edge);
+  }
+  .flight-guide .rows a {
+    padding: 12px 0;
+  }
+  .flight-guide .flight {
+    font-size: 10px;
+  }
+  .flight-guide h2 {
+    font-size: clamp(25px, 7.4vw, 34px);
+    margin: 5px 0 0;
+  }
+  .flight-guide .sea {
+    font-size: 10px;
+  }
+  .flight-guide .count {
+    letter-spacing: 0.1em;
+  }
+  .flight-guide .credits {
+    font-size: 11.5px;
+  }
+  .flight-guide .city {
+    font-size: clamp(11px, 3.2cqw, 14px);
+  }
+  .flight-guide .origin {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+  .flight-guide .directory {
+    padding: 12px;
+  }
+  .flight-guide .airline {
+    font-size: 14px;
+  }
+  .flight-guide .action {
+    gap: 2px;
+  }
+  .flight-guide .action svg {
+    width: 16px;
+  }
+}
+@media (max-width: 350px) {
+  .flight-guide .heading {
+    gap: 4px;
+  }
+  .flight-guide .switch {
+    padding: 0 8px;
+  }
+  .flight-guide .rows a {
+    gap: 6px;
+  }
+  .flight-guide .action {
+    font-size: 11px;
+  }
+  .flight-guide .step {
+    width: 34px;
+    height: 34px;
+  }
+  .flight-guide .regions {
+    font-size: 10.5px;
+  }
+  .flight-guide .ticket {
+    padding: 0 10px;
+  }
+  .flight-guide .airline {
+    font-size: 13px;
+  }
+}
+
+.flight-guide .routes .single .airport-name,
+.flight-guide .rows .city-name {
+  display: none;
+}
+.flight-guide .hub {
+  fill: var(--honey);
+  stroke: var(--map-ink);
+  stroke-width: 2;
+}
+.flight-guide .halo {
+  fill: var(--honey);
+  opacity: 0.25;
+}
+.flight-guide .action .arrow {
+  width: 1.1em;
+  height: 1.1em;
+}
+.flight-guide .credits a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.flight-guide .pair {
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  margin-top: 20px;
+}
+.flight-guide .region h2 {
+  font-size: 1.6rem;
+  margin: 20px 0;
+}
+.flight-guide .routes a {
+  padding: 14px 0;
+  gap: 12px;
+  border-top: 1px solid var(--rule);
+}
+.flight-guide .routes strong {
+  min-width: 2.5em;
+}
+.flight-guide .result:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -3px;
+}
+.flight-guide .find:focus-within {
+  box-shadow: 0 0 0 2px var(--copper);
+}
+@media print {
+  .flight-guide .airspace,
+  .flight-guide .regions,
+  .flight-guide .switch,
+  .flight-guide .browse,
+  .flight-guide .find {
+    display: none;
+  }
+}

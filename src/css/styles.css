@@ -1634,81 +1634,6 @@ footer .bottom {
   display: none;
 }
 
-/* Flight schedules */
-.region {
-  margin-top: clamp(32px, 4vw, 64px);
-}
-.flight-cover {
-  position: relative;
-  isolation: isolate;
-  background: var(--deep);
-  color: var(--on-deep);
-  padding: clamp(32px, 5.5vw, 100px) var(--gutter);
-}
-.flight-cover img,
-.flight-cover::after {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-.flight-cover::after {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(95deg, #081c1ceb, #081c1ca8 64%, #081c1c74);
-}
-.flight-cover .eyebrow {
-  color: var(--honey);
-}
-.flight-cover h1 {
-  font-size: clamp(36px, 6vw, 84px);
-  max-width: 13em;
-}
-.flight-cover p {
-  margin-top: 1em;
-  font-size: clamp(16px, 1.45vw, 24px);
-}
-.flights .region:first-child {
-  margin-top: 0;
-}
-.region h2 {
-  font-size: clamp(25px, 3vw, 46px);
-  margin-bottom: 0.65em;
-}
-.routes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-  column-gap: 3vw;
-}
-.routes a {
-  display: grid;
-  grid-template-columns: 3.25em 1fr auto;
-  gap: 0.7em;
-  align-items: center;
-  padding: 1.05em 0;
-  border-top: 1px solid var(--rule);
-  font-weight: 600;
-}
-.routes a:hover span {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.routes strong {
-  color: var(--copper);
-  letter-spacing: 0.055em;
-}
-.routes small {
-  display: block;
-  margin-top: 0.2em;
-  font-weight: 400;
-  font-size: var(--small);
-}
-.routes svg {
-  width: 1em;
-}
-.flights .note {
-  margin-top: 2em;
-}
-
 /* Match the browser surround to the page as the device changes appearance. */
 :root {
   -webkit-text-size-adjust: 100%;
@@ -1903,11 +1828,6 @@ footer .bottom {
 @media screen and (min-width: 851px) and (max-width: 1050px) and (max-height: 640px) {
   .hero {
     padding-top: 15svh;
-  }
-}
-@media (min-width: 620px) and (max-width: 740px) {
-  .routes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 /* Mid-size portrait screens can show the image and text together. */

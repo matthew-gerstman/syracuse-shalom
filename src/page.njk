@@ -71,6 +71,10 @@ permalink: "{{ item.id }}.html"
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/styles.css">
     <script defer src="js/main.js"></script>
+    {% if item.kind=="flights" %}
+      <link rel="stylesheet" href="css/flights.css">
+      <script defer src="js/flights.js"></script>
+    {% endif %}
     {% if id=="editor" %}
       <script defer src="js/property.js"></script>
       <script defer src="js/editor.js"></script>

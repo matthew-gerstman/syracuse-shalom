@@ -1,27 +1,82 @@
-<section class="flight-cover">
-  {{ picture(item.photo, 'hero') }}
-  <div class="eyebrow">Syracuse Hancock International · SYR</div>
-  <h1>{{ item.title }}</h1>
-  <p>Choose a destination to see which days you can fly.</p>
-</section>
-<section class="band flights">
-  {% for region, routes in flights %}
-    <section class="region">
-      <h2>{{ region }}</h2>
+<section class="flight-guide">
+  <div class="heading">
+    <h1>Nonstop from <em>Syracuse</em></h1>
+    <button hidden class="switch" type="button" aria-controls="directory" aria-expanded="false" id="mode">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M7 4h11M7 10h11M7 16h11M2 4h.5M2 10h.5M2 16h.5"/></svg>
+      <span>List<span> view</span></span></button>
+  </div>
+  <div class="panel">
+    <div class="regions" role="group" aria-label="Filter by region" hidden>
+      <button aria-pressed="true" aria-label="All routes">All<span class="long"> routes</span></button>
+      {% for region, cities in flights %}
+        <button aria-pressed="false">{{ region | escape }}</button>
+      {% endfor %}
+    </div>
+    <div id="visual" hidden>
+      <div class="airspace" role="group" aria-label="Nonstop destinations from Syracuse Hancock International Airport. Choose a city to see airlines and flight schedules.">
+        <picture>
+          <source data-economy media="(prefers-reduced-data: reduce)" srcset="maps/syracuse-960.webp">
+          <img class="geo" alt="" src="maps/syracuse-1720.webp"
+               srcset="maps/syracuse-960.webp 960w, maps/syracuse-1720.webp 1720w, maps/syracuse.webp 3150w"
+               sizes="(max-width: 660px) 115vw, (max-width: 1200px) 110vw, 1300px"
+               fetchpriority="high">
+        </picture>
+        <img class="geo" hidden alt="" src="maps/florida.webp" loading="lazy">
+        <div class="shade"></div>
+        <svg class="lines" aria-hidden="true"></svg>
+        <svg class="compass" viewBox="0 0 48 66" aria-hidden="true" fill="none" stroke="currentColor"><path d="M21 11V3l6 8V3" stroke-width="1.5"/><circle cx="24" cy="40" r="17" opacity=".6"/><path d="M24 16l4 20 18 4-18 4-4 19-4-19-18-4 18-4Z"/><path d="M24 16v24l-4-4Zm22 24H24l4-4ZM24 63V40l4 4ZM2 40h22l-4 4Z" fill="currentColor"/></svg>
+        <div class="count"><strong></strong> airports</div>
+        <div class="labels"></div>
+      </div>
+      <section class="ticket" aria-label="Route details">
+        <div class="to">
+          <div class="flight">SYR <svg width="52" height="15" viewBox="0 0 52 15" aria-hidden="true"><path d="M0 8H31" stroke="currentColor" stroke-dasharray="2 3"/><path d="M32 3h2l3 3h5l-4-6h2l6 6h3q5 1.5 0 3h-3l-6 6h-2l4-6h-5l-3 3h-2l2-4.5Z" fill="currentColor"/></svg> Nonstop to</div>
+          <h2 id="destination" aria-live="polite" aria-atomic="true"></h2>
+          <div class="browse">
+            <button class="step" aria-label="Previous destination"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+            <button class="step" aria-label="Next destination"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="rows"></div>
+      </section>
+    </div>
+    <section class="directory" id="directory" aria-label="List of airports">
+      <label class="find" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" placeholder="City, airport or airline" aria-label="Search by city, airport or airline" autocomplete="off"></label>
+      <p id="found" role="status" hidden></p>
       <div class="routes">
-        {% for code, destination, airlines, season in routes %}
-          <a href="https://www.flightconnections.com/flights-from-syr-to-{{ code|lower }}">
-            <strong>{{ code }}</strong>
-            <span>{{ destination }}<small>{{ airlines }}{% if season %} · {{ season }}{% endif %}</small></span>
-            {{ arrow() }}
-          </a>
+        {% for region, cities in flights %}
+          <section class="region">
+            <h2>{{ region | escape }}</h2>
+            {% for city in cities %}
+              <div class="destination" data-city="{{ city.city | escape }}"
+                data-label="{{ (city.label or city.city) | escape }}"
+                data-point="{{ city.point | jsonAttr | escape }}">
+                {% for airport in city.airports %}
+                  <a data-code="{{ airport.code }}"
+                     href="https://www.flightconnections.com/flights-from-syr-to-{{ airport.code | lower }}"
+                     target="_blank" rel="noopener">
+                    <strong>{{ airport.code }}</strong>
+                    <span class="airline{% if city.airports | length == 1 %} single{% endif %}">
+                      <span class="city-name">{{ city.city | escape }}{% if city.airports | length > 1 %} · {% endif %}</span>
+                      <span class="airport-name">{{ airport.name | escape }}</span>
+                      <small>{{ airport.airlines | escape }}{% if airport.seasonal %} · Seasonal{% endif %}</small>
+                    </span>
+                    <span class="action">Schedule {{ arrow() }}</span>
+                  </a>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </section>
         {% endfor %}
       </div>
     </section>
-  {% endfor %}
-  <p class="note">Routes reviewed in December 2026. Airlines and days of service vary by season. Check both dates when booking.</p>
+  </div>
+  <div class="credits">
+    <span>Schedules vary by season. <a href="https://syrairport.org/destinations/" target="_blank" rel="noopener">SYR route directory ↗</a></span>
+    <span>Map data <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a></span>
+  </div>
   <div class="pair">
-    <a class="link" href="https://syrairport.org/destinations/">Airport route directory {{ arrow() }}</a>
     <a class="link" href="https://flymyairport.com/from/SYR">Search flights by date {{ arrow() }}</a>
     {{ more('visit','Plan a weekend in Syracuse') }}
   </div>

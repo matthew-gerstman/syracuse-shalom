@@ -22,6 +22,12 @@ The agent profile and contact buttons are currently off. To restore them, set `s
 - Run `python3 tools/refresh_events.py` to update public Jewish Federation events for the current and following month. The workflow also runs this before builds and on Mondays. Failed downloads leave the bundled calendar available. Past dates disappear in New York time. TLDR Syracuse links to its weekly roundup. No third-party newsletter copy is republished.
 - The interactive cost comparison and itinerary run locally. Copying a link includes the entries in its URL fragment. Anyone receiving the link can read them.
 
+## Nonstop flights
+
+Update the airline names and seasonal flags in `src/_data/flights.json` after checking [SYR’s destination directory](https://syrairport.org/destinations/). Group nearby airports by city. The first airport sets the marker and each airport gets its own schedule link. Keep the four regions in order because their map views are set in `src/js/flights.js`.
+
+The map uses [Natural Earth](https://www.naturalearthdata.com/) relief and boundaries and [OurAirports](https://ourairports.com/data/) coordinates. To position a new city, project its longitude and latitude with `+proj=lcc +lat_0=38 +lat_1=33 +lat_2=45 +lon_0=-91 +datum=WGS84 +units=km`. Store `[500 + x / 4, 300 - y / 4]` as its point. Check its label in the overview and regional view on both phone and desktop.
+
 ## Adding or replacing a photograph
 
 1. Place one high-quality, rights-cleared master in `photos/`. Use a lowercase key such as `village-green.jpg`. JPEG, PNG, WebP and AVIF are supported. Use a source at least 2,160 pixels wide for full spreads, or about 4,000 for a wide cover. Remove private metadata before committing the master to this public repository.

@@ -7,6 +7,78 @@ const { validate } = require("../src/js/property");
 const { showAgent } = require("../src/_data/site.json");
 const dates = require("../src/_content/events.json");
 const base = pathToFileURL(path.resolve("_site") + "/");
+async function checkFlights(browser, page) {
+  const data = require("../src/_data/flights.json");
+  const codes = Object.values(data).flatMap((cities) =>
+    cities.flatMap((city) => city.airports.map((airport) => airport.code)),
+  );
+  const schedules = page.locator(".rows a");
+  assert.deepEqual(
+    await page.locator(".routes strong").allTextContents(),
+    codes,
+  );
+  assert.equal(new Set(codes).size, codes.length);
+  assert.equal(await page.innerText(".count strong"), String(codes.length));
+  assert.deepEqual(await page.locator(".rows strong").allTextContents(), [
+    "JFK",
+    "LGA",
+  ]);
+  await page.locator(".airspace .city[data-city=MCO]").click();
+  assert.equal(await page.innerText("#destination"), "Orlando");
+  assert.equal(
+    await page.innerText(".count strong"),
+    String(data.Florida.flatMap((c) => c.airports).length),
+  );
+  await page.locator(".city[data-city=PIE]").click();
+  assert.equal(await page.innerText(".rows strong"), "PIE");
+  await page.locator(".city[data-city=TPA]").click();
+  assert.equal(await page.innerText(".rows strong"), "TPA");
+  await page.click("#mode");
+  const search = page.locator(".find input");
+  await search.fill("allegiant");
+  const visible = page.locator(".result:visible");
+  assert((await visible.count()) > 0);
+  for (const row of await visible.allTextContents())
+    assert(row.includes("Allegiant"));
+  await page.keyboard.press("Escape");
+  assert(await page.isVisible(".airspace"));
+  await page.setViewportSize({ width: 1220, height: 950 });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.locator(".regions button").first().click();
+  await page.locator(".city[data-city=DEN]").press("Enter");
+  assert.equal(await page.innerText("#destination"), "Denver");
+  assert(
+    await page
+      .locator(".city[data-city=DEN]")
+      .evaluate((el) => el === document.activeElement),
+  );
+  await page.click("#mode");
+  await search.fill("iad");
+  assert.equal(await visible.count(), 1);
+  await visible.click();
+  assert.equal(await page.innerText("#destination"), "Washington, DC");
+  assert.equal(await schedules.count(), 2);
+  assert.equal(
+    await page.locator(".rows a:focus").getAttribute("data-code"),
+    "IAD",
+  );
+  const plain = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await plain.goto(new URL("getting-here.html", base).href);
+    const fallback = plain.locator(".routes a:visible");
+    assert.deepEqual(
+      await fallback.evaluateAll((links) => links.map((link) => link.href)),
+      codes.map(
+        (code) =>
+          "https://www.flightconnections.com/flights-from-syr-to-" +
+          code.toLowerCase(),
+      ),
+    );
+  } finally {
+    await plain.close();
+  }
+}
+
 // Each context has an empty cache so a large image from the previous
 // device cannot satisfy a test of a smaller one.
 async function checkResponsiveImages(browser) {
@@ -324,13 +396,7 @@ const start = async () => {
       assert(!metrics.overflow, "Home overflows at " + width);
     }
     await page.click('a[href="getting-here.html"]');
-    const routeCodes = await page.locator(".routes strong").allTextContents();
-    assert(routeCodes.includes("JFK") && routeCodes.includes("LGA"));
-    assert.equal(new Set(routeCodes).size, routeCodes.length);
-    assert.equal(
-      routeCodes.length,
-      Object.values(require("../src/_data/flights.json")).flat().length,
-    );
+    await checkFlights(browser, page);
     await page.emulateMedia({ colorScheme: "light" });
     assert.equal(
       await page.evaluate(
@@ -343,7 +409,7 @@ const start = async () => {
     console.log(
       "PASS",
       filenames.length,
-      "pages on mobile and desktop, visit, contact, budget, calendar, map, listing and editor flows",
+      "pages on mobile and desktop, visit, contact, budget, calendar, map, flight, listing and editor flows",
     );
   } finally {
     await browser.close();

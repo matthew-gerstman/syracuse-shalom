@@ -1,39 +1,299 @@
 {
-  "New York City": [
-    ["JFK", "John F. Kennedy", "Delta, JetBlue"],
-    ["LGA", "LaGuardia", "Delta"]
+  "Northeast": [
+    {
+      "city": "New York City",
+      "label": "New York",
+      "point": [860.16, 192.91],
+      "airports": [
+        {
+          "code": "JFK",
+          "name": "John F. Kennedy",
+          "airlines": "Delta, JetBlue"
+        },
+        {
+          "code": "LGA",
+          "name": "LaGuardia",
+          "airlines": "Delta"
+        }
+      ]
+    },
+    {
+      "city": "Boston",
+      "point": [906.86, 134.59],
+      "airports": [
+        {
+          "code": "BOS",
+          "name": "Logan",
+          "airlines": "American, JetBlue"
+        }
+      ]
+    },
+    {
+      "city": "Philadelphia",
+      "point": [833.57, 219.33],
+      "airports": [
+        {
+          "code": "PHL",
+          "name": "Philadelphia Intl.",
+          "airlines": "American"
+        }
+      ]
+    },
+    {
+      "city": "Washington, DC",
+      "label": "Washington",
+      "point": [800.17, 253.38],
+      "airports": [
+        {
+          "code": "DCA",
+          "name": "Reagan National",
+          "airlines": "American"
+        },
+        {
+          "code": "IAD",
+          "name": "Dulles",
+          "airlines": "United"
+        }
+      ]
+    }
   ],
-  "Northeast and Washington": [
-    ["BOS", "Boston", "American, JetBlue"],
-    ["PHL", "Philadelphia", "American"],
-    ["DCA", "Washington National", "American"],
-    ["IAD", "Washington Dulles", "United"]
+  "Midwest & West": [
+    {
+      "city": "Chicago",
+      "point": [563.85, 189.04],
+      "airports": [
+        {
+          "code": "ORD",
+          "name": "O’Hare",
+          "airlines": "American, United"
+        }
+      ]
+    },
+    {
+      "city": "Denver",
+      "point": [210.16, 226.81],
+      "airports": [
+        {
+          "code": "DEN",
+          "name": "Denver Intl.",
+          "airlines": "United"
+        }
+      ]
+    },
+    {
+      "city": "Detroit",
+      "point": [657.03, 177.01],
+      "airports": [
+        {
+          "code": "DTW",
+          "name": "Detroit Metro",
+          "airlines": "Delta"
+        }
+      ]
+    },
+    {
+      "city": "Las Vegas",
+      "point": [-35.24, 281.37],
+      "airports": [
+        {
+          "code": "LAS",
+          "name": "Harry Reid",
+          "airlines": "Breeze"
+        }
+      ]
+    },
+    {
+      "city": "Minneapolis",
+      "point": [456.13, 109.2],
+      "airports": [
+        {
+          "code": "MSP",
+          "name": "Minneapolis–St. Paul",
+          "airlines": "Delta, Sun Country",
+          "seasonal": true
+        }
+      ]
+    }
   ],
-  "Midwest and West": [
-    ["ORD", "Chicago O’Hare", "American, United"],
-    ["DEN", "Denver", "United"],
-    ["DTW", "Detroit", "Delta"],
-    ["LAS", "Las Vegas", "Breeze"],
-    ["MSP", "Minneapolis–St. Paul", "Delta, Sun Country", "Seasonal"]
-  ],
-  "South and Texas": [
-    ["ATL", "Atlanta", "Delta"],
-    ["CHS", "Charleston, SC", "Breeze"],
-    ["CLT", "Charlotte", "American"],
-    ["DFW", "Dallas–Fort Worth", "American"],
-    ["MYR", "Myrtle Beach", "Allegiant", "Seasonal"],
-    ["BNA", "Nashville", "Allegiant", "Seasonal"],
-    ["RDU", "Raleigh–Durham", "Breeze"]
+  "South": [
+    {
+      "city": "Atlanta",
+      "point": [652.13, 415.09],
+      "airports": [
+        {
+          "code": "ATL",
+          "name": "Hartsfield–Jackson",
+          "airlines": "Delta"
+        }
+      ]
+    },
+    {
+      "city": "Charleston",
+      "point": [755.83, 425.67],
+      "airports": [
+        {
+          "code": "CHS",
+          "name": "Charleston Intl.",
+          "airlines": "Breeze"
+        }
+      ]
+    },
+    {
+      "city": "Charlotte",
+      "point": [727.71, 364.33],
+      "airports": [
+        {
+          "code": "CLT",
+          "name": "Charlotte Douglas",
+          "airlines": "American"
+        }
+      ]
+    },
+    {
+      "city": "Dallas–Fort Worth",
+      "label": "Dallas",
+      "point": [358.85, 436.41],
+      "airports": [
+        {
+          "code": "DFW",
+          "name": "Dallas–Fort Worth",
+          "airlines": "American"
+        }
+      ]
+    },
+    {
+      "city": "Myrtle Beach",
+      "point": [778.71, 400.86],
+      "airports": [
+        {
+          "code": "MYR",
+          "name": "Myrtle Beach Intl.",
+          "airlines": "Allegiant",
+          "seasonal": true
+        }
+      ]
+    },
+    {
+      "city": "Nashville",
+      "point": [596.82, 349.48],
+      "airports": [
+        {
+          "code": "BNA",
+          "name": "Nashville Intl.",
+          "airlines": "Allegiant",
+          "seasonal": true
+        }
+      ]
+    },
+    {
+      "city": "Raleigh–Durham",
+      "label": "Raleigh",
+      "point": [773.8, 340.15],
+      "airports": [
+        {
+          "code": "RDU",
+          "name": "Raleigh–Durham",
+          "airlines": "Breeze"
+        }
+      ]
+    }
   ],
   "Florida": [
-    ["FLL", "Fort Lauderdale", "Allegiant, JetBlue"],
-    ["RSW", "Fort Myers", "Breeze"],
-    ["MIA", "Miami", "American", "Seasonal"],
-    ["MCO", "Orlando International", "Frontier, JetBlue"],
-    ["SFB", "Orlando Sanford", "Allegiant"],
-    ["PGD", "Punta Gorda", "Allegiant", "Seasonal"],
-    ["SRQ", "Sarasota–Bradenton", "Allegiant"],
-    ["PIE", "St. Pete–Clearwater", "Allegiant"],
-    ["TPA", "Tampa", "Breeze"]
+    {
+      "city": "Orlando",
+      "point": [739.54, 552.77],
+      "airports": [
+        {
+          "code": "MCO",
+          "name": "Orlando Intl.",
+          "airlines": "Frontier, JetBlue"
+        },
+        {
+          "code": "SFB",
+          "name": "Sanford",
+          "airlines": "Allegiant"
+        }
+      ]
+    },
+    {
+      "city": "Fort Lauderdale",
+      "point": [775.88, 615.34],
+      "airports": [
+        {
+          "code": "FLL",
+          "name": "Fort Lauderdale–Hollywood",
+          "airlines": "Allegiant, JetBlue"
+        }
+      ]
+    },
+    {
+      "city": "Fort Myers",
+      "point": [734.01, 606.88],
+      "airports": [
+        {
+          "code": "RSW",
+          "name": "Southwest Florida Intl.",
+          "airlines": "Breeze"
+        }
+      ]
+    },
+    {
+      "city": "Miami",
+      "point": [773.33, 623.51],
+      "airports": [
+        {
+          "code": "MIA",
+          "name": "Miami Intl.",
+          "airlines": "American",
+          "seasonal": true
+        }
+      ]
+    },
+    {
+      "city": "Punta Gorda",
+      "point": [726.94, 596.67],
+      "airports": [
+        {
+          "code": "PGD",
+          "name": "Punta Gorda",
+          "airlines": "Allegiant",
+          "seasonal": true
+        }
+      ]
+    },
+    {
+      "city": "Sarasota",
+      "point": [711.54, 584.75],
+      "airports": [
+        {
+          "code": "SRQ",
+          "name": "Sarasota–Bradenton",
+          "airlines": "Allegiant"
+        }
+      ]
+    },
+    {
+      "city": "St. Pete–Clearwater",
+      "label": "St. Pete",
+      "point": [706.9, 570.64],
+      "airports": [
+        {
+          "code": "PIE",
+          "name": "St. Pete–Clearwater",
+          "airlines": "Allegiant"
+        }
+      ]
+    },
+    {
+      "city": "Tampa",
+      "point": [710.56, 568.47],
+      "airports": [
+        {
+          "code": "TPA",
+          "name": "Tampa Intl.",
+          "airlines": "Breeze"
+        }
+      ]
+    }
   ]
 }
