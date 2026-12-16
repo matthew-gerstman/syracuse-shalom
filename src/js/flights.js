@@ -293,8 +293,6 @@
         ...project(region === 1 ? [944, 261] : [964, 457]),
         "Atlantic Ocean",
       );
-    const count = shown().reduce((n, c) => n + links[c].length, 0);
-    $(".count strong").textContent = count;
     $(".compass").style.display = fl ? "none" : "";
     let active;
     for (const c of [...codes.filter((c) => c !== selected), selected]) {

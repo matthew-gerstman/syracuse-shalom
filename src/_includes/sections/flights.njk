@@ -25,7 +25,6 @@
         <div class="shade"></div>
         <svg class="lines" aria-hidden="true"></svg>
         <svg class="compass" viewBox="0 0 48 66" aria-hidden="true" fill="none" stroke="currentColor"><path d="M21 11V3l6 8V3" stroke-width="1.5"/><circle cx="24" cy="40" r="17" opacity=".6"/><path d="M24 16l4 20 18 4-18 4-4 19-4-19-18-4 18-4Z"/><path d="M24 16v24l-4-4Zm22 24H24l4-4ZM24 63V40l4 4ZM2 40h22l-4 4Z" fill="currentColor"/></svg>
-        <div class="count"><strong></strong> airports</div>
         <div class="labels"></div>
       </div>
       <section class="ticket" aria-label="Route details">
@@ -54,7 +53,7 @@
                 data-point="{{ city.point | jsonAttr | escape }}">
                 {% for airport in city.airports %}
                   <a data-code="{{ airport.code }}"
-                     href="https://www.flightconnections.com/flights-from-syr-to-{{ airport.code | lower }}"
+                     href="https://www.google.com/travel/flights?q=Nonstop+flights+from+SYR+to+{{ (airport.searchName or airport.code) | uris }}&amp;hl=en&amp;gl=US"
                      target="_blank" rel="noopener">
                     <strong>{{ airport.code }}</strong>
                     <span class="airline{% if city.airports | length == 1 %} single{% endif %}">
@@ -72,12 +71,9 @@
       </div>
     </section>
   </div>
-  <div class="credits">
-    <span>Schedules vary by season. <a href="https://syrairport.org/destinations/" target="_blank" rel="noopener">SYR route directory ↗</a></span>
-    <span>Map data <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a></span>
-  </div>
   <div class="pair">
-    <a class="link" href="https://flymyairport.com/from/SYR">Search flights by date {{ arrow() }}</a>
+    <a class="link" href="https://www.google.com/travel/flights?q=Nonstop+flights+from+SYR&amp;hl=en&amp;gl=US">Search flights by date {{ arrow() }}</a>
+    <a class="link" href="https://syrairport.org/destinations/">SYR route directory {{ arrow() }}</a>
     {{ more('visit','Plan a weekend in Syracuse') }}
   </div>
 </section>

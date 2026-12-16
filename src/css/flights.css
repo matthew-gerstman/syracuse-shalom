@@ -25,7 +25,6 @@
 .flight-guide .rows a,
 .flight-guide .routes a,
 .flight-guide .browse,
-.flight-guide .credits,
 .flight-guide .find,
 .flight-guide .result {
   display: flex;
@@ -137,8 +136,7 @@
 .flight-guide .city,
 .flight-guide .origin,
 .flight-guide .sea,
-.flight-guide .pin,
-.flight-guide .count {
+.flight-guide .pin {
   position: absolute;
   white-space: nowrap;
   line-height: 1.15;
@@ -237,22 +235,6 @@
   text-transform: uppercase;
   letter-spacing: 0.32em;
   color: #d6eddd7a;
-}
-.flight-guide .count {
-  left: 3.6%;
-  bottom: 6%;
-  color: #f8f4e5;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  font-size: clamp(10px, 1.5cqw, 15px);
-  text-transform: uppercase;
-}
-.flight-guide .count strong {
-  display: block;
-  color: var(--honey);
-  font: 400 italic clamp(32px, 5.4cqw, 58px)/1 var(--serif);
-  letter-spacing: -0.05em;
-  margin-bottom: 3px;
 }
 .flight-guide .compass {
   position: absolute;
@@ -368,19 +350,6 @@
   color: var(--copper);
   font-weight: 600;
   font-size: clamp(12px, 1.84vw, 16px);
-}
-.flight-guide .credits {
-  color: var(--ink);
-  font-size: clamp(12px, 1.2vw, 15px);
-  justify-content: space-between;
-  gap: 7px 16px;
-  padding-top: 14px;
-  flex-wrap: wrap;
-}
-.flight-guide .credits span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 .flight-guide .directory {
   background: var(--field);
@@ -509,12 +478,6 @@
   .flight-guide .sea {
     font-size: 10px;
   }
-  .flight-guide .count {
-    letter-spacing: 0.1em;
-  }
-  .flight-guide .credits {
-    font-size: 11.5px;
-  }
   .flight-guide .city {
     font-size: clamp(11px, 3.2cqw, 14px);
   }
@@ -579,10 +542,6 @@
 .flight-guide .action .arrow {
   width: 1.1em;
   height: 1.1em;
-}
-.flight-guide .credits a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .flight-guide .pair {
   flex-wrap: wrap;

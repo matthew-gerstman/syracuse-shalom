@@ -13,27 +13,39 @@ async function checkFlights(browser, page) {
     cities.flatMap((city) => city.airports.map((airport) => airport.code)),
   );
   const schedules = page.locator(".rows a");
+  const scheduleURL = (code) => {
+    // The bare DFW code opens a metro-wide search on Google Flights.
+    const airport =
+      code === "DFW" ? "Dallas Fort Worth International Airport (DFW)" : code;
+    return `https://www.google.com/travel/flights?q=Nonstop+flights+from+SYR+to+${encodeURIComponent(airport)}&hl=en&gl=US`;
+  };
+  assert.equal(await page.locator(".flight-guide .credits").count(), 0);
+  assert.deepEqual(
+    await schedules.evaluateAll((links) => links.map((link) => link.href)),
+    ["JFK", "LGA"].map(scheduleURL),
+  );
   assert.deepEqual(
     await page.locator(".routes strong").allTextContents(),
     codes,
   );
   assert.equal(new Set(codes).size, codes.length);
-  assert.equal(await page.innerText(".count strong"), String(codes.length));
+  assert.equal(await page.locator(".airspace .count").count(), 0);
   assert.deepEqual(await page.locator(".rows strong").allTextContents(), [
     "JFK",
     "LGA",
   ]);
   await page.locator(".airspace .city[data-city=MCO]").click();
   assert.equal(await page.innerText("#destination"), "Orlando");
-  assert.equal(
-    await page.innerText(".count strong"),
-    String(data.Florida.flatMap((c) => c.airports).length),
-  );
+  assert.equal(await page.locator(".airspace .count").count(), 0);
   await page.locator(".city[data-city=PIE]").click();
   assert.equal(await page.innerText(".rows strong"), "PIE");
   await page.locator(".city[data-city=TPA]").click();
   assert.equal(await page.innerText(".rows strong"), "TPA");
   await page.click("#mode");
+  assert.equal(
+    await page.innerText("#found"),
+    `${data.Florida.flatMap((c) => c.airports).length} airports`,
+  );
   const search = page.locator(".find input");
   await search.fill("allegiant");
   const visible = page.locator(".result:visible");
@@ -68,11 +80,7 @@ async function checkFlights(browser, page) {
     const fallback = plain.locator(".routes a:visible");
     assert.deepEqual(
       await fallback.evaluateAll((links) => links.map((link) => link.href)),
-      codes.map(
-        (code) =>
-          "https://www.flightconnections.com/flights-from-syr-to-" +
-          code.toLowerCase(),
-      ),
+      codes.map(scheduleURL),
     );
   } finally {
     await plain.close();
