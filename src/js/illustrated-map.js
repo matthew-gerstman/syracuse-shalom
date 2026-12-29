@@ -125,6 +125,7 @@ function camera(stage) {
 }
 
 const TINTS = ["#b3c58d", "#e8b765", "#dd9079", "#86b3b5", "#b29bbf", "#e6cf72"];
+const mapStyle = { streets: 0.2, relief: 0.3, land: "#f6eed6", hood: 0.5, town: 0.24 };
 function paintGround(c, v, map, o = {}) {
   o = { land: "#f3eddc", park: "#cfdcb0", water: "#9fcfd2", road: "#7d6a4c", freeway: "#b4602c", border: "#4d5f49", hood: 0.42, town: 0.2, relief: 0.75, streets: 0.3, ...o };
   v.screen(c);
@@ -571,7 +572,7 @@ function hold() {
 const at = (q) => [v.sx(0) + q.box.x, v.sy(0) + q.box.y];
 function paint() {
   dirty = false;
-  paintGround(g, v, map, { streets: 0.2, relief: 0.3, land: "#f6eed6", hood: 0.5, town: 0.24 });
+  paintGround(g, v, map, mapStyle);
   if (showEruv) paintEruv(g, v, map, { width: small() ? 3 : 4.4, fill: "#ffc34a66" });
   v.screen(c);
   c.clearRect(0, 0, v.W, v.H);
@@ -641,7 +642,7 @@ function show(p, kept) {
   info.style.transform = `translate(${clamp(left, 12, v.W - w - 12)}px,${clamp(y - h / 2, 12, v.H - h - 12)}px)`;
 }
 function bindPlace(p) {
-  p.el.onpointerenter = (e) => { if (!drag && performance.now() > hoverAfter && e.pointerType === "mouse" && !info.classList.contains("kept")) { setHood(null); show(p); } };
+  p.el.onpointerenter = (e) => { if (!flight && !drag && performance.now() > hoverAfter && e.pointerType === "mouse" && !info.classList.contains("kept")) { setHood(null); show(p); } };
   p.el.onpointerleave = () => { if (!info.classList.contains("kept")) show(null); };
   p.el.onfocus = () => {
     if (!p.el.matches(":focus-visible")) return;
@@ -665,7 +666,60 @@ function schoolIcon(name) {
   if (/Elementary|Primary|Seymour Dual Language/.test(name)) return "elementary";
   return "school";
 }
+const districtBar = $(".imap-district");
+const back = districtBar?.querySelector("button");
+let overview = previous?.overview ?? null, flight;
+function stopFlight() {
+  flight?.cancel();
+  flight = null;
+}
+// Draw the area covering both views once. The compositor can then move it
+// without redrawing thousands of streets and rearranging markers every frame.
+function flyFrom(from) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sheet = document.createElement("canvas");
+  sheet.className = "imap-flight";
+  const scene = camera(stage);
+  for (const [axis, dim] of [["x","W"],["y","H"]]) {
+    const min = Math.min(from[axis] - v[dim]/(2*from.k), v[axis] - v[dim]/(2*v.k));
+    const max = Math.max(from[axis] + v[dim]/(2*from.k), v[axis] + v[dim]/(2*v.k));
+    scene[axis] = (min + max) / 2;
+    scene[dim] = max - min;
+  }
+  scene.k = Math.min(Math.max(from.k,v.k) * v.R, 3072/Math.max(scene.W,scene.H));
+  sheet.width = scene.W = Math.ceil(scene.W * scene.k);
+  sheet.height = scene.H = Math.ceil(scene.H * scene.k);
+  paintGround(sheet.getContext("2d"), scene, map, mapStyle);
+  const transform = pose => {
+    const k = pose.k / scene.k;
+    return `translate(${v.W/2 - scene.sx(pose.x)*k}px,${v.H/2 - scene.sy(pose.y)*k}px) scale(${k})`;
+  };
+  stage.append(sheet);
+  const motion = sheet.animate([
+    {transform:transform(from), opacity:1, easing:"cubic-bezier(.35,0,.18,1)"},
+    {transform:transform(v), opacity:1, offset:0.8},
+    {transform:transform(v), opacity:0},
+  ], {duration:680});
+  flight = motion;
+  motion.oncancel = motion.onfinish = () => {
+    sheet.remove();
+    if (flight === motion) flight = null;
+  };
+}
+if (back) back.onclick = () => {
+  selectDistrict("");
+  stage.focus({preventScroll:true});
+};
 function selectDistrict(name) {
+  if (selected?.region.name === name) return;
+  const from = level == null ? null : {x:v.x, y:v.y, k:v.k};
+  if (from && !selected && name) overview = {center:[v.x,v.y], zoom:levels[level]};
+  if (!name && overview) {
+    previous = overview;
+    overview = null;
+  }
+  districtBar.hidden = !name;
+  districtBar.querySelector("strong").textContent = name;
   show(null);
   setHood(null);
   for (const p of places) if (p.point) p.el.remove();
@@ -704,6 +758,7 @@ function selectDistrict(name) {
     selected = {region, bounds};
   }
   resize();
+  if (from) flyFrom(from);
 }
 if (districts) picker.onchange = () => selectDistrict(picker.value);
 if (showEruv) $(".imap-town.eruv button").onclick = () => {
@@ -720,7 +775,8 @@ if (showEruv) $(".imap-town.eruv button").onclick = () => {
 let drag = null, dragged = false, hoverAfter = 0;
 stage.addEventListener("pointerdown", (e) => {
   dragged = false;
-  if (e.button || e.target.closest(".imap-zoom,.imap-info")) return;
+  if (e.button || e.target.closest(".imap-zoom,.imap-info,.imap-district")) return;
+  stopFlight();
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, cx: v.x, cy: v.y };
 });
 stage.addEventListener("dragstart", (e) => e.preventDefault());
@@ -741,7 +797,7 @@ stage.addEventListener("pointermove", (e) => {
     wake();
     return;
   }
-  if (e.pointerType !== "mouse" || e.target.closest(".imap-place,.imap-zoom,.imap-info")) return;
+  if (flight || e.pointerType !== "mouse" || e.target.closest(".imap-place,.imap-zoom,.imap-info,.imap-district")) return;
   const r = stage.getBoundingClientRect();
   setHood(map.regionAt(v.wx(e.clientX - r.left), v.wy(e.clientY - r.top)) || null);
 });
@@ -757,7 +813,7 @@ stage.addEventListener("click", (e) => {
   if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
 }, true);
 stage.addEventListener("click", (e) => {
-  if (e.target.closest(".imap-place,.imap-zoom,.imap-info,.imap-town")) return;
+  if (e.target.closest(".imap-place,.imap-zoom,.imap-info,.imap-town,.imap-district")) return;
   show(null);
   const r = stage.getBoundingClientRect();
   const region = map.regionAt(v.wx(e.clientX - r.left), v.wy(e.clientY - r.top));
@@ -765,9 +821,14 @@ stage.addEventListener("click", (e) => {
   else if (e.pointerType !== "mouse") setHood(region || null);
 });
 stage.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { show(null); setHood(null); }
+  if (e.key === "Escape") {
+    if (selected && info.hidden) back.click();
+    else { show(null); setHood(null); }
+    return;
+  }
   const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
   if (!step) return;
+  stopFlight();
   e.preventDefault();
   v.x += (step[0] * 90) / v.k;
   v.y += (step[1] * 90) / v.k;
@@ -778,6 +839,7 @@ stage.addEventListener("keydown", (e) => {
 stage.querySelectorAll("[data-z]").forEach((b) => (b.onclick = () => {
   const next = clamp(level + +b.dataset.z, 0, 2);
   if (next === level) return;
+  stopFlight();
   level = next;
   show(null);
   setHood(null);
@@ -787,6 +849,7 @@ stage.querySelectorAll("[data-z]").forEach((b) => (b.onclick = () => {
   wake();
 }));
 function resize() {
+  stopFlight();
   v.measure();
   saved = [];
   const startView = startingView();
@@ -827,8 +890,8 @@ if (districts && picker.value) {
 $(".imap-zoom").hidden = false;
 const observer = new ResizeObserver(() => { clearTimeout(soon); soon = setTimeout(check, 120); });
 observer.observe(stage);
-dispose = () => { observer.disconnect(); clearTimeout(soon); picker.onchange = null; };
-currentView = () => ({center:[Math.round(v.x), Math.round(v.y)],zoom:levels[level],district:picker.value});
+dispose = () => { stopFlight(); observer.disconnect(); clearTimeout(soon); picker.onchange = null; };
+currentView = () => ({center:[Math.round(v.x), Math.round(v.y)],zoom:levels[level],district:picker.value,overview});
 map.relief.decode().then(wake, () => {});
 stage.classList.add("ready");
 }

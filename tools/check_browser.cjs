@@ -380,6 +380,8 @@ const start = async () => {
     await page.unroute("**/maps/syracuse-home.js");
     await go("schools.html#explore");
     await page.waitForSelector("#explore .imap-stage.ready");
+    await page.locator(".imap-stage").press("ArrowRight");
+    const beforeDistrict = await page.evaluate(() => window.syracuseMap.view());
     const overview = await page.locator(".imap-place").count();
     assert(overview > 0);
     await page.locator(".imap-town.district button", {hasText: "Jamesville-DeWitt"}).click();
@@ -387,7 +389,17 @@ const start = async () => {
     assert.equal(await page.locator(".imap-place.campus").count(), 5);
     assert(!await page.isVisible(".imap-town.eruv"));
     assert(!await page.isVisible(".imap-credit"));
-    await page.getByLabel("Choose a district").selectOption({label: "All districts"});
+    assert.equal(await text(".imap-district strong"), "Jamesville-DeWitt");
+    await page.getByRole("button", {name:"Back to all districts"}).click();
+    await page.waitForSelector(".imap-flight", {state:"detached"});
+    assert.deepEqual(await page.evaluate(() => window.syracuseMap.view()), beforeDistrict);
+    assert(!await page.isVisible(".imap-district"));
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.getByLabel("Choose a district").selectOption({label:"Liverpool"});
+    assert.equal(await page.locator(".imap-flight").count(),0);
+    await page.locator(".imap-stage").press("Escape");
+    assert(!await page.isVisible(".imap-district"));
+    await page.emulateMedia({reducedMotion:"no-preference"});
     assert.equal(await page.locator(".imap-place").count(), overview);
     assert.equal(await page.locator(".imap-place.campus").count(), 0);
     assert(await page.isVisible(".imap-town.eruv"));

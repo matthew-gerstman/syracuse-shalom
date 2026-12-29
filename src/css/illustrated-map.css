@@ -130,3 +130,28 @@
 .imap-stage.no-names .imap-place:not(.open) .name {display:none}
 .imap-stage:not(.no-names) .imap-place .name {display:block}
 .imap-stage[data-labels=hidden] .imap-place.open .name {display:none}
+
+.imap-stage canvas.imap-flight {
+  width:auto; height:auto; transform-origin:0 0; z-index:6; pointer-events:none;
+}
+.imap-district:not([hidden]) {
+  position:absolute; top:16px; left:16px; z-index:9;
+  display:flex; align-items:center; gap:12px; max-width:calc(100% - 32px);
+  padding:5px 16px 5px 5px; border-radius:14px;
+  background:#fffdf6; box-shadow:0 3px 14px #1c3a3530; cursor:default;
+}
+.imap-district strong { font:500 21px/1.1 Fraunces,Georgia,serif; letter-spacing:-.025em; }
+.imap-district button {
+  display:flex; gap:7px; align-items:center; white-space:nowrap;
+  min-height:44px; padding:0 13px; border-radius:10px;
+  font-weight:600; font-size:14px; background:var(--ink); color:var(--cream);
+}
+.imap-district button:hover {background:#285b4d}
+.imap-district button span {font-size:20px}
+.imap-stage {container-type:inline-size}
+@container (max-width:740px) {
+  .imap-district:not([hidden]) {top:10px;left:10px;gap:9px;max-width:calc(100% - 20px);padding-right:10px}
+  .imap-district strong {font-size:17px;overflow-wrap:anywhere}
+  .imap-district button {padding:0 9px;font-size:13px}
+  .imap-district:not([hidden]) ~ .imap-zoom {top:auto;bottom:18px;right:12px}
+}
