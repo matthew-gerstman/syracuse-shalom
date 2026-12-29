@@ -331,7 +331,7 @@ function mount(view) {
 function start(D, stage, previous) {
 const $ = s => stage.querySelector(s);
 const districts = config.boundaries === "districts" ? districtData : null;
-const showEruv = config.eruv;
+let showEruv = config.eruv;
 stage.dataset.labels = config.labels || "auto";
 stage.dataset.height = config.height || "regular";
 $(".imap-credit").hidden = !showEruv;
@@ -513,7 +513,7 @@ function layout() {
     for (const l of [...labels].sort((a,b) => priority(b)-priority(a))) {
       const b = l.box;
       b.x = b.ax; b.y = b.ay;
-      l.el.hidden = l.cls === "district" && (Boolean(selected) ||
+      l.el.hidden = l.cls === "eruv" ? !showEruv : l.cls === "district" && (Boolean(selected) ||
         fixed.some(q => Math.abs(q.x-b.x)<(q.w+b.w)/2 && Math.abs(q.y-b.y)<(q.h+b.h)/2));
       if (!l.el.hidden) fixed.push(b);
       b.hidden = l.el.hidden;
@@ -669,15 +669,25 @@ function selectDistrict(name) {
   show(null);
   setHood(null);
   for (const p of places) if (p.point) p.el.remove();
-  places = landmarks;
   selected = null;
   picker.value = name;
   config.district = name;
   const d = districts.find(q => q.name === name);
+  const schoolsOnly = Boolean(d) && config.selection === "schools-only";
+  places = schoolsOnly ? [] : landmarks;
+  for (const p of landmarks) {
+    if (schoolsOnly) p.el.remove();
+    else if (!p.el.parentNode) stage.append(p.el);
+  }
+  showEruv = config.eruv && !schoolsOnly;
+  $(".imap-credit").hidden = !showEruv;
+  panel.hidden = schoolsOnly || !options.childElementCount;
+  if (schoolsOnly) panel.open = false;
   if (d) {
     const region = map.regions.find(q => q.name === name);
     const bounds = [...region.box];
-    const schools = (config.layers.includes("school") && config.selection !== "highlight" ? d.schools : []).map(school => {
+    const showSchools = schoolsOnly || (config.layers.includes("school") && config.selection !== "highlight");
+    const schools = (showSchools ? d.schools : []).map(school => {
       const [x,y] = school.point;
       bounds[0] = Math.min(x,bounds[0]); bounds[1] = Math.min(y,bounds[1]);
       bounds[2] = Math.max(x,bounds[2]); bounds[3] = Math.max(y,bounds[3]);
@@ -690,7 +700,7 @@ function selectDistrict(name) {
       bindPlace(p);
       return p;
     });
-    places = [...landmarks, ...schools];
+    places = [...places, ...schools];
     selected = {region, bounds};
   }
   resize();

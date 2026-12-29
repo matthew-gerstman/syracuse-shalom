@@ -92,7 +92,7 @@
       delete config.selection;
     } else if (event.target.name === "layers" && event.target.value === "school") {
       config.selection = event.target.checked ? "schools" : "highlight";
-    } else if (config.selection === "schools" && !config.layers.includes("school")) {
+    } else if (config.selection !== "highlight" && !config.layers.includes("school")) {
       config.layers.push("school");
     }
     refresh();

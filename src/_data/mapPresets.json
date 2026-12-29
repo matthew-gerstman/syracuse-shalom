@@ -58,11 +58,18 @@
     "title": "Schools",
     "boundaries": "districts",
     "layers": [
+      "synagogues",
       "education",
       "jewish",
-      "school"
+      "grocery",
+      "school",
+      "nature",
+      "weekend"
     ],
-    "center": "syracuse",
+    "center": [
+      2936,
+      -1382
+    ],
     "zoom": "medium",
     "eruv": true,
     "controls": true,
@@ -70,12 +77,19 @@
       "hillel"
     ],
     "filters": [
-      "school",
+      "synagogues",
       "education",
       "jewish",
-      "synagogues",
-      "grocery"
-    ]
+      "grocery",
+      "school"
+    ],
+    "labels": "auto",
+    "height": "regular",
+    "selection": "schools-only",
+    "changeBoundaries": false,
+    "toggleEruv": true,
+    "iconSize": 1,
+    "include": []
   },
   "neighborhoods": {
     "title": "Neighborhoods",
