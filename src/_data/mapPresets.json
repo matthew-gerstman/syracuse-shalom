@@ -6,7 +6,6 @@
       "synagogues",
       "education",
       "jewish",
-      "food",
       "grocery"
     ],
     "center": "jcc",
@@ -22,7 +21,6 @@
       "synagogues",
       "education",
       "jewish",
-      "food",
       "grocery"
     ],
     "center": "eruv",
@@ -60,7 +58,6 @@
       "synagogues",
       "education",
       "jewish",
-      "food",
       "grocery",
       "school",
       "health"
@@ -76,8 +73,7 @@
     "layers": [
       "nature",
       "weekend",
-      "retro",
-      "dinner"
+      "retro"
     ],
     "center": "downtown",
     "zoom": "wide",
@@ -86,7 +82,6 @@
     "filters": [
       "nature",
       "weekend",
-      "dinner",
       "retro",
       "transit"
     ]
@@ -103,7 +98,6 @@
     "controls": true,
     "filters": [
       "retro",
-      "dinner",
       "weekend"
     ],
     "toggleEruv": false
@@ -115,14 +109,12 @@
       "synagogues",
       "education",
       "jewish",
-      "food",
       "grocery",
       "school",
       "health",
       "nature",
       "weekend",
       "retro",
-      "dinner",
       "transit"
     ],
     "center": "syracuse",
@@ -138,14 +130,12 @@
       "synagogues",
       "education",
       "jewish",
-      "food",
       "grocery",
       "school",
       "health",
       "nature",
       "weekend",
       "retro",
-      "dinner",
       "transit"
     ],
     "center": "east",

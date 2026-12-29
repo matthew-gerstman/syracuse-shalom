@@ -2,8 +2,7 @@
 const { places } = require("./atlas.js");
 
 const names = {
-  airport: "SYR Airport", station: "Amtrak & buses", oaks: "The Oaks", carvel: "Carvel",
-  voltage: "Voltage", comics: "Play the Game", books: "Books End",
+  airport: "SYR Airport", station: "Amtrak & buses",
   jcc: "JCC", shds: "Hebrew Day School", early: "JCC preschool", concord: "Temple Concord",
   adath: "Adath Yeshurun", cbscs: "Beth Sholom", shaarei: "Sha’arei Torah", chabad: "Chabad House",
   hillel: "Hillel", wegmans: "Wegmans", trader: "Trader Joe’s", price: "Price Chopper",
@@ -32,9 +31,9 @@ const shops = [
 
 const layers = {
   synagogues: "Synagogues & Chabad", education: "Jewish education", jewish: "JCC & Hillel",
-  food: "Kosher dining", grocery: "Groceries", school: "Public schools",
+  grocery: "Groceries", school: "Public schools",
   health: "Hospitals", nature: "Parks & trails", weekend: "Attractions",
-  retro: "Retro shops & books", dinner: "Restaurants & bars", transit: "Travel",
+  retro: "Retro shops & books", transit: "Travel",
 };
 function category({id, layer}) {
   if (layer === "jewish" && !["jcc","hillel"].includes(id)) return "synagogues";

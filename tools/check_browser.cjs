@@ -331,8 +331,18 @@ const start = async () => {
     }
     await go("index.html#explore");
     await page.waitForSelector(".imap-stage.ready");
-    const drawn = require("../src/_data/homeMap.js").places;
+    const { places: drawn, layers, centers } = require("../src/_data/homeMap.js");
+    const placeIds = new Set(drawn.map(p => p.id));
+    const centerIds = new Set([...placeIds, ...Object.keys(centers), ...require("../src/_data/atlas.js").areas.map(a => a.id)]);
+    assert.deepEqual(new Set(drawn.map(p => p.layer)), new Set(Object.keys(layers)));
     const presets = require("../src/_data/mapPresets.json");
+    for (const preset of Object.values(presets)) {
+      for (const layer of [...preset.layers, ...preset.filters || []]) assert.ok(layers[layer], `Unknown map layer: ${layer}`);
+      for (const id of [...preset.include || [], ...preset.exclude || []]) assert.ok(placeIds.has(id), `Unknown place: ${id}`);
+      for (const center of [preset.center, preset.mobileCenter]) {
+        if (typeof center === "string") assert.ok(centerIds.has(center), `Unknown center: ${center}`);
+      }
+    }
     const countFor = key => drawn.filter(p => presets[key].layers.includes(p.layer)).length;
     assert.equal(await page.locator(".imap-place").count(), countFor("index"));
     assert.equal(await page.locator(".imap-place svg").count(), countFor("index"));

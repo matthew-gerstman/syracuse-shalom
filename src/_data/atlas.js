@@ -1,13 +1,11 @@
 // Locations are for orientation. Pass the street address, not the pin, to directions.
 const layers = {
   jewish: "Jewish life",
-  food: "Kosher dining",
   grocery: "Groceries",
   school: "Schools",
   health: "Hospitals",
   retro: "Nostalgia",
   weekend: "Days out",
-  dinner: "Food & drink",
   transit: "Travel",
 };
 const places = [];
@@ -115,36 +113,6 @@ add(
   "The Winnick Hillel Center welcomes visitors by appointment.",
   "https://www.syracusehillel.org/contact",
   "campus university",
-);
-add(
-  "food",
-  "bistro",
-  "Gerber Bistro",
-  43.03858,
-  -76.0758,
-  "4101 E. Genesee Street, DeWitt",
-  "Kosher restaurant in the wellness pavilion at Menorah Park.",
-  "https://menorahparkofcny.com/visit-the-bistro/",
-);
-add(
-  "food",
-  "oaks",
-  "The Oaks at Menorah Park",
-  43.03908,
-  -76.07721,
-  "18 Arbor Lane, DeWitt",
-  "The dining room takes reservations from the public. Call 315-449-3309 ahead.",
-  dining,
-);
-add(
-  "food",
-  "carvel",
-  "Carvel in DeWitt",
-  43.03554,
-  -76.06962,
-  "4322 E. Genesee Street, DeWitt",
-  "The local Va’ad supervises this particular ice cream shop.",
-  dining,
 );
 add(
   "grocery",
@@ -260,16 +228,6 @@ add(
 );
 add(
   "retro",
-  "voltage",
-  "Voltage Video Games",
-  43.04652,
-  -76.15072,
-  "437 S. Warren Street, Syracuse",
-  "Retro consoles, game cartridges and repairs downtown.",
-  "https://voltagevideogames.com/",
-);
-add(
-  "retro",
   "sound",
   "The Sound Garden",
   43.04757,
@@ -277,26 +235,6 @@ add(
   "310 W. Jefferson Street, Syracuse",
   "Vinyl, CDs and movies across from the MOST.",
   "https://www.sgrecordshop.com/",
-);
-add(
-  "retro",
-  "comics",
-  "Play the Game, Read the Story",
-  43.0695,
-  -76.171,
-  "Destiny USA, Syracuse",
-  "Comics, tabletop games and trading cards.",
-  "https://www.playthegamereadthestory.com/",
-);
-add(
-  "retro",
-  "books",
-  "Books End",
-  43.06861,
-  -76.11253,
-  "2443 James Street, Syracuse",
-  "Used books in Eastwood, including science fiction.",
-  "https://www.thebooksend.com/",
 );
 add(
   "weekend",
@@ -418,28 +356,6 @@ add(
   "Touring musicals and concerts downtown.",
   "https://landmarktheatre.org/",
 );
-add(
-  "dinner",
-  "pasta",
-  "Pastabilities",
-  43.04832,
-  -76.15531,
-  "311 S. Franklin Street, Syracuse",
-  "Stretch bread and spicy hot tomato oil in Armory Square.",
-  "https://www.pastabilities.com/",
-  "restaurants",
-);
-add(
-  "dinner",
-  "mizpah",
-  "The Mizpah",
-  43.04782,
-  -76.14936,
-  "350 Montgomery Street, Syracuse",
-  "Wine under the stained glass of a former church.",
-  "https://www.tldrsyracuse.com/p/the-mizpah-wine-bar-syracuse-opens",
-  "bars",
-);
 add("transit", "airport", "Syracuse Hancock International Airport", 43.11118, -76.10632,
   "1000 Col. Eileen Collins Blvd, Syracuse", "Nonstop flights from Syracuse.", "getting-here.html");
 add("transit", "station", "Regional Transportation Center", 43.0767, -76.1691,
@@ -459,6 +375,6 @@ const areas = [
 ].map(([id, name, lat, lng, type]) => ({ id, name, lat, lng, type }));
 const homePlaces = places.filter(
   (p) =>
-    ["jewish", "food"].includes(p.layer) || ["shds", "early"].includes(p.id),
+    p.layer === "jewish" || ["shds", "early"].includes(p.id),
 );
 module.exports = { layers, places, areas, homePlaces };
