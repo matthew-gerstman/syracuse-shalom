@@ -246,10 +246,10 @@ const start = async () => {
     );
     {
       await go("schools.html");
-      assert.equal(await text("#schools h2"), "Syracuse Hebrew Day School");
+      assert.equal(await text("#schools h2"), "Hebrew Day School");
       assert.equal(
-        await page.locator("#schools .link").first().getAttribute("href"),
-        "jewish-education.html",
+        await page.locator("#schools p a").getAttribute("href"),
+        require("../src/_data/schools.js").daySchool.tuition,
       );
       const rows = page.locator("#districts tbody tr");
       assert.equal(await rows.count(), 9);
@@ -380,7 +380,7 @@ const start = async () => {
     await page.unroute("**/maps/syracuse-home.js");
     await go("schools.html#explore");
     await page.waitForSelector("#explore .imap-stage.ready");
-    assert(await page.isVisible("main > #districts:first-child + #explore .imap-stage"));
+    assert(await page.isVisible("main > #districts:first-child + #schools + #preschool + #explore .imap-stage"));
     assert(!await page.isVisible("#explore .map-toolbar"));
     assert.equal(await page.locator("#explore .imap-title").count(), 0);
     await page.locator(".imap-stage").press("ArrowRight");

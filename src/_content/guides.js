@@ -81,7 +81,6 @@ guide(
     {
       "F-M middle schools": "fayetteville-manlius.html#middle",
       "J-D Middle School": "jamesville-dewitt.html#middle",
-      "Seventh-grade contacts": "schools.html#seventh",
     },
   ],
   [
