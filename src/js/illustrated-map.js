@@ -295,7 +295,7 @@ function render(settings) {
     boundary.onchange = () => {
       config.boundaries = boundary.value;
       config.district = picker.value = "";
-      picker.hidden = config.boundaries !== "districts";
+      picker.hidden = config.boundaries !== "districts" || config.districtPicker === false;
       mount();
     };
     options.append(boundary);
@@ -317,9 +317,9 @@ function render(settings) {
   }
   panel.hidden = !options.childElementCount;
   panel.open = false;
-  picker.hidden = config.boundaries !== "districts";
+  picker.hidden = config.boundaries !== "districts" || config.districtPicker === false;
   toolbar.hidden = panel.hidden && picker.hidden;
-  picker.value = picker.hidden ? "" : config.district || "";
+  picker.value = config.boundaries === "districts" ? config.district || "" : "";
   mount();
 }
 function mount(view) {

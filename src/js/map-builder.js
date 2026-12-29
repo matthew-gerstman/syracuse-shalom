@@ -56,6 +56,7 @@
     const values = {mobileZoom:"",district:"",selection:"schools",height:"regular",labels:"auto",iconSize:1,...config};
     for (const key of ["zoom","mobileZoom","district","selection","height","labels","iconSize","boundaries"]) fields[key].value = values[key];
     for (const key of ["eruv","controls","changeBoundaries"]) fields[key].checked = Boolean(config[key]);
+    fields.districtPicker.checked = config.districtPicker !== false;
     fields.toggleEruv.checked = config.toggleEruv !== false;
     for (const key of ["layers","filters"]) {
       for (const input of fields[key]) input.checked = !config[key] || config[key].includes(input.value);
@@ -83,7 +84,7 @@
       if (fields[key].value) config[key] = fields[key].value;
       else delete config[key];
     }
-    for (const key of ["eruv","controls","changeBoundaries","toggleEruv"]) config[key] = fields[key].checked;
+    for (const key of ["eruv","controls","changeBoundaries","toggleEruv","districtPicker"]) config[key] = fields[key].checked;
     config.iconSize = Number(fields.iconSize.value);
     for (const key of ["layers","filters"]) config[key] = [...fields[key]].filter(i=>i.checked).map(i=>i.value);
     for (const key of ["include","exclude"]) config[key] = [...overrides].filter(([,el])=>el.value===key).map(([id])=>id);

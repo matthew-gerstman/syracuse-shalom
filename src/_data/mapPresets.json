@@ -72,7 +72,7 @@
     ],
     "zoom": "medium",
     "eruv": true,
-    "controls": true,
+    "controls": false,
     "exclude": [
       "hillel"
     ],
@@ -89,7 +89,8 @@
     "changeBoundaries": false,
     "toggleEruv": true,
     "iconSize": 1,
-    "include": []
+    "include": [],
+    "districtPicker": false
   },
   "neighborhoods": {
     "title": "Neighborhoods",

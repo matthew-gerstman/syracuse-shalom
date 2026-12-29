@@ -380,6 +380,9 @@ const start = async () => {
     await page.unroute("**/maps/syracuse-home.js");
     await go("schools.html#explore");
     await page.waitForSelector("#explore .imap-stage.ready");
+    assert(await page.isVisible("main > #explore:first-child + #districts table"));
+    assert(!await page.isVisible("#explore .map-toolbar"));
+    assert.equal(await page.locator("#explore .imap-title").count(), 0);
     await page.locator(".imap-stage").press("ArrowRight");
     const beforeDistrict = await page.evaluate(() => window.syracuseMap.view());
     const overview = await page.locator(".imap-place").count();
@@ -397,7 +400,8 @@ const start = async () => {
     assert.deepEqual(await page.evaluate(() => window.syracuseMap.view()), beforeDistrict);
     assert(!await page.isVisible(".imap-district"));
     await page.emulateMedia({reducedMotion:"reduce"});
-    await page.getByLabel("Choose a district").selectOption({label:"Liverpool"});
+    await page.locator(".imap-town.district button", {hasText:"Jamesville-DeWitt"}).click();
+    assert(await page.isVisible(".imap-district"));
     assert.equal(await page.locator(".imap-flight").count(),0);
     await page.locator(".imap-stage").press("Escape");
     assert(!await page.isVisible(".imap-district"));

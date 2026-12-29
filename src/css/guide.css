@@ -570,6 +570,16 @@ header#top {
   }
 }
 
+.band.district-gallery { padding-top: 0; }
+.district-gallery h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .district-gallery {
   border-bottom: 1px solid var(--rule);
 }
