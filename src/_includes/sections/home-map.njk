@@ -3,7 +3,10 @@
 {% set hasDistricts = builder or preset.boundaries=='districts' or preset.changeBoundaries or id=='map' %}
 <div class="imap" id="explore" data-preset="{{ id }}">
   {% if mapHeading %}
-  <div class="imap-title"><h2>{{ mapHeading }}</h2></div>
+  <div class="imap-title">
+    <h2>{{ mapHeading }}</h2>
+    {% if mapIntro %}<p>{{ mapIntro }}</p>{% endif %}
+  </div>
   {% endif %}
   <div class="map-toolbar" hidden>
     <select aria-label="Choose a district" hidden>

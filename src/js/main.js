@@ -312,6 +312,13 @@ if (contact) {
 }
 
 for (const table of all(".district-scroll table")) {
+  const scroll = table.parentElement;
+  function updateFade() {
+    const remaining = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight;
+    scroll.style.setProperty("--fade", Math.min(36, Math.max(0, remaining)) + "px");
+  }
+  scroll.addEventListener("scroll", updateFade, { passive: true });
+  new ResizeObserver(updateFade).observe(scroll);
   const body = table.tBodies[0];
   const rows = [...body.rows];
   const headers = [...table.tHead.rows[0].cells];

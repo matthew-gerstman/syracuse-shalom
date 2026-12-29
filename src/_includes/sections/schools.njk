@@ -1,6 +1,11 @@
 <section class="band district-gallery" id="districts">
-  <h1>Public Schools</h1>
-  <p>Syracuse has excellent public schools. Fayetteville-Manlius and Jamesville-DeWitt are both highly rated and near the JCC. Bus service to the JCC’s after-school program is available from both districts.</p>
+  <div class="school-lead">
+    <div>
+      <h1>Public <em>Schools</em></h1>
+      <p>Syracuse has excellent public schools. Fayetteville-Manlius and Jamesville-DeWitt are both highly rated and near the JCC. Bus service to the JCC’s after-school program is available from both districts.</p>
+    </div>
+    {{ picture('school-walk', 'half', true) }}
+  </div>
   <div class="district-scroll" tabindex="0" role="region" aria-label="School district comparison">
   <table aria-label="Public school districts in the Syracuse area">
     <thead>
@@ -25,12 +30,18 @@
   </table>
   </div>
 </section>
-<section class="band school-summary" id="schools">
-  <h2>Hebrew Day School</h2>
+<div class="band school-options">
+<section id="schools">
+  <figure class="school-print">{{ picture('classroom','half') }}</figure>
+  <h2>Hebrew <em>Day School</em></h2>
   <p>If you want a more religious education, the Hebrew Day School serves grades K–6 and is in the JCC building. For 2026–27, tuition is $14,750 for the first child and $13,750 for each additional child. You can find more information on <a href="{{ schools.daySchool.tuition }}">their website</a>.</p>
 </section>
-<section class="band school-summary" id="preschool">
-  <h2>Preschool</h2>
-  <p>The JCC offers preschool and daycare for children as young as 6 weeks old.</p>
+<section id="preschool">
+  <figure class="school-print">{{ picture('childhood','half') }}</figure>
+  <h2><em>Preschool</em></h2>
+  <p>The JCC offers <a href="https://jccsyr.org/children-and-teens/early-childhood/">preschool and daycare</a> for children as young as 6 weeks old.</p>
 </section>
+</div>
+{% set mapHeading = 'Where are the schools?' %}
+{% set mapIntro = 'Select a district to see its schools alongside the local Jewish community.' %}
 {% include "sections/home-map.njk" %}

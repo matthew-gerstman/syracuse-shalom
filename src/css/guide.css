@@ -175,6 +175,7 @@ header#top {
 }
 /* The portrait and smaller navigation prints share the same paper and shadow. */
 .family-print,
+.school-print,
 .snapshot {
   background: var(--field);
   border-radius: 2px;
@@ -571,17 +572,51 @@ header#top {
 }
 
 .band.district-gallery,
-.band.school-summary { padding-block: clamp(24px, 4vw, 56px); }
-.school-summary + .school-summary { padding-top: 0; }
-.school-summary p,
-.district-gallery > p { max-width: 66ch; }
-.school-summary a { text-decoration: underline; }
-.district-gallery {
-  border-bottom: 1px solid var(--rule);
+.band.school-options { padding-block: clamp(28px, 4vw, 66px); }
+.school-lead, .school-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 92px);
+}
+.school-lead { align-items: center; }
+.school-lead picture { display: block; }
+.school-lead h1 { text-shadow: none; }
+.school-lead img {
+  width: 100%;
+  height: clamp(224px, 21vw, 380px);
+  object-fit: cover;
+  object-position: center 76%;
+  border-radius: 4px;
+}
+.school-lead em, .school-options em { color: var(--copper); }
+.school-options h2, .imap[data-preset="schools"] h2 {
+  font-size: clamp(34px, 3.5vw, 66px);
+  line-height: 1.08;
+}
+.school-options p, .school-lead p, .imap-title p { margin: .9em 0 0; }
+.school-options a { color: var(--copper); text-decoration: underline; text-underline-offset: .2em; }
+.school-print {
+  padding: clamp(7px, .8vw, 14px);
+  margin: 0 1% clamp(24px, 2.4vw, 46px);
+  transform: rotate(-1.3deg);
+}
+#preschool .school-print { transform: rotate(1.3deg); }
+#preschool .school-print img { object-position: center 85%; }
+.school-print img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.district-gallery, .school-options { border-bottom: 1px solid var(--rule); }
+.imap[data-preset="schools"] .imap-title { margin-block: clamp(28px, 3vw, 54px); }
+@media (max-width: 760px) {
+  .school-lead, .school-options { grid-template-columns: 1fr; }
+  .school-lead { gap: 20px; }
+  .school-lead img { height: clamp(168px, 49vw, 260px); }
+  .school-print img { aspect-ratio: 1.8; }
+  .school-lead { padding-inline: calc(var(--gutter) - 3vw); }
 }
 .district-scroll {
   --name-width: clamp(230px, 31vw, 560px);
   overflow: auto;
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--fade, 0px)), transparent);
+  font-variant-numeric: tabular-nums;
   --logo-size: clamp(36px, 3.6vw, 60px);
   --row-padding: 12px;
   --row-height: calc(max(48px, var(--logo-size) + 2 * var(--row-padding)) + 1px);
@@ -626,8 +661,8 @@ header#top {
   min-height: 48px;
 }
 .district-scroll button span {
-  display: inline-block;
-  width: 1em;
+  position: absolute;
+  margin-left: .2em;
 }
 .district-scroll [aria-sort="ascending"] span::before { content: "↑"; }
 .district-scroll [aria-sort="descending"] span::before { content: "↓"; }
@@ -648,19 +683,32 @@ header#top {
 }
 .district-gallery td a {
   justify-content: center;
-  gap: .25em;
+  position: relative;
   font-size: clamp(17px, 1.38vw, 26px);
 }
 .district-gallery a:is(:hover, :focus-visible) {
   text-decoration: underline;
   text-underline-offset: .22em;
 }
+.district-gallery td:nth-child(2) a { color: var(--copper); font-weight: 700; }
+.district-scroll tbody tr:is(:hover, :focus-within) > * {
+  background: color-mix(in srgb, var(--copper) 8%, var(--paper));
+}
 .district-gallery .arrow {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  transition: opacity .18s ease;
   width: .7em;
   height: .7em;
   color: var(--copper);
 }
+.district-gallery a:focus-visible .arrow { opacity: 1; }
+@media (hover: hover) {
+  .district-gallery a:hover .arrow { opacity: 1; }
+}
 .district-logo {
+  flex: none;
   width: var(--logo-size);
   height: auto;
   aspect-ratio: 1;
@@ -678,6 +726,7 @@ header#top {
   }
   .district-scroll th:first-child { box-shadow: 1px 0 var(--rule); }
   .district-scroll thead th { font-size: 13px; }
+  .district-scroll thead th:not(:first-child) { padding-inline: 16px; }
   .district-gallery tbody th a {
     font-size: clamp(12px, 3.5vw, 16px);
     gap: .36em;
