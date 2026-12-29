@@ -6,13 +6,39 @@
       "synagogues",
       "education",
       "jewish",
-      "grocery"
+      "grocery",
+      "nature",
+      "weekend",
+      "retro",
+      "transit"
     ],
-    "center": "jcc",
-    "zoom": "medium",
+    "center": [
+      707,
+      1081
+    ],
+    "zoom": "wide",
     "eruv": true,
     "controls": false,
-    "mobileCenter": "eruv"
+    "mobileCenter": "eruv",
+    "labels": "auto",
+    "height": "regular",
+    "changeBoundaries": false,
+    "toggleEruv": true,
+    "iconSize": 1,
+    "filters": [
+      "synagogues",
+      "education",
+      "jewish",
+      "grocery",
+      "school",
+      "health",
+      "nature",
+      "weekend",
+      "retro",
+      "transit"
+    ],
+    "include": [],
+    "exclude": []
   },
   "community": {
     "title": "Jewish life",
