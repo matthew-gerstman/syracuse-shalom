@@ -9,7 +9,7 @@ permalink: "{{ item.id }}.html"
 
 {% from 'macros.njk' import arrow, picture, propertyPhoto, cards, more with context -%}
 {% set id = item.id %}{% set title = item.title+' · '+site.name %}{% set canonical = site.origin+'/'+id+'.html' %}
-{% set primary = id in ['index','community','things-to-do','neighborhoods','schools','map'] %}
+{% set primary = id in ['index','community','things-to-do','neighborhoods','schools','map','school-map'] %}
 {% set mapped = primary or id=='retro' %}
 {% set photoKey = item.photo|localPhoto if item.property else item.photo %}
 {% set preview = images[photoKey or 'round-lake'].standard|fallback %}
@@ -72,7 +72,12 @@ permalink: "{{ item.id }}.html"
     <script defer src="js/main.js"></script>
     {% if mapped %}
       <link rel="stylesheet" href="css/illustrated-map.css">
-      <script defer src="js/illustrated-drawings.js"></script>
+      {% if id=='school-map' %}
+        <link rel="stylesheet" href="css/school-map.css">
+        <script defer src="js/school-map.js"></script>
+      {% else %}
+        <script defer src="js/illustrated-drawings.js"></script>
+      {% endif %}
       <script defer src="js/illustrated-map.js"></script>
     {% endif %}
     {% if item.kind=="flights" %}

@@ -3,7 +3,7 @@
 // line back to the exact spot when the drawing has to step aside.
 (() => {
 const stage = document.querySelector(".imap-stage");
-if (!stage || !window.mapDrawing) return;
+if (!stage || (!window.mapDrawing && !window.schoolExplorer)) return;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const $ = (s, el = stage) => el.querySelector(s);
@@ -255,6 +255,7 @@ const TOWNS = [
   ["Fayetteville", 43.0322, -75.9955], ["Manlius", 42.9965, -75.972], ["Jamesville", 42.988, -76.0725],
 ];
 function start(D) {
+if (window.schoolExplorer) return window.schoolExplorer({stage, D, camera, loadMap, paintGround, clamp});
 const section = stage.closest(".imap");
 const listed = JSON.parse(section.querySelector("[data-places]").textContent);
 const areas = JSON.parse(section.querySelector("[data-areas]").textContent);

@@ -1,0 +1,28 @@
+<section class="school-explorer">
+  <div class="school-tools">
+    <h1>School <em>districts</em></h1>
+    <select aria-label="Choose a district">
+      <option value="">All districts</option>
+      {% for d in schoolMap %}<option value="{{ d.name }}">{{ d.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="school-layout">
+    <div class="imap-stage" tabindex="0" role="region" aria-label="School district map. Select a district or use arrow keys to pan.">
+      <canvas></canvas>
+      <div class="school-labels"></div>
+      <div class="imap-zoom">
+        <button type="button" aria-label="Zoom in" data-z="1">+</button>
+        <button type="button" aria-label="Zoom out" data-z="-1">−</button>
+        <button type="button" aria-label="Show all districts" data-z="0">⌂</button>
+      </div>
+      <div class="imap-fallback">The map could not load. <a href="schools.html">See schools</a></div>
+    </div>
+    <aside class="school-list" hidden>
+      <button class="all-districts">← All districts</button>
+      <h2 aria-live="polite"></h2>
+      <div class="campuses"></div>
+    </aside>
+  </div>
+  <p class="school-note">Select a district to see its public schools. Boundaries from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">2025 Census TIGER/Line files</a>. School locations from <a href="https://nces.ed.gov/programs/edge/Geographic/SchoolLocations">NCES, 2024–25</a>.</p>
+  <script type="application/json" data-districts>{{ schoolMap | jsonAttr | safe }}</script>
+</section>

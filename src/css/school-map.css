@@ -1,0 +1,60 @@
+.school-tools, .school-note {
+  width: var(--wrap);
+  margin: 0 auto;
+}
+.school-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 24px;
+  flex-wrap: wrap;
+}
+.school-tools h1 { font-size: clamp(34px,4vw,68px); }
+.school-tools select {
+  width:auto;
+  padding: 12px 20px;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--field-edge);
+  border-radius: 24px;
+  font: 600 16px "DM Sans", sans-serif;
+}
+.school-layout { display:flex; background:var(--field); --height:clamp(460px,70svh,920px); }
+.school-layout .imap-stage { flex:1; height:var(--height); }
+.school-list { width:clamp(285px,27vw,410px); height:var(--height); overflow:auto; padding:20px; }
+.school-list h2 { font-size:28px; margin:14px 0 20px; }
+.all-districts { color:var(--copper); font-weight:600; }
+.school-note { font-size:14px; padding-block:18px 32px; }
+.school-note a { text-decoration:underline; }
+.school-labels button { position:absolute; transform:translate(-50%,-50%); }
+.school-labels .district-name {
+  font:500 clamp(14px,1.38vw,23px)/1.02 Fraunces,serif;
+  text-shadow:0 0 4px #fff9e7,0 0 6px #fff9e7,0 0 8px #fff9e7;
+  max-width:7em; white-space:pre-line;
+  width:max-content;
+  padding:5px;
+}
+.school-labels .district-name:hover { color:var(--rust); text-decoration:underline; }
+.campuses button {
+  display:grid; grid-template-columns:30px 1fr; gap:0 12px;
+  text-align:left; padding:13px 5px; width:100%; border-top:1px solid var(--rule);
+  font-size:15px; line-height:1.3; font-weight:600;
+}
+.campuses small { grid-column:2; font-size:13px; font-weight:400; margin-top:4px; }
+.campuses b,.school-labels .campus-pin {
+  display:grid; place-items:center; border-radius:50%; color:#fffaf0; background:#123b31;
+  width:30px; height:30px; font:600 14px "DM Sans",sans-serif;
+}
+.school-labels .campus-pin { border:2px solid #fffaf0; box-shadow:0 2px 5px #123b3140; }
+.campuses [aria-pressed=true] { background:var(--faint); }
+.campuses [aria-pressed=true] b,.school-labels .campus-pin:is(:hover,[aria-pressed=true]) {background:#a5401b; z-index:3;}
+@media(max-width:760px) {
+  .school-tools {padding-block:16px;}
+  .school-tools select {width:100%;}
+  .school-layout {display:block; --height:55svh;}
+  .school-layout .imap-stage {min-height:310px;}
+  .school-list {width:100%; height:auto;}
+  .school-labels .district-name {font-size:13px;}
+}
+.school-labels [hidden] { display:none; }
