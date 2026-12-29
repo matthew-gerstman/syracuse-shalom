@@ -60,3 +60,37 @@
 .drawing .halo * { fill: #fffaf0 !important; stroke: #fffaf0 !important; stroke-width: 8 !important; }
 .drawing .halo text { display: none; }
 .drawing .halo .k, .drawing .halo .branch *, .drawing .halo .frame * { fill: none !important; }
+
+.school-tools, .school-note {
+  width: var(--wrap);
+  margin: 0 auto;
+}
+.school-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 24px;
+  flex-wrap: wrap;
+}
+.school-tools h1 { font-size: clamp(34px,4vw,68px); }
+.school-tools select {
+  width:auto;
+  padding: 12px 20px;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--field-edge);
+  border-radius: 24px;
+  font: 600 16px "DM Sans", sans-serif;
+}
+.school-note { font-size:14px; padding-block:18px 32px; }
+.school-note a { text-decoration:underline; }
+
+.imap-stage .imap-town.district { pointer-events:auto; }
+.imap-town.district button { text-shadow:inherit; }
+.imap-town.district button:is(:hover,:focus-visible), .imap-town.district.active { color:var(--rust); }
+.imap-place.campus .art { filter:drop-shadow(0 0 4px #ffca55); }
+@media(max-width:760px) {
+  .school-tools {padding-block:16px;}
+  .school-tools select {width:100%;}
+}

@@ -27,6 +27,8 @@ The agent profile and contact buttons are currently off. To restore them, set `s
 
 The homepage, area guides and full map share an illustrated map that visitors can drag and zoom. Its places are listed in `src/_data/homeMap.js`, which takes details from `src/_data/atlas.js` and adds shops of its own. Each place needs a drawing with the same ID in `src/js/illustrated-drawings.js`. `src/js/illustrated-map.js` draws the map, arranges the drawings and sets the first view (`HOME`). The streets, borders, parks, eruv and hill shading in `src/public/maps/syracuse-home.js` and `syracuse-relief.webp` come from `python3 tools/build_home_map.py`, which needs pyshp 3, shapely 2.1, numpy and Pillow and downloads public source data. The eruv is an approximation. Compare it with [Sha’arei Torah’s map](https://www.stocsyracuse.org/eruv) whenever the route changes.
 
+The school district preview at `school-map.html` uses this same template and renderer. It replaces the neighborhood boundaries with district boundaries and adds the selected district’s schools. Rebuild `src/_data/schoolMap.json` with `python3 tools/build_school_map.py` (pyshp and shapely).
+
 ## Nonstop flights
 
 Update the airline names and seasonal flags in `src/_data/flights.json` after checking [SYR’s destination directory](https://syrairport.org/destinations/). Group nearby airports by city. The first airport sets the marker and each airport gets its own schedule link. Keep the four regions in order because their map views are set in `src/js/flights.js`.

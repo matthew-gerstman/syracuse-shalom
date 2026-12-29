@@ -362,19 +362,22 @@ const start = async () => {
     assert(await page.isVisible(".imap-fallback a"));
     await page.unroute("**/maps/syracuse-home.js");
     await go("school-map.html");
-    await page.waitForSelector(".school-layout .imap-stage.ready");
+    await page.waitForSelector("#explore .imap-stage.ready");
     const picker = page.locator(".school-tools select");
     const districts = require("../src/_data/schoolMap.json");
     for (const district of districts) {
       await picker.selectOption({label: district.name});
-      assert.equal(await page.locator(".campus-pin").count(), district.schools.length);
-      assert.equal(await page.locator(".campuses button").count(), district.schools.length);
+      assert.equal(await page.locator(".imap-place.campus svg").count(), district.schools.length);
+      assert.equal(await page.locator(".imap-place:not(.campus)").count(), drawn.length - 3);
     }
     await picker.selectOption({label: "Jamesville-DeWitt"});
-    await page.locator(".campuses button").first().click();
-    assert.equal(await page.locator(".campus-pin[aria-pressed=true]").getAttribute("aria-label"), "Jamesville Elementary School");
-    await page.locator(".all-districts").click();
-    assert.equal(await page.locator(".campus-pin").count(), 0);
+    await page.locator(".imap-place.campus").first().click();
+    await page.waitForSelector(".imap-info.kept");
+    assert.match(await text(".imap-info"), /Jamesville Elementary School/);
+    await picker.selectOption({label: "All districts"});
+    assert.equal(await page.locator(".imap-place.campus").count(), 0);
+    await page.locator(".imap-town.district button", {hasText: "Jamesville-DeWitt"}).click();
+    assert.equal(await page.locator(".imap-place.campus").count(), 5);
     await go("neighborhoods.html#explore");
     await page.waitForSelector(".imap-stage.ready");
     assert.equal(await page.locator(".imap-place").count(), drawn.length);

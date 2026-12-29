@@ -16,6 +16,9 @@
       <a class="link" href="community.html#kosher">Find kosher food {{ arrow() }}</a>
     </div>
   </div>
+  {% if districtMode %}
+    <script type="application/json" data-districts>{{ schoolMap | jsonAttr | safe }}</script>
+  {% endif %}
   <script type="application/json" data-areas>{{ atlas.areas | jsonAttr | safe }}</script>
   <script type="application/json" data-places>{{ homeMap.places | jsonAttr | safe }}</script>
 </div>

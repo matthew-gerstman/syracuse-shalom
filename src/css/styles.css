@@ -1056,28 +1056,6 @@ input[type="checkbox"] {
   margin: 1.2em 0;
   max-width: 68ch;
 }
-.map-shell {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 3.7vw;
-  margin-top: 2.2em;
-}
-.map {
-  background: var(--faint);
-  min-height: 440px;
-  isolation: isolate;
-  z-index: 0;
-}
-.map img {
-  display: inline;
-  object-fit: fill;
-}
-.map-info .choices {
-  margin-top: 0;
-}
-.map-info .choices button {
-  padding: 0.65em 0.9em;
-}
 .selected a {
   margin-right: 1em;
 }
@@ -1382,9 +1360,6 @@ footer .bottom {
     font-size: 13px;
     gap: 1.5vw;
   }
-  .map-shell {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 @media (max-width: 850px) {
   :root {
@@ -1400,7 +1375,6 @@ footer .bottom {
   .article,
   .contact,
   .fields,
-  .map-shell,
   .compare {
     grid-template-columns: 1fr;
   }
@@ -1417,10 +1391,6 @@ footer .bottom {
   .lead,
   .reading p {
     font-size: 17px;
-  }
-  .map {
-    min-height: 0;
-    height: 340px;
   }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1514,9 +1484,6 @@ footer .bottom {
   .footer-links > section:last-child {
     grid-column: 1/-1;
   }
-  .map {
-    height: 275px;
-  }
   .sources li {
     display: block;
   }
@@ -1572,12 +1539,6 @@ footer .bottom {
   }
 }
 
-.map-unavailable {
-  background: var(--faint);
-  display: grid;
-  place-items: center;
-  padding: 2em;
-}
 [data-directions]:empty {
   display: none;
 }
@@ -1587,18 +1548,11 @@ footer .bottom {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-.map {
-  color-scheme: light;
-  color: #142a23;
-}
 @media screen and (prefers-color-scheme: dark) {
   .hero:after {
     background:
       linear-gradient(95deg, #041918cf, #04191860 68%, #04191826),
       linear-gradient(0deg, #061619bf, transparent 48%);
-  }
-  .map .leaflet-tile-pane {
-    filter: brightness(0.81) saturate(0.75);
   }
   .intro .back {
     border-color: var(--rule);
@@ -1728,12 +1682,6 @@ footer .bottom {
   .row input {
     min-height: 44px;
   }
-  .map-info .choices button {
-    min-height: 44px;
-  }
-  .map-shell {
-    gap: 22px;
-  }
 }
 @media (max-width: 365px) {
   header .brand {
@@ -1832,8 +1780,7 @@ footer .bottom {
     padding-block: 32px;
   }
   .article,
-  .compare,
-  .map-shell {
+  .compare {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4vw;
   }
@@ -1849,13 +1796,6 @@ footer .bottom {
   }
   .article .pair {
     gap: 8px 1em;
-  }
-  .map {
-    height: auto;
-    min-height: 370px;
-  }
-  .map-info .choices button {
-    padding: 0.5em 0.75em;
   }
   .story {
     display: grid;
