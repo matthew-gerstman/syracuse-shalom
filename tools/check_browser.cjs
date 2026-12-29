@@ -380,7 +380,7 @@ const start = async () => {
     await page.unroute("**/maps/syracuse-home.js");
     await go("schools.html#explore");
     await page.waitForSelector("#explore .imap-stage.ready");
-    assert(await page.isVisible("main > #explore:first-child + #districts table"));
+    assert(await page.isVisible("main > #districts:first-child + #explore .imap-stage"));
     assert(!await page.isVisible("#explore .map-toolbar"));
     assert.equal(await page.locator("#explore .imap-title").count(), 0);
     await page.locator(".imap-stage").press("ArrowRight");

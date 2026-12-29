@@ -570,7 +570,7 @@ header#top {
   }
 }
 
-.band.district-gallery { padding-top: 0; }
+.band.district-gallery { padding-block: 0 clamp(20px, 3vw, 48px); }
 .district-gallery h1 {
   position: absolute;
   width: 1px;
