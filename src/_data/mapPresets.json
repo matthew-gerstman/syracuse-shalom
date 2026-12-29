@@ -85,7 +85,7 @@
     ],
     "labels": "auto",
     "height": "regular",
-    "selection": "schools-only",
+    "selection": "schools-jewish",
     "changeBoundaries": false,
     "toggleEruv": true,
     "iconSize": 1,

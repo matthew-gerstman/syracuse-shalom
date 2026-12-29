@@ -258,7 +258,7 @@ const TOWNS = [
 ];
 const read = key => JSON.parse(section.querySelector("[data-"+key+"]")?.textContent || "null");
 const catalog = read("places"), centers = read("centers"), areas = read("areas");
-const districtData = read("districts"), layers = read("layers");
+const ratings = read("ratings"), districtData = read("districts"), layers = read("layers");
 const toolbar = section.querySelector(".map-toolbar");
 const picker = toolbar.querySelector("select");
 const panel = toolbar.querySelector("details");
@@ -468,7 +468,7 @@ function tidy(items, [L, T, R, B], walls, border, steps = 220000, seed = 7) {
 function scale(n) {
   if (selected) {
     const [left,bottom,right,top] = selected.bounds;
-    const fit = Math.min((v.W-100)/(right-left), (v.H-136)/(top-bottom), .115);
+    const fit = Math.min((v.W-100)/(right-left), (v.H-districtBar.offsetHeight-90)/(top-bottom), .115);
     return fit * [0.65,1,1.65][n];
   }
   if (districts) return Math.min(v.W / 28000, v.H / 18000) * [0.55, 1, 2][n];
@@ -720,6 +720,16 @@ function selectDistrict(name) {
   }
   districtBar.hidden = !name;
   districtBar.querySelector("strong").textContent = name;
+  const links = districtBar.querySelector(".imap-ratings");
+  links.replaceChildren();
+  for (const [label, value, url] of ratings[name] || []) {
+    const link = document.createElement("a");
+    link.href = url;
+    const score = document.createElement("b");
+    score.textContent = value;
+    link.append(label, " ", score);
+    links.append(link);
+  }
   show(null);
   setHood(null);
   for (const p of places) if (p.point) p.el.remove();
@@ -728,19 +738,25 @@ function selectDistrict(name) {
   config.district = name;
   const d = districts.find(q => q.name === name);
   const schoolsOnly = Boolean(d) && config.selection === "schools-only";
-  places = schoolsOnly ? [] : landmarks;
+  const withJewishLife = Boolean(d) && config.selection === "schools-jewish";
+  const focused = schoolsOnly || withJewishLife;
+  places = focused ? [] : landmarks;
   for (const p of landmarks) {
-    if (schoolsOnly) p.el.remove();
-    else if (!p.el.parentNode) stage.append(p.el);
+    if (schoolsOnly || (withJewishLife && !["synagogues", "jewish", "education"].includes(p.layer))) {
+      p.el.remove();
+      continue;
+    }
+    if (focused) places.push(p);
+    if (!p.el.parentNode) stage.append(p.el);
   }
   showEruv = config.eruv && !schoolsOnly;
   $(".imap-credit").hidden = !showEruv;
-  panel.hidden = schoolsOnly || !options.childElementCount;
-  if (schoolsOnly) panel.open = false;
+  panel.hidden = focused || !options.childElementCount;
+  if (focused) panel.open = false;
   if (d) {
     const region = map.regions.find(q => q.name === name);
     const bounds = [...region.box];
-    const showSchools = schoolsOnly || (config.layers.includes("school") && config.selection !== "highlight");
+    const showSchools = focused || (config.layers.includes("school") && config.selection !== "highlight");
     const schools = (showSchools ? d.schools : []).map(school => {
       const [x,y] = school.point;
       bounds[0] = Math.min(x,bounds[0]); bounds[1] = Math.min(y,bounds[1]);
@@ -860,7 +876,7 @@ function resize() {
   if (selected) {
     const [l,b,r,t] = selected.bounds;
     v.x = (l+r)/2;
-    v.y = (b+t)/2;
+    v.y = (b+t)/2 + districtBar.offsetHeight/(2*v.k);
   }
   if (previous) {
     [v.x,v.y] = previous.center;

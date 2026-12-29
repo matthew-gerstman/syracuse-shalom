@@ -385,10 +385,12 @@ const start = async () => {
     const overview = await page.locator(".imap-place").count();
     assert(overview > 0);
     await page.locator(".imap-town.district button", {hasText: "Jamesville-DeWitt"}).click();
-    assert.equal(await page.locator(".imap-place").count(), 5);
+    const jewishPlaces = drawn.filter(p => ["synagogues","education","jewish"].includes(p.layer) && !presets.schools.exclude.includes(p.id));
+    assert.deepEqual(await page.locator(".imap-place:not(.campus)").evaluateAll(nodes => nodes.map(n=>n.getAttribute("aria-label"))), jewishPlaces.map(p=>p.title));
+    assert.deepEqual(await page.locator(".imap-ratings a").allTextContents(), ["Niche A","GreatSchools (HS) 9/10","NYSED grad. 93%"]);
     assert.equal(await page.locator(".imap-place.campus").count(), 5);
-    assert(!await page.isVisible(".imap-town.eruv"));
-    assert(!await page.isVisible(".imap-credit"));
+    assert(await page.isVisible(".imap-town.eruv"));
+    assert(await page.isVisible(".imap-credit"));
     assert.equal(await text(".imap-district strong"), "Jamesville-DeWitt");
     await page.getByRole("button", {name:"Back to all districts"}).click();
     await page.waitForSelector(".imap-flight", {state:"detached"});
@@ -409,6 +411,7 @@ const start = async () => {
     const districts = require("../src/_data/schoolMap.json");
     for (const district of districts) {
       await picker.selectOption({label: district.name});
+      assert.equal(await page.locator(".imap-ratings a").count(), district.name === "Lyncourt" ? 1 : 3);
       assert.equal(await page.locator(".imap-place.campus svg").count(), district.schools.length);
       assert.equal(await page.locator(".imap-place:not(.campus)").count(), drawn.length - 3);
     }

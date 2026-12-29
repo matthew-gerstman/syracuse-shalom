@@ -155,3 +155,15 @@
   .imap-district button {padding:0 9px;font-size:13px}
   .imap-district:not([hidden]) ~ .imap-zoom {top:auto;bottom:18px;right:12px}
 }
+.imap-ratings {display:flex;gap:14px;align-items:center}
+.imap-ratings a {font:500 13px/1.3 "DM Sans",sans-serif;color:#36554d;white-space:nowrap}
+.imap-ratings a:hover {text-decoration:underline}
+.imap-ratings b {font-weight:700;color:var(--ink)}
+@container (max-width:850px) {
+  .imap-district:not([hidden]) {display:grid;grid-template-columns:auto 1fr;gap:5px 10px}
+  .imap-ratings {grid-column:1/-1;justify-content:space-between;padding:0 6px 4px;gap:6px;flex-wrap:wrap}
+}
+@container (max-width:460px) {
+  .imap-ratings a {font-size:11px}
+  .imap-ratings b {display:block;font-size:14px}
+}

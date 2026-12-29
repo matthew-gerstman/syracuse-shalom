@@ -16,7 +16,7 @@
           <label>Boundaries<select name="boundaries"><option value="neighborhoods">Neighborhoods</option><option value="districts">School districts</option><option value="none">None</option></select></label>
           <div id="district-settings">
             <label>Open on<select name="district"><option value="">All districts</option>{% for d in schoolMap %}<option>{{ d.name }}</option>{% endfor %}</select></label>
-            <label>When selected<select name="selection"><option value="schools-only">Show only district schools</option><option value="schools">Show schools with other places</option><option value="highlight">Zoom and highlight only</option></select></label>
+            <label>When selected<select name="selection"><option value="schools-jewish">Schools and Jewish life</option><option value="schools-only">Show only district schools</option><option value="schools">Show schools with other places</option><option value="highlight">Zoom and highlight only</option></select></label>
           </div>
           <div class="builder-pair">
             <label>Center<select name="center"></select></label>

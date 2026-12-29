@@ -23,6 +23,7 @@
     <div class="imap-district" hidden>
       <button type="button" aria-label="Back to all districts"><span aria-hidden="true">←</span> All districts</button>
       <strong aria-live="polite"></strong>
+      <div class="imap-ratings"></div>
     </div>
     {% endif %}
     <div class="imap-zoom" hidden>
@@ -41,6 +42,7 @@
   <script type="application/json" data-centers>{{ homeMap.centers | jsonAttr | safe }}</script>
   <script type="application/json" data-layers>{{ homeMap.layers | jsonAttr | safe }}</script>
   {% if hasDistricts %}
+    <script type="application/json" data-ratings>{{ schools.mapRatings | jsonAttr | safe }}</script>
     <script type="application/json" data-districts>{{ schoolMap | jsonAttr | safe }}</script>
   {% endif %}
   <script type="application/json" data-areas>{{ atlas.areas | jsonAttr | safe }}</script>
