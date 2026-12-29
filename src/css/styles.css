@@ -300,8 +300,7 @@ h1 em {
 .school h2 {
   max-width: 13em;
 }
-.school em,
-.ages em {
+.school em {
   color: var(--sage);
 }
 .school .pair,
@@ -344,29 +343,6 @@ h1 em {
 }
 .school-facts dd {
   margin: 0;
-}
-.ages h2 {
-  font-size: clamp(30px, 3.7vw, 72px);
-}
-.age .district {
-  display: block;
-  padding: 1.3em 0;
-  border-top: 1px solid var(--rule);
-}
-.district h3 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5em;
-}
-.district:hover h3 {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
-}
-.district .arrow {
-  width: 0.8em;
-  color: var(--copper);
 }
 .district-data {
   width: 100%;
@@ -838,20 +814,17 @@ h3 {
   letter-spacing: -0.04em;
   overflow-wrap: anywhere;
 }
-.article,
-.age {
+.article {
   display: grid;
   align-items: center;
   grid-template-columns: 1fr 1fr;
   gap: 6vw;
 }
-.article figure,
-.age figure {
+.article figure {
   aspect-ratio: 1.36;
   overflow: hidden;
 }
-.article img,
-.age img {
+.article img {
   object-position: center 52%;
 }
 .article h2 {
@@ -935,15 +908,6 @@ h3 {
 }
 .story .link {
   margin-top: auto;
-}
-.age {
-  padding-top: 1.2em;
-}
-.age h3 {
-  font-size: clamp(22px, 2.35vw, 42px);
-}
-.age p {
-  margin-top: 0.6em;
 }
 .compare p {
   margin: 1em 0;
@@ -1319,12 +1283,6 @@ input[type="checkbox"] {
   max-width: 52ch;
   margin-bottom: 1.2em;
 }
-.ages .age {
-  grid-template-columns: 40% 1fr;
-}
-.ages figure {
-  aspect-ratio: 1.34;
-}
 @media (max-width: 850px) {
   .picks {
     grid-template-columns: 1fr;
@@ -1365,13 +1323,6 @@ input[type="checkbox"] {
   .season-grid figure {
     aspect-ratio: 1.15;
     margin-bottom: 0.85em;
-  }
-  .ages .age {
-    grid-template-columns: 1fr;
-    padding-top: 0;
-  }
-  .ages figure {
-    aspect-ratio: 2;
   }
 }
 @media (max-width: 580px) {
@@ -1447,7 +1398,6 @@ footer .bottom {
   }
   .intro,
   .article,
-  .age,
   .contact,
   .fields,
   .map-shell,
@@ -1495,12 +1445,10 @@ footer .bottom {
     order: 0;
   }
   .article,
-  .age,
   .contact {
     gap: 25px;
   }
   .visit figure,
-  .age figure,
   .article figure {
     aspect-ratio: 1.65;
   }
@@ -1766,18 +1714,15 @@ footer .bottom {
   .story h3 {
     font-size: 26px;
   }
-  .inventory .choices,
-  .ages .choices {
+  .inventory .choices {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .inventory .choices button,
-  .ages .choices button {
+  .inventory .choices button {
     justify-content: center;
     padding-inline: 0.35em;
   }
-  .inventory .choices :last-child,
-  .ages .choices :last-child {
+  .inventory .choices :last-child {
     grid-column: 1/-1;
   }
   .row input {
@@ -1887,14 +1832,12 @@ footer .bottom {
     padding-block: 32px;
   }
   .article,
-  .age,
   .compare,
   .map-shell {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4vw;
   }
-  .article figure,
-  .age figure {
+  .article figure {
     aspect-ratio: 0.92;
   }
   .article h2,

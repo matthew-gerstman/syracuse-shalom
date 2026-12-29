@@ -312,7 +312,6 @@ guide(
     {
       "F-M schools": "fayetteville-manlius.html",
       "J-D schools": "jamesville-dewitt.html",
-      "Try the budget calculator": "cost-of-living.html",
     },
   ],
 );
@@ -339,7 +338,7 @@ guide(
     "Pick a second date",
     "It’s easier to recognize someone the second time around. Before you leave a concert, class or community dinner, find out when that group meets again. The Federation calendar combines programs from across the area.",
     "hanover",
-    { "Upcoming events": "events.html", "Jewish Federation calendar": fed },
+    { "JCC calendar": "https://jccsyr.org/smartguide?departments=Community+Programming", "Jewish Federation calendar": fed },
   ],
 );
 guide(
@@ -430,7 +429,7 @@ guide(
     "For an evening of your own",
     "Look at the programs for adults before signing up for a membership. The JCC has hosted a Jewish film festival, cooking workshops, author talks and music. Check the time, guest fee and registration for each.",
     "bookshop",
-    { "Community programming": activities, "Upcoming events": "events.html" },
+    { "Community programming": activities, "JCC calendar": "https://jccsyr.org/smartguide?departments=Community+Programming" },
   ],
 );
 guide(
@@ -636,9 +635,9 @@ guide(
   "For a first visit, pick one big outing. Leave the other two for the next school break.",
   [
     "At the Inner Harbor",
-    "Harborview Aquarium brings freshwater and ocean habitats to the Inner Harbor. The announced opening date is December 18, 2026. Confirm opening hours and ticket availability before making plans around a visit.",
+    "Harborview Aquarium brings freshwater and ocean habitats to the Inner Harbor. It opened in December 2026. Start with the glacial lakes before you head out to the ocean exhibits.",
     "woods",
-    { "Aquarium opening and tickets": harbor },
+    { "Aquarium tickets": harbor },
   ],
   [
     "Inside the old armory",
@@ -682,7 +681,6 @@ guide(
     "Back at home",
     "Ask to see a full year of utility bills. Where will snow go when the driveway gets plowed? Look at the entryway with wet boots and three coats in mind. Put heating and snow removal into the budget before comparing homes.",
     "sofa",
-    { "Compare expenses": "cost-of-living.html" },
   ],
 );
 guide(
@@ -803,7 +801,6 @@ guide(
     "A meeting that ends at five in San Francisco ends at eight in Syracuse. Put the standing meetings on an Eastern calendar beside daycare pickup. Confirm remote-work approval, salary location adjustments and travel expectations in writing.",
     "remote",
     {
-      "Compare take-home pay": "cost-of-living.html",
       "Nonstop flights from Syracuse": "getting-here.html",
     },
   ],
@@ -858,7 +855,6 @@ guide(
     "During a showing",
     "Ask when the roof and heating system were installed, what the house cost to heat last winter and whether the basement takes on water in spring. A first visit is a good time to make a list for an independent inspector.",
     "living",
-    { "Monthly cost comparison": "cost-of-living.html" },
   ],
   [
     "The payment and the cash to close",

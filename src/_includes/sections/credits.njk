@@ -4,7 +4,20 @@
   <p>Photographs of activities, homes and people are illustrative unless identified as a particular location or listing. No affiliation or endorsement is implied.</p>
   <h2>Photographers</h2>
   <p>Photos are resized, cropped for display and served as AVIF, WebP or JPEG. The Creative Commons versions below retain their respective licenses. Each source links to the original photograph.</p>
-  <ul class="sources">{% for key,p in photos %}<li><a href="{{ p[1]|escape }}">{{ p[0]|escape }} · {{ p[2]|escape }}</a>
-  {% if p[3] %}<a href="https://creativecommons.org/licenses/by-sa/{{ p[3] }}/">CC BY-SA {{ p[3] }}</a>{% else %}<a href="https://unsplash.com/license">Unsplash License</a>{% endif %}</li>{% endfor %}</ul>
-<p>Typefaces · <a href="fonts/fraunces-OFL.txt">Fraunces</a> and <a href="fonts/dm-sans-OFL.txt">DM Sans</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+  <ul class="sources">
+    {% for key,p in photos %}
+      <li>
+        {% if p[1] %}
+          <a href="{{ p[1]|escape }}">{{ p[0]|escape }} · {{ p[2]|escape }}</a>
+          {% if p[3] %}<a href="https://creativecommons.org/licenses/by-sa/{{ p[3] }}/">CC BY-SA {{ p[3] }}</a>{% else %}<a href="https://unsplash.com/license">Unsplash License</a>{% endif %}
+        {% else %}
+          {{ p[0]|escape }} · {{ p[2]|escape }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+<p>Typefaces · <a href="fonts/fraunces-OFL.txt">Fraunces</a> and <a href="fonts/dm-sans-OFL.txt">DM Sans</a>. Illustrated map data from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census Bureau</a>, City of Syracuse and <a href="https://www.usgs.gov/the-national-map-data-delivery">USGS</a>.</p>
+  <h2 id="map">The homepage map</h2>
+  <p>Streets, water and town borders come from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census Bureau</a>. Neighborhood borders come from the <a href="https://data.syr.gov/">City of Syracuse</a>, as published June 4, 2026. The City of Syracuse makes no representation, warranty or guarantee relating to the data or analyses derived from these data. Parks come from the <a href="https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview">USGS Protected Areas Database</a>, and the hills from <a href="https://www.usgs.gov/3d-elevation-program">USGS elevation data</a>.</p>
+  <p>The eruv is traced along streets from the <a href="https://www.stocsyracuse.org/eruv">Syracuse Eruv Committee’s map</a>. It is approximate. Check the committee’s page for the current line and its status before Shabbat.</p>
 </section>

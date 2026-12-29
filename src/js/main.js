@@ -46,137 +46,12 @@ for (const section of all(".calendar")) {
     one(".note", section).textContent =
       "Open the Federation calendar for current dates, registration and meeting times.";
 }
-for (const section of all("[data-ages]")) {
-  for (const b of all("[data-age]", section))
-    b.onclick = () => {
-      for (const choice of all("[data-age]", section))
-        choice.setAttribute("aria-pressed", String(choice === b));
-      all(".age", section).forEach(
-        (panel, i) => (panel.hidden = i !== Number(b.dataset.age)),
-      );
-    };
-}
-for (const select of all("[data-compare]")) {
-  select.onchange = () =>
-    select.parentElement.nextElementSibling.replaceChildren(
-      document
-        .getElementById("summary-" + select.value)
-        .content.cloneNode(true),
-    );
-  select.onchange();
-}
 function link(label, url) {
   const a = document.createElement("a");
   a.className = "link";
   a.textContent = label;
   a.href = url;
   return a;
-}
-for (const shell of all("[data-map]")) {
-  const choices = all("button[data-lat]", shell);
-  const points = choices.map((b) => [+b.dataset.lat, +b.dataset.lng]);
-  let map,
-    markers = [];
-  function choose(i, move) {
-    const b = choices[i],
-      d = b.dataset;
-    choices.forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-    markers.forEach((m, j) =>
-      m.setStyle({
-        fillColor: i === j ? "#a14116" : "#164537",
-        radius: i === j ? 10 : 7,
-      }),
-    );
-    if (move && map) map.panTo(points[i]);
-    const h = document.createElement("h3"),
-      p = document.createElement("p");
-    h.textContent = b.textContent;
-    p.textContent = d.detail;
-    one(".selected", shell).replaceChildren(
-      h,
-      p,
-      link("Explore " + b.textContent, d.url),
-      link(
-        "Directions ↗",
-        "https://www.google.com/maps/search/?api=1&query=" +
-          encodeURIComponent(d.stop),
-      ),
-    );
-  }
-  choices.forEach((b, i) => (b.onclick = () => choose(i, true)));
-  choose(0, false);
-  function load() {
-    if (!window.L) {
-      one(".map", shell).hidden = true;
-      return;
-    }
-    map = L.map(one(".map", shell), {
-      scrollWheelZoom: false,
-      attributionControl: true,
-    });
-    const bounds = { padding: [30, 30], maxZoom: 14, animate: false };
-    map.fitBounds(points, bounds);
-    // Reframe the pins if folding or rotating changes the map's dimensions.
-    map.on("resize", () => map.fitBounds(points, bounds));
-    const tiles = L.tileLayer(
-      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {
-        maxZoom: 19,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      },
-    );
-    let loaded = false;
-    tiles.on("tileload", () => {
-      loaded = true;
-    });
-    // Let Leaflet finish its tile event before removing the failed layer.
-    tiles.once("load", () =>
-      queueMicrotask(() => {
-        if (!loaded) {
-          map.remove();
-          map = null;
-          markers = [];
-          const box = one(".map", shell);
-          box.className = "map-unavailable";
-          box.replaceChildren(
-            link(
-              "Open Syracuse in Maps ↗",
-              "https://www.google.com/maps/search/?api=1&query=Syracuse+NY",
-            ),
-          );
-        }
-      }),
-    );
-    tiles.addTo(map);
-    markers = points.map((point, i) =>
-      L.circleMarker(point, {
-        radius: 7,
-        color: "#ffffff",
-        fillOpacity: 1,
-        weight: 2,
-      })
-        .addTo(map)
-        .bindTooltip(choices[i].textContent)
-        .on("click", () => choose(i, false)),
-    );
-    choose(
-      choices.findIndex((b) => b.getAttribute("aria-pressed") === "true"),
-      false,
-    );
-  }
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((x) => x.isIntersecting)) {
-          observer.disconnect();
-          load();
-        }
-      },
-      { rootMargin: "240px" },
-    );
-    observer.observe(shell);
-  } else load();
 }
 for (const section of all(".inventory")) {
   const search = one("[data-search]", section),
@@ -222,75 +97,6 @@ function saveLink(form, read) {
 }
 for (const b of all("[data-print]")) b.onclick = () => window.print();
 const hash = new URLSearchParams(location.hash.slice(1));
-const budget = one("#budget");
-if (budget) {
-  const fields = all("input", budget);
-  const read = () =>
-    Object.fromEntries(fields.map((f) => [f.name, Number(f.value)]));
-  for (const f of fields) {
-    const value =
-      hash.get(f.name) ??
-      (["price", "tax"].includes(f.name) ? params.get(f.name) : null);
-    if (value !== null && value.trim() && Number.isFinite(Number(value))) {
-      f.value = value;
-      if (!f.validity.valid) f.value = f.defaultValue;
-    }
-  }
-  function calculate() {
-    const valid = fields.every((f) => f.validity.valid);
-    one("[data-share]").disabled = !valid;
-    if (!valid) {
-      one("#difference").textContent = "Check the highlighted entries.";
-      for (const name of ["housing", "annual", "breakdown"])
-        one("#" + name).textContent = "";
-      return;
-    }
-    const x = read(),
-      principal = x.price * (1 - x.down / 100),
-      r = x.rate / 1200;
-    const pi = r
-      ? (principal * r) / -Math.expm1(-12 * x.years * Math.log1p(r))
-      : principal / (12 * x.years);
-    const housing = pi + (x.tax + x.insurance) / 12 + x.other;
-    const remaining = (i) =>
-      x["pay" + i] -
-      ["care", "transit", "heat", "extra"].reduce(
-        (sum, k) => sum + x[k + i],
-        0,
-      ) -
-      (i ? housing : x.housing0);
-    const delta = remaining(1) - remaining(0);
-    one("#housing").textContent = usd(housing);
-    one("#difference").textContent =
-      Math.abs(delta) < 0.5
-        ? "Same monthly balance"
-        : usd(Math.abs(delta)) +
-          (delta > 0 ? " more" : " less") +
-          " left each month in Syracuse";
-    one("#breakdown").textContent =
-      "Monthly balance now " +
-      usd(remaining(0)) +
-      " · in Syracuse " +
-      usd(remaining(1)) +
-      " · annual change " +
-      usd(delta * 12);
-    one("#annual").textContent =
-      "Down payment " +
-      usd(x.price - principal) +
-      " · monthly principal and interest " +
-      usd(pi) +
-      " · total monthly housing " +
-      usd(housing);
-  }
-  budget.oninput = calculate;
-  budget.onsubmit = (e) => e.preventDefault();
-  budget.onreset = () => {
-    one("[data-message]").textContent = "";
-    setTimeout(calculate);
-  };
-  calculate();
-  saveLink(budget, read);
-}
 const planner = one("#planner");
 if (planner) {
   const arrange = one("[data-arrange]");
@@ -328,7 +134,7 @@ if (planner) {
         description = document.createElement("span");
       date.textContent = day;
       description.textContent = txt;
-      a.href = path + ".html";
+      a.href = path.startsWith("https://") ? path : path + ".html";
       a.append(date, description, "↗");
       list.append(a);
       planNotes.push(day + " — " + txt);
@@ -433,7 +239,7 @@ if (planner) {
         add(
           "Saturday",
           "Check the weekend calendar for a show, game or festival.",
-          "events",
+          planner.dataset.eventsUrl,
         );
       sunday();
     }
@@ -503,4 +309,37 @@ if (contact) {
       message.textContent = body();
     }
   };
+}
+
+for (const table of all(".district-scroll table")) {
+  const body = table.tBodies[0];
+  const rows = [...body.rows];
+  const headers = [...table.tHead.rows[0].cells];
+  // The initial table is sorted by Niche grade, highest first.
+  const grades = [...new Set(rows.map(row => row.cells[1].textContent.trim()))].reverse();
+  function value(row, index) {
+    const cell = row.cells[index];
+    const text = cell.textContent.trim();
+    if (index === 0) return text;
+    if (index === 1) return grades.indexOf(text);
+    if (index === 2) return cell.dataset.score ? Number(cell.dataset.score) : null;
+    return parseInt(text, 10);
+  }
+  headers.forEach((header, index) => {
+    one("button", header).onclick = () => {
+      const current = header.getAttribute("aria-sort");
+      const ascending = current ? current === "descending" : index === 0;
+      for (const th of headers) {
+        th.removeAttribute("aria-sort");
+      }
+      header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      const sorted = [...rows].sort((a, b) => {
+        const x = value(a, index), y = value(b, index);
+        if (x === null || y === null) return Number(x === null) - Number(y === null);
+        return (ascending ? 1 : -1) * (index ? x - y : x.localeCompare(y));
+      });
+      body.append(...sorted);
+      table.parentElement.scrollTop = 0;
+    };
+  });
 }

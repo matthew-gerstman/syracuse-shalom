@@ -1,0 +1,21 @@
+<div class="imap" id="explore"{% if id=='neighborhoods' or id=='map' %} data-overview{% endif %}>
+  {% if mapHeading %}
+  <div class="imap-title"><h2>{{ mapHeading }}</h2></div>
+  {% endif %}
+  <div class="imap-stage" tabindex="0" role="region" aria-label="Illustrated map of places in and around Syracuse. Arrow keys move the map.">
+    <canvas></canvas><canvas></canvas>
+    <div class="imap-zoom" hidden>
+      <button type="button" aria-label="Zoom in" data-z="1">+</button>
+      <button type="button" aria-label="Zoom out" data-z="-1">−</button>
+    </div>
+    <div class="imap-info" hidden></div>
+    <small class="imap-credit">The eruv line is approximate.</small>
+    <div class="imap-fallback">
+      <p>Explore Jewish life from Syracuse University to DeWitt.</p>
+      <a class="link" href="community.html#shuls">Meet the congregations {{ arrow() }}</a>
+      <a class="link" href="community.html#kosher">Find kosher food {{ arrow() }}</a>
+    </div>
+  </div>
+  <script type="application/json" data-areas>{{ atlas.areas | jsonAttr | safe }}</script>
+  <script type="application/json" data-places>{{ homeMap.places | jsonAttr | safe }}</script>
+</div>

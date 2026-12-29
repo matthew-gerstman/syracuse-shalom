@@ -16,11 +16,16 @@ The agent profile and contact buttons are currently off. To restore them, set `s
 
 ## Updating the guides
 
+- Set `familyEmail` in `src/_data/site.json` to a public address to display the Shabbat dinner invitation in the introduction. When blank, the introduction links to the Shabbat guide. This is independent of the agent profile.
 - Edit the navigation and professional contact details in `src/_data/site.json`. Confirm these details, advertising requirements and listing permissions with HUNT before launch.
-- Page introductions live in `src/_content/sections.json`. Articles, area profiles and map destinations live in `src/_content/guides.js`, `areas.js` and `stops.json`. Map coordinates are approximate. Check any school assignment directly with the district.
+- Page introductions live in `src/_content/sections.json`. Articles and area profiles live in `src/_content/guides.js` and `src/_content/areas.js`. The main pages are in `src/_includes/sections/`. Check any school assignment directly with the district.
 - The shared layout is `src/page.njk`. The templates in `src/_includes/sections` include the dated sale prices, school rankings and construction milestones. Recheck these periodically, along with the aquarium opening, public programs and links.
 - Run `python3 tools/refresh_events.py` to update public Jewish Federation events for the current and following month. The workflow also runs this before builds and on Mondays. Failed downloads leave the bundled calendar available. Past dates disappear in New York time. TLDR Syracuse links to its weekly roundup. No third-party newsletter copy is republished.
-- The interactive cost comparison and itinerary run locally. Copying a link includes the entries in its URL fragment. Anyone receiving the link can read them.
+- The itinerary runs locally. Copying a link includes the entries in its URL fragment. Anyone receiving the link can read them.
+
+## Illustrated map
+
+The homepage, area guides and full map share an illustrated map that visitors can drag and zoom. Its places are listed in `src/_data/homeMap.js`, which takes details from `src/_data/atlas.js` and adds shops of its own. Each place needs a drawing with the same ID in `src/js/illustrated-drawings.js`. `src/js/illustrated-map.js` draws the map, arranges the drawings and sets the first view (`HOME`). The streets, borders, parks, eruv and hill shading in `src/public/maps/syracuse-home.js` and `syracuse-relief.webp` come from `python3 tools/build_home_map.py`, which needs pyshp 3, shapely 2.1, numpy and Pillow and downloads public source data. The eruv is an approximation. Compare it with [Sha’arei Torah’s map](https://www.stocsyracuse.org/eruv) whenever the route changes.
 
 ## Nonstop flights
 

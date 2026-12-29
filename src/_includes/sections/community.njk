@@ -1,30 +1,32 @@
-{% if id=="index" %}
-  <section class="visit reverse">
-    <figure>
-      {{ picture('friday', 'half') }}
-    </figure>
-    <div>
-      <div class="eyebrow">Jewish life</div>
-      <h2>Who’s coming over <em>on Friday?</em></h2>
-      <p>You might meet your first friends at a PJ Library story time, across a chessboard at the JCC or over dinner after services. The chess club welcomes beginners and you can play without a membership.</p>
-      <div class="pair">
-        {{ more('community', 'Explore Jewish life') }}
-        {{ more('congregations', 'Find a congregation') }}
-        {{ more('first-month', 'Your first month here') }}
-      </div>
-    </div>
-  </section>
-{% else %}
-  <section class="band">
-    <div class="eyebrow">A little history</div>
-    <h2>In Syracuse since 1839</h2>
-    <p class="lead">Temple Concord started here before Syracuse became a city. Today, you can spend a Sunday at a JCC film screening, take your toddler to a Friday night service or find a place at a community seder.</p>
-    <div class="pair">
-      <a class="link" href="https://templeconcord.org/home/about-us/">Temple Concord’s history {{ arrow() }}</a>
-      <a class="link"
-         href="https://www.jewishfederationcny.org/combating-antisemitism">Local responses to antisemitism {{ arrow() }}</a>
-    </div>
-    {{ cards(catalog.pages|children('community')) }}
-  </section>
-{% endif %}
+<section class="feature-intro">
+  <div><h1>Jewish life <em>in Syracuse</em></h1>
+    <p>Bring a toddler to a Friday night service. Sit down across a chessboard at the JCC on Sunday. If you’re coming for the first time, here’s where to start.</p>
+    <div class="pair"><a href="#shuls" class="link">Find a shul {{ arrow() }}</a><a href="#kosher" class="link">Keeping kosher {{ arrow() }}</a><a href="#explore" class="link">Map {{ arrow() }}</a></div>
+  </div>
+  <figure>{{ picture('challah','half',true) }}</figure>
+</section>
+<section class="photo-pair">
+  <a href="jcc.html"><figure>{{ picture('swimmers','half') }}</figure><h2>The JCC {{ arrow() }}</h2><p>At 5655 Thompson Road in DeWitt, you’ll find infant care, preschool, summer camp and a pool. Come back in the evening for a film screening or an author talk.</p></a>
+  <a href="jewish-education.html"><figure>{{ picture('hebrew','half') }}</figure><h2>Hebrew day school {{ arrow() }}</h2><p>In the same building, children learn to read in English and Hebrew. Every Purim they write notes to go with the gifts they deliver to seniors at Menorah Park.</p></a>
+</section>
+<section class="directory-spread" id="shuls">
+  <div><p class="overline">Friday night through Saturday</p><h2>Find a <em>shul</em></h2><p>Temple Concord and Temple Adath Yeshurun share an address. Each has its own services and traditions. Contact the congregation about your first visit, especially if you’d like to stay for a meal.</p>
+    <div class="pair">{{ more('shabbat','Planning for Shabbat') }} {{ more('first-month','Meeting people') }}</div></div>
+  <div class="journal">{% for p in atlas.places %}{% if p.layer=='jewish' and p.id not in ['jcc','hillel'] %}
+    <a href="{{ p.url }}">
+      <small>{{ p.address }}</small><h3>{{ p.title }} {{ arrow() }}</h3><p>{{ p.detail }}</p>
+    </a>
+  {% endif %}{% endfor %}</div>
+</section>
+{% set mapHeading = 'Jewish Syracuse on the map' %}
+{% include "sections/home-map.njk" %}
+<section class="directory-spread tinted" id="kosher">
+  <div><h2>What’s for <em>dinner?</em></h2><figure>{{ picture('loaf','half') }}</figure></div>
+  <div class="journal">
+    <a href="https://www.osyr.org/"><h3>Buying kosher meat {{ arrow() }}</h3><p>Orthodox in Syracuse lists Empire and other glatt meats locally. Start with the packaged options at Wegmans in DeWitt or Price Chopper on Erie Boulevard. Call the meat counter for a specific cut.</p></a>
+    <a href="https://menorahparkofcny.com/visit-the-bistro/"><h3>Gerber Bistro {{ arrow() }}</h3><p>Menorah Park’s kosher restaurant is inside its wellness pavilion on East Genesee Street. The Oaks also takes reservations for meals from the public.</p></a>
+    <a href="https://www.stocsyracuse.org/visitors-to-the-area"><h3>Ice cream in DeWitt {{ arrow() }}</h3><p>Sha’arei Torah lists the Carvel at 4322 East Genesee Street under local kosher supervision. Check its visitor guide for current options.</p></a>
+    <section><h3>The Syracuse eruv</h3><p>The eruv includes the JCC and several congregations. Families who rely on it for carrying or pushing a stroller on Shabbat can check this week’s status and the boundary map with Sha’arei Torah.</p><div class="pair"><a class="link" href="https://www.stocsyracuse.org/eruv">Current status {{ arrow() }}</a><a class="link" href="map.html?eruv=1">See the area {{ arrow() }}</a></div></section>
+  </div>
+</section>
 {% include "sections/calendar.njk" %}

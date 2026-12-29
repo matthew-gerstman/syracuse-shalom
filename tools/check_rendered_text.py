@@ -22,7 +22,6 @@ PAGES = [
     "schools",
     "climate",
     "community",
-    "cost-of-living",
     "micron",
     "neighborhoods",
     "visit",

@@ -1,4 +1,5 @@
-// Keep the same district order and destination on the home and schools pages.
+// Keep the first two district records in this order for the detailed guides.
+const gradeOrder = ["A+", "A", "A−", "B+", "B", "C"];
 module.exports = {
   districts: [
     {
@@ -26,43 +27,63 @@ module.exports = {
         "https://www.jamesvilledewitt.org/departments-and-services/counseling-services/",
     },
   ],
-  grades: [
+  // 2027 Niche overall district grades.
+  // GreatSchools ratings refer to the named high school only.
+  // NYSED 2021 cohort, all students, 4 years through August 2025:
+  // https://data.nysed.gov/files/gradrate/24-25/gradrate.zip
+  gallery: [
     {
-      label: "Pre-K",
-      section: "elementary",
-      photo: "play",
-      fm: "F-M offers four-year-olds five hours of public pre-K each weekday during the school year.",
-      jd: "J-D offers full-day pre-K for four-year-olds. Families apply separately from kindergarten registration.",
+      name: "Fayetteville-Manlius", logo: "fm", url: "fayetteville-manlius.html",
+      grade: "A+", highSchool: 10, graduation: 96,
+      institution: "800000040971",
+      schoolPath: "manlius/1561-Fayetteville-Manlius-Senior-High-School",
     },
     {
-      label: "Grades K–4",
-      section: "elementary",
-      photo: "coding",
-      fm: "Every child in grades 2–4 gets engineering and design lessons through the district’s enrichment program.",
-      jd: "Fourth graders can take instrument lessons during the school day and join the elementary band or string ensemble.",
+      name: "Jamesville-DeWitt", logo: "jd", url: "jamesville-dewitt.html",
+      grade: "A", highSchool: 9, graduation: 93,
+      institution: "800000041078",
+      schoolPath: "fayetteville/690-Jamesville-Dewitt-High-School",
     },
     {
-      label: "Grades 5–6",
-      section: "middle",
-      photo: "robotics",
-      fm: "Students start at Eagle Hill or Wellwood in fifth grade. Wellwood’s fall 2026 coding workshop drew students from all four grades.",
-      jd: "All three elementary schools come together at J-D Middle School in fifth grade. The music program includes band, chorus and orchestra.",
+      name: "West Genesee", logo: "wg", url: "https://www.westgenesee.org/",
+      grade: "A−", highSchool: 7, graduation: 93,
+      institution: "800000041152",
+      schoolPath: "camillus/4039-West-Genesee-Senior-High-School",
     },
     {
-      label: "Grades 7–8",
-      section: "middle",
-      photo: "saxophone",
-      fm: "Seventh graders at Eagle Hill and Wellwood study world languages. In eighth grade, students can begin taking courses for high school credit.",
-      jd: "Seventh graders have a counselor for their grade. Eighth-grade options include Algebra I and honors world language.",
+      name: "Westhill", logo: "wh", url: "https://www.westhillschools.org/",
+      grade: "A−", highSchool: 7, graduation: 91,
+      institution: "800000041013",
+      schoolPath: "syracuse/543-Westhill-High-School",
     },
     {
-      label: "Grades 9–12",
-      section: "high",
-      photo: "campus",
-      fm: "Students can take Syracuse University courses in calculus, psychology and statistics at the high school, alongside AP choices like music theory and physics.",
-      jd: "The engineering sequence takes students from 3D modeling to automated manufacturing. A pair of English courses can earn six Syracuse University credits.",
+      name: "Liverpool", logo: "lv", url: "https://www.liverpool.k12.ny.us/",
+      grade: "B+", highSchool: 7, graduation: 88, institution: "800000040959",
+      schoolPath: "liverpool/1473-Liverpool-High-School",
     },
-  ],
+    {
+      name: "East Syracuse Minoa", logo: "esm", url: "https://www.esmschools.com/",
+      grade: "B", highSchool: 6, graduation: 89, institution: "800000041101",
+      schoolPath: "east-syracuse/761-East-Syracuse-Minoa-Central-High-School",
+    },
+    {
+      name: "Baldwinsville", logo: "bv", url: "https://www.bville.org/",
+      grade: "B+", highSchool: 8, graduation: 93, institution: "800000041004",
+      schoolPath: "baldwinsville/200-Charles-W-Baker-High-School",
+    },
+    {
+      name: "Syracuse City", logo: "sc", url: "https://www.syracusecityschools.com/",
+      grade: "C", highSchool: null, graduation: 71, institution: "800000040902",
+      nicheSlug: "syracuse-city-school-district-ny",
+      schoolPath: "syracuse/syracuse-city-school-district",
+    },
+    {
+      name: "Skaneateles", logo: "sk", url: "https://www.skanschools.org/",
+      grade: "A+", highSchool: 10, graduation: 96,
+      institution: "800000040919",
+      schoolPath: "skaneateles/3646-Skaneateles-Senior-High-School",
+    },
+  ].sort((a, b) => gradeOrder.indexOf(a.grade) - gradeOrder.indexOf(b.grade)),
   daySchool: {
     hours: "https://www.shds.org/admissions/faqs",
     tuition: "https://www.shds.org/admissions/tuition-and-financial-assistance",

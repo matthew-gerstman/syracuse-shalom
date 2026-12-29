@@ -1,5 +1,5 @@
 <section class="band calendar"
-         data-limit="{% if id=='events' %}40{% else %}3{% endif %}">
+         data-limit="3">
   <div class="spread">
     <div>
       <div class="eyebrow">Jewish Federation of Central New York</div>
@@ -14,5 +14,5 @@
                                         hidden><time datetime="{{ event.date|escape }}">{{ event.date|dated }}</time><span>{{ event.title|escape }}</span>{{ arrow() }}</a>{% endfor %}
   </div>
   <p class="note">Check times, guest policies and registration with the organizer before attending.</p>
-  {% if id!="events" %}{{ more('events', 'More events around town') }}{% endif %}
+  <a class="link" href="{{ site.jccCalendar }}">JCC calendar {{ arrow() }}</a>
 </section>

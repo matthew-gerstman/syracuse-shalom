@@ -2,7 +2,7 @@
   {
     "id": "index",
     "title": "Raising a family in Syracuse, New York",
-    "intro": "Thinking about moving to Syracuse? Compare schools, explore Jewish life, see homes for sale and plan a weekend in Central New York.",
+    "intro": "We’re Matthew and Leah. Here’s why we chose Syracuse to raise a Jewish family, from the day school in DeWitt to the trails at Green Lakes.",
     "photo": "round-lake"
   },
   {
@@ -11,7 +11,7 @@
     "title": "Schools in Syracuse",
     "photo": "childhood",
     "label": "A parent’s guide",
-    "intro": "Compare Syracuse Hebrew Day School and local public schools. Find tuition, after-school care, seventh-grade placement and courses that earn college credit."
+    "intro": "Start with Syracuse Hebrew Day School, compare J-D, F-M and West Genesee by grade, and find preschool and after-school care."
   },
   {
     "id": "community",
@@ -22,7 +22,7 @@
   },
   {
     "id": "things-to-do",
-    "title": "What are we doing Saturday?",
+    "title": "Things to do in Syracuse",
     "photo": "autumn",
     "label": "The weekend guide",
     "intro": "Make plans for a rainy afternoon, a night downtown or the first warm day when everyone wants to be outside."
@@ -35,18 +35,11 @@
     "intro": "Set a budget, browse listings across Onondaga County and see what buyers paid for nearby homes."
   },
   {
-    "id": "cost-of-living",
-    "title": "What would change each month?",
-    "photo": "office",
-    "label": "Your household budget",
-    "intro": "Compare what you spend now with a house you’re considering. Put in your take-home pay, the actual tax bill and the costs you’d pick up or leave behind."
-  },
-  {
     "id": "neighborhoods",
-    "title": "Take the long way home",
+    "title": "Neighborhoods around Syracuse",
     "photo": "westcott",
-    "label": "Twelve places to explore",
-    "intro": "Drop into a village on market day. Take the route you’d drive to work. Walk a few blocks past the house you saved."
+    "label": "Five places to start",
+    "intro": "Spend a morning in DeWitt, Jamesville, Fayetteville, Camillus or Liverpool. Compare the places you’d go every week."
   },
   {
     "id": "micron",
@@ -68,13 +61,6 @@
     "label": "Tours and showings",
     "photo": "skaneateles-table",
     "intro": "Send Leah a few addresses you’ve saved or the dates you’ll be in town. She can help you compare homes, plan a tour of Syracuse and arrange showings."
-  },
-  {
-    "id": "events",
-    "title": "On the calendar",
-    "label": "Syracuse this week",
-    "photo": "drinks",
-    "intro": "Start with the Jewish Federation calendar, then check the local weekend roundup for live music, festivals and family outings."
   },
   {
     "id": "getting-here",
@@ -99,5 +85,11 @@
     "label": "Jewish Syracuse",
     "intro": "Prepare approved properties for publication. Changes stay on this device until you save the catalog to the site repository.",
     "hidden": true
+  },
+  {
+    "id": "map",
+    "title": "Map of Jewish Syracuse",
+    "intro": "Explore the illustrated map of shuls, schools, parks, hospitals, shops and the eruv around Syracuse.",
+    "photo": "sunrise"
   }
 ]

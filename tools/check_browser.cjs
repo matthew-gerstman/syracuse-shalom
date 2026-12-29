@@ -4,7 +4,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright-core");
 const { validate } = require("../src/js/property");
-const { showAgent } = require("../src/_data/site.json");
+const { showAgent, familyEmail, tldr, jccCalendar } = require("../src/_data/site.json");
 const dates = require("../src/_content/events.json");
 const base = pathToFileURL(path.resolve("_site") + "/");
 async function checkFlights(browser, page) {
@@ -115,9 +115,9 @@ async function checkResponsiveImages(browser) {
         if (request.url().includes("/photos/")) requested.push(request.url());
       });
       await page.goto(new URL("index.html", base).href);
-      await page.locator(".school").scrollIntoViewIfNeeded();
-      const [hero, school] = await page.evaluate(async () => {
-        const photos = [".hero img", ".school img"].map((sel) =>
+      await page.locator("#things-to-do > figure").scrollIntoViewIfNeeded();
+      const [hero, downtown] = await page.evaluate(async () => {
+        const photos = [".home-cover img", "#things-to-do > figure img"].map((sel) =>
           document.querySelector(sel),
         );
         await Promise.all(photos.map((img) => img.decode()));
@@ -130,8 +130,8 @@ async function checkResponsiveImages(browser) {
         pixels(hero) >= width * dpr && pixels(hero) < width * dpr * 1.4,
         hero,
       );
-      if (slow) assert(pixels(school) <= 800, school);
-      for (const key of ["round-lake", "childhood"])
+      if (slow) assert(pixels(downtown) <= 800, downtown);
+      for (const key of ["round-lake", "hanover"])
         assert.equal(
           requested.filter((url) => url.includes("/" + key + "-")).length,
           1,
@@ -177,57 +177,124 @@ const start = async () => {
     const text = (s) => page.innerText(s);
     await go("index.html");
     assert.equal(await text("header .brand"), "Jewish Syracuse");
-    assert.equal(await page.locator(".facts > a").count(), 4);
-    assert.equal(await page.locator(".season-grid > a").count(), 4);
+    assert.equal(await text("#about h2"), "Hi we’re Matthew and Leah.");
+    assert.deepEqual(await page.locator("main h2").allTextContents(), [
+      "Hi we’re Matthew and Leah.",
+      "Jewish Infrastructure",
+      "Things to do",
+      "Housing",
+      "Climate Change",
+      "Active investment",
+      ...(familyEmail ? ["Come over for Shabbat dinner"] : []),
+    ]);
+    const portrait = page.locator("#about .family-print img");
+    await portrait.scrollIntoViewIfNeeded();
+    assert(await portrait.evaluate(async (img) => {
+      await img.decode();
+      return img.currentSrc.includes("/founders-") &&
+        Math.abs(img.clientWidth / img.clientHeight - img.naturalWidth / img.naturalHeight) < 0.01;
+    }));
+    assert.equal(
+      await page.getByRole("link", { name: "JCC calendar", exact: true }).getAttribute("href"),
+      jccCalendar,
+    );
+    assert(!fs.existsSync(path.join("_site", "events.html")));
+    const prints = page.locator(".snapshots .snapshot");
+    assert.deepEqual(
+      await prints.evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
+      [
+        "things-to-do.html", tldr, jccCalendar,
+        "neighborhoods.html", "micron.html", "homes.html#sales",
+      ],
+    );
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    assert(await prints.evaluateAll((links) => links.every((link) =>
+      getComputedStyle(link).transform === "none" &&
+      link.querySelector("img").alt === "" && link.textContent.trim().length > 0
+    )));
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.locator("header").scrollIntoViewIfNeeded();
+    if (familyEmail) {
+      assert.match(await text("#about"), /Shabbat dinner/);
+      const invitation = new URL(await page.getAttribute("#about a", "href"));
+      assert.equal(
+        await page.getAttribute("#shabbat-dinner a", "href"),
+        invitation.href,
+      );
+      assert.equal(invitation.protocol, "mailto:");
+      assert.equal(invitation.pathname, familyEmail);
+      assert.equal(
+        invitation.searchParams.get("subject"),
+        "Shabbat in Syracuse",
+      );
+    }
+    assert.equal(await page.locator(".home-cover a, .home-cover button").count(), 0);
     await page.click(".menu");
     assert(await page.isVisible("nav .mobile-contact"));
     assert(await page.isVisible("nav"));
     await page.keyboard.press("Escape");
     assert(!(await page.isVisible("nav")));
     assert.equal(
-      (await text(".hero h1")).replace(/\s+/g, " "),
+      (await text(".home-cover h1")).replace(/\s+/g, " "),
       "The kind of place you can raise a family",
     );
     assert.equal(
-      await page.locator(".hero .eyebrow, .hero .scroll-link").count(),
+      await page
+        .locator(".home-cover .eyebrow, .home-cover .scroll-link")
+        .count(),
       0,
     );
-    for (const name of ["index", "schools"]) {
-      await go(name + ".html");
-      assert.equal(await text(".school h2"), "Syracuse Hebrew Day School");
+    {
+      await go("schools.html");
+      assert.equal(await text("#schools h2"), "Syracuse Hebrew Day School");
       assert.equal(
-        await page.locator(".school .cta").getAttribute("href"),
+        await page.locator("#schools .link").first().getAttribute("href"),
         "jewish-education.html",
       );
-      for (const [i, section] of [
-        "elementary",
-        "elementary",
-        "middle",
-        "middle",
-        "high",
-      ].entries()) {
-        await page.click('[data-age="' + i + '"]');
-        const panel = page.locator(".age:visible");
-        assert.equal(await panel.getAttribute("id"), "grade-" + i);
-        assert.deepEqual(
-          await panel
-            .locator("a")
-            .evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
-          [
-            "fayetteville-manlius.html#" + section,
-            "jamesville-dewitt.html#" + section,
-          ],
-        );
-      }
-      assert.equal(
-        await page.locator('a[href="skaneateles-schools.html"]').count(),
-        1,
+      const rows = page.locator("#districts tbody tr");
+      assert.equal(await rows.count(), 9);
+      assert.deepEqual(
+        await rows.evaluateAll(async (rows) => Promise.all(rows.map(async (row) => {
+          await row.querySelector("img").decode();
+          return Array.from(row.querySelectorAll("td a"), a => a.textContent.trim());
+        }))),
+        [["A+", "10", "96%"], ["A+", "10", "96%"], ["A", "9", "93%"],
+         ["A−", "7", "93%"], ["A−", "7", "91%"], ["B+", "7", "88%"],
+         ["B+", "8", "93%"], ["B", "6", "89%"], ["C", "By school", "71%"]],
       );
+      const checkSort = async (index, direction) => {
+        const active = page.locator("#districts th[aria-sort]");
+        assert.equal(await active.count(), 1);
+        assert.equal(await active.evaluate(th => th.cellIndex), index);
+        assert.equal(await active.getAttribute("aria-sort"), direction);
+        const arrows = await page.locator("#districts thead span").evaluateAll(spans =>
+          spans.map(span => getComputedStyle(span, "::before").content));
+        assert.deepEqual(arrows, arrows.map((_, i) => i === index
+          ? JSON.stringify(direction === "ascending" ? "↑" : "↓") : "none"));
+      };
+      await checkSort(1, "descending");
+      const links = await rows.locator("td a").evaluateAll(as => as.map(a => a.href));
+      assert.equal(new Set(links).size, 27);
+      const headers = page.locator("#districts thead button");
+      const scroll = page.locator(".district-scroll");
+      assert(await scroll.evaluate(el => el.scrollWidth > el.clientWidth && el.scrollHeight > el.clientHeight));
+      for (const [index, first, reversed] of [
+        [0, "Baldwinsville", "Westhill"], [1, "A+", "C"],
+        [2, "10", "6"], [3, "96%", "71%"],
+      ]) {
+        const button = headers.nth(index);
+        for (const expected of [first, reversed]) {
+          await button.click();
+          await checkSort(index, (expected === first) === (index === 0) ? "ascending" : "descending");
+          assert.equal((await rows.first().locator("a").nth(index).textContent()).trim(), expected);
+          if (index === 2) assert.equal(await rows.last().locator("th a").textContent(), "Syracuse City");
+        }
+      }
+      await rows.getByText("Jamesville-DeWitt", {exact: true}).click();
     }
-    await page.click(".age:visible .district:last-child");
-    await page.waitForURL("**/jamesville-dewitt.html#high");
+    await page.waitForURL("**/jamesville-dewitt.html");
     assert.match(await text("#high"), /Rochester Institute/);
-    await go("index.html");
+    await go("community.html");
     const today = new Intl.DateTimeFormat("sv-SE", {
       timeZone: "America/New_York",
     }).format(new Date());
@@ -240,7 +307,7 @@ const start = async () => {
         [".cta", "visit", /arrange a tour/],
         [".link", "showing", /see homes/],
       ]) {
-        await go("index.html");
+        await go("micron.html");
         await openContact(".closing " + action);
         assert.equal(await value("[name=reason]"), reason);
         await page.click("[data-copy]");
@@ -250,20 +317,55 @@ const start = async () => {
       assert.equal(await page.locator('a[href*="agent.html"]').count(), 0);
       await go("agent.html?reason=showing&budget=350000");
       assert.equal(await page.locator("#contact").count(), 0);
-      assert.equal(await page.getAttribute('meta[name="robots"]', "content"), "noindex");
+      assert.equal(
+        await page.getAttribute('meta[name="robots"]', "content"),
+        "noindex",
+      );
       assert.equal(await page.getAttribute("main .cta", "href"), "visit.html");
     }
-    await go("neighborhoods.html");
-    // The offline map swaps the tile layer for a link, changing the layout.
-    await page.locator("[data-map]").scrollIntoViewIfNeeded();
-    await page.locator(".map-unavailable").waitFor();
-    await page.click('button[data-url="manlius.html"]');
-    assert.equal(
-      await page.getAttribute(".selected a", "href"),
-      "manlius.html",
-    );
-    await page.locator("[data-compare]").first().selectOption("manlius");
-    assert.match(await text("[data-summary]"), /Manlius/);
+    await go("index.html#explore");
+    await page.waitForSelector(".imap-stage.ready");
+    const drawn = require("../src/_data/homeMap.js").places;
+    assert.equal(await page.locator(".imap-place").count(), drawn.length);
+    assert.equal(await page.locator(".imap-place svg").count(), drawn.length);
+    const spot = page.locator(".imap-place").first();
+    const position = () => spot.evaluate((el) => el.style.transform);
+    const rest = await position();
+    await page.locator(".imap-stage").press("ArrowRight");
+    await page.waitForFunction((old) => document.querySelector(".imap-place").style.transform !== old, rest);
+    const stage = await page.locator(".imap-stage").boundingBox();
+    const keyed = await position();
+    await page.mouse.move(stage.x + 200, stage.y + 250);
+    await page.mouse.down();
+    await page.mouse.move(stage.x + 80, stage.y + 170, { steps: 6 });
+    await page.mouse.up();
+    await page.waitForFunction((old) => document.querySelector(".imap-place").style.transform !== old, keyed);
+    assert(!(await page.isVisible(".imap-info")));
+    await page.locator('.imap-place[aria-label="Megaton Games"]').focus();
+    await page.keyboard.press("Enter");
+    assert.match(await text(".imap-info"), /2533 James Street/);
+    assert.match(await page.getAttribute(".imap-info .goto a:last-child", "href"), /maps\/dir/);
+    await page.keyboard.press("Escape");
+    assert(!(await page.isVisible(".imap-info")));
+    await page.click('.imap-zoom [data-z="1"]');
+    assert(await page.isDisabled('.imap-zoom [data-z="1"]'));
+    await page.route("**/maps/syracuse-home.js", (route) => route.abort());
+    await go("index.html");
+    await page.locator("#explore").scrollIntoViewIfNeeded();
+    await page.waitForSelector(".unavailable .imap-fallback");
+    assert(await page.isVisible(".imap-fallback a"));
+    await page.unroute("**/maps/syracuse-home.js");
+    await go("neighborhoods.html#explore");
+    await page.waitForSelector(".imap-stage.ready");
+    assert.equal(await page.locator(".imap-place").count(), drawn.length);
+    assert.equal(await page.locator('[href="#five"], [href="#compare"], [data-compare]').count(), 0);
+    assert(await page.isVisible("#five h2"));
+    const nearby = await page.getAttribute('a[href="map.html?near=camillus"]', "href");
+    await go(nearby + "#explore");
+    await page.waitForSelector(".imap-stage.ready");
+    assert(await page.isDisabled('.imap-zoom [data-z="1"]'));
+    assert.equal(await page.locator(".imap-place").count(), drawn.length);
+    assert(!fs.existsSync(path.join("_site", "cost-of-living.html")));
     await go("homes.html");
     await page.click('[data-max="350000"]');
     assert.match(
@@ -278,20 +380,6 @@ const start = async () => {
       assert.equal(await page.locator("[data-showing]").count(), 0);
       assert.match(await text("[data-search-note]"), /350,000/);
     }
-    await go("cost-of-living.html?price=360000&tax=12000");
-    assert.equal(await value("[name=price]"), "360000");
-    await page.fill("[name=rate]", "0");
-    assert.equal(await text("#housing"), "$2,300");
-    await page.fill("[name=down]", "100");
-    assert.equal(await text("#housing"), "$1,500");
-    await page.click("[data-share]");
-    const saved = await page.evaluate(() => window.copied);
-    assert(saved.includes("#price=360000"));
-    await go("index.html");
-    await page.goto(saved);
-    assert.equal(await text("#housing"), "$1,500");
-    await page.fill("[name=down]", "101");
-    assert(await page.isDisabled("[data-share]"));
     await go("visit.html?shabbat=1");
     await page.selectOption("select", "Summer");
     await page.check("[name=park]");
@@ -316,7 +404,10 @@ const start = async () => {
     } else {
       assert.equal(await page.locator("[data-arrange]").count(), 0);
       assert.match(plan, /open house/);
-      assert.equal(await page.locator('#itinerary a[href="homes.html"]').count(), 1);
+      assert.equal(
+        await page.locator('#itinerary a[href="homes.html"]').count(),
+        1,
+      );
       assert.equal(await page.locator('a[href*="agent.html"]').count(), 0);
     }
     await go("editor.html");
@@ -390,15 +481,17 @@ const start = async () => {
       await page.evaluate(() => document.fonts.ready);
       const metrics = await page.evaluate(() => ({
         scheme: getComputedStyle(document.documentElement).colorScheme,
-        actions: document.querySelector(".hero .pair").getBoundingClientRect()
-          .bottom,
-        caption: document.querySelector(".caption").getBoundingClientRect()
-          .bottom,
+        heading: document
+          .querySelector(".home-cover h1")
+          .getBoundingClientRect().bottom,
+        caption: document
+          .querySelector(".home-cover .location")
+          .getBoundingClientRect().bottom,
         overflow: document.documentElement.scrollWidth > innerWidth + 1,
       }));
       assert.equal(metrics.scheme, "dark");
       assert(
-        metrics.actions <= height && metrics.caption <= height,
+        metrics.heading <= height && metrics.caption <= height,
         "Home content clipped at " + width,
       );
       assert(!metrics.overflow, "Home overflows at " + width);
@@ -417,7 +510,7 @@ const start = async () => {
     console.log(
       "PASS",
       filenames.length,
-      "pages on mobile and desktop, visit, contact, budget, calendar, map, flight, listing and editor flows",
+      "pages on mobile and desktop, visit, contact, calendar, map, flight, listing and editor flows",
     );
   } finally {
     await browser.close();

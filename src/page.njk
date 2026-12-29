@@ -9,6 +9,8 @@ permalink: "{{ item.id }}.html"
 
 {% from 'macros.njk' import arrow, picture, propertyPhoto, cards, more with context -%}
 {% set id = item.id %}{% set title = item.title+' · '+site.name %}{% set canonical = site.origin+'/'+id+'.html' %}
+{% set primary = id in ['index','community','things-to-do','neighborhoods','schools','map'] %}
+{% set mapped = primary or id=='retro' %}
 {% set photoKey = item.photo|localPhoto if item.property else item.photo %}
 {% set preview = images[photoKey or 'round-lake'].standard|fallback %}
 {% set social = site.origin+'/'+('og-image.png' if id=='index' else preview.jpg.url) %}
@@ -64,13 +66,15 @@ permalink: "{{ item.id }}.html"
         document.addEventListener("DOMContentLoaded", () => observer.disconnect(), {once:true});
       })();
     </script>
-    {% if id in ["neighborhoods","index","retro","things-to-do"] %}
-      <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-      <script defer src="vendor/leaflet/leaflet.js"></script>
-    {% endif %}
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/guide.css">
     <script defer src="js/main.js"></script>
+    {% if mapped %}
+      <link rel="stylesheet" href="css/illustrated-map.css">
+      <script defer src="js/illustrated-drawings.js"></script>
+      <script defer src="js/illustrated-map.js"></script>
+    {% endif %}
     {% if item.kind=="flights" %}
       <link rel="stylesheet" href="css/flights.css">
       <script defer src="js/flights.js?v=2"></script>
@@ -85,13 +89,12 @@ permalink: "{{ item.id }}.html"
     <header id="top">
       {% include "brand.njk" %}
       <nav aria-label="Main" id="navigation">{% for key,name in site.nav %}<a href="{{ key }}.html"{% if key==id %} aria-current="page"{% elif key==item.parent %} aria-current="location"{% endif %}>{{ name }}</a>{% endfor %}
-        {% if site.showAgent %}
-          <a class="mobile-contact" href="agent.html">Contact {{ site.agent }} {{ arrow() }}</a>
-        {% else %}
-          <a class="mobile-contact" href="neighborhoods.html">Neighborhoods {{ arrow() }}</a>
-        {% endif %}
+        <a class="mobile-contact" href="index.html#about">About us</a>
+        <a class="mobile-contact" href="visit.html">Plan a visit</a>
       </nav>
-      <a class="cta" href="visit.html">Plan a visit {{ arrow() }}</a>
+      <a class="cta atlas-link" href="map.html"{% if id=='map' %} aria-current="page"{% endif %}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg> Map
+      </a>
       <button class="menu"
               aria-label="Menu"
               aria-expanded="false"
@@ -105,7 +108,7 @@ permalink: "{{ item.id }}.html"
       </button>
     </header>
     <main id="main">
-      {% if id!="index" and item.kind not in ["listing", "flights", "schools"] %}
+      {% if not primary and item.kind not in ["listing", "flights", "schools"] %}
         <section class="intro">
           <div>
             {% if item.parent %}{% set parent = catalog.byId[item.parent] %}<a class="back"
@@ -127,7 +130,7 @@ permalink: "{{ item.id }}.html"
       {% else %}
         {% include "sections/"+id+".njk" %}
       {% endif %}
-      {% if id not in ["agent","editor","credits"] and (site.showAgent or id not in ["index","visit"]) %}
+      {% if not primary and id not in ["agent","editor","credits"] and (site.showAgent or id not in ["index","visit"]) %}
         <section class="closing">
           <div>
             {% if site.showAgent %}
@@ -160,25 +163,14 @@ permalink: "{{ item.id }}.html"
       <section><h3>Explore</h3>{% for key,name in site.nav %}<a href="{{ key }}.html">{{ name }}</a>{% endfor %}</section>
       <section>
         <h3>Make plans</h3>
-        <a href="events.html">Events</a><a href="neighborhoods.html">Neighborhoods</a><a href="cost-of-living.html">Cost calculator</a><a href="getting-here.html">Nonstop flights</a><a href="visit.html">Plan a visit</a>{% if site.showAgent %}<a href="agent.html">Contact {{ site.agent }}</a>{% endif %}
+        <a href="map.html">Interactive map</a><a href="{{ site.tldr }}">Events</a><a href="getting-here.html">Nonstop flights</a><a href="visit.html">Plan a visit</a>
       </section>
       <section>
-        {% if site.showAgent %}
-        <h3>Real estate</h3>
-        Tours and showings through
-        <a href="{{ site.profile }}">{{ site.agent }} {{ arrow() }}</a>{{ site.title }}
-        <br>
-        {{ site.broker }}
-        <br>
-        {{ site.office }}
-        <br>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-        {% else %}
-          <h3>House hunting</h3>
-          <a href="{{ site.search }}">Current listings {{ arrow() }}</a>
-          <a href="buying.html">Before you make an offer</a>
-          <a href="homes.html#sales">Recent sales</a>
-        {% endif %}
+        <h3>Moving here</h3>
+        <a href="index.html#about">About us</a>
+        <a href="micron.html">Local investment</a>
+        <a href="homes.html">Housing market</a>
+        {% if site.showAgent %}<a href="agent.html">Contact {{ site.agent }}</a>{% endif %}
       </section>
       </div>
       <div class="bottom"><a href="https://dos.ny.gov/fair-housing-notice">Equal housing opportunity</a><a href="credits.html">Photography &amp; sources</a><a href="#top">Back to top ↑</a></div>

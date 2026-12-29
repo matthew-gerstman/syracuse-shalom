@@ -10,5 +10,5 @@
     </figure>
   </section>
 {% endfor %}
-{% if id=="retro" %}<section class="band pale"><h2>Plan a shop crawl</h2>{% include "sections/map.njk" %}</section>{% endif %}
+{% if id=="retro" %}{% set mapHeading = 'Plan a shop crawl' %}{% include "sections/home-map.njk" %}{% endif %}
 <section class="band"><h2>Keep exploring</h2><div class="choices">{% for other in catalog.pages|children(item.parent) %}{% if other.id!=id %}<a href="{{ other.id }}.html">{{ other.title }}</a>{% endif %}{% endfor %}<a href="{{ item.parent }}.html">{{ parent.title }} {{ arrow() }}</a></div></section>

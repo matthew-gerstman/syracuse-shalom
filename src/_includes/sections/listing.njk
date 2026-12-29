@@ -32,7 +32,6 @@
         <a href="{{ h.source|escape }}">Original listing {{ arrow() }}</a>
         {% if h.plan %}<a href="{{ h.plan|escape }}">Floor plan {{ arrow() }}</a>{% endif %}
         <a href="https://www.google.com/maps/search/?api=1&amp;query={{ h.address|uris }}">Map and directions {{ arrow() }}</a>
-        <a href="cost-of-living.html?price={{ h.price }}&amp;tax={{ h.tax }}">Monthly cost {{ arrow() }}</a>
         <a href="{{ site.search }}">Nearby listings {{ arrow() }}</a>
       </div>
     </div>

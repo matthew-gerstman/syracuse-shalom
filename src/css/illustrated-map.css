@@ -1,0 +1,62 @@
+.imap { scroll-margin-top: 24px; }
+.imap-title { width: var(--wrap); margin: 0 auto 24px; }
+.imap-stage { --ink: #123b31; --rust: #a5401b; --cream: #f3eddc; position: relative; height: clamp(600px, 88vh, 940px); overflow: hidden; overflow: clip; isolation: isolate; background: var(--cream); color: var(--ink); color-scheme: light; font: 400 16px/1.45 "DM Sans", system-ui, sans-serif; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.imap-stage.drag, .imap-stage.drag * { cursor: grabbing; }
+.imap-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.imap-stage button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+.imap-stage :focus-visible { outline: 3px solid #f4b942; outline-offset: 3px; border-radius: 6px; }
+.imap-stage:focus-visible { outline-offset: -3px; }
+.imap-place { position: absolute; left: 0; top: 0; z-index: 2; width: var(--w); margin-left: calc(var(--w) / -2); display: grid; justify-items: center; transition: opacity .2s; }
+.imap-place .art { display: block; width: var(--s); height: var(--s); transition: transform .28s cubic-bezier(.3, 1.8, .5, 1); transform-origin: 50% 90%; }
+.imap-place .name { font-weight: 600; font-size: 12.5px; line-height: 1.12; text-align: center; margin-top: 1px; text-shadow: 0 0 3px var(--cream), 0 0 3px var(--cream), 0 0 6px var(--cream), 0 0 6px var(--cream); text-wrap: balance; }
+.imap-place:is(:hover, :focus-visible, .open) { z-index: 5; }
+.imap-place:is(:hover, :focus-visible, .open) .art { transform: scale(1.32); }
+.imap-place:is(:hover, .open) .art svg { animation: imap-rock 1.1s ease-in-out infinite; transform-origin: 50% 80%; }
+.imap-place.near .art { transform: translateY(-5px) scale(1.07); }
+.imap-stage.busy .imap-place:not(.near, .open, :hover) { opacity: .55; }
+@keyframes imap-rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.imap-town { position: absolute; left: 0; top: 0; z-index: 2; font: 500 21px/1 Fraunces, Georgia, serif; letter-spacing: -.02em; white-space: nowrap; pointer-events: none; text-shadow: 0 0 4px var(--cream), 0 0 4px var(--cream), 0 0 9px var(--cream); }
+.imap-town > * { display: block; transform: translate(-50%, -50%); }
+.imap-town.city { font: italic 400 38px/1 Fraunces, Georgia, serif; }
+.imap-town.eruv { font: italic 400 24px/1 Fraunces, Georgia, serif; color: var(--rust); pointer-events: auto; }
+.imap-stage .imap-town.eruv button { font: inherit; color: inherit; text-shadow: inherit; }
+.imap-hood { position: absolute; left: 0; top: 0; z-index: 3; padding: 5px 11px; border-radius: 20px; background: var(--ink); color: var(--cream); font: 500 16px/1.1 Fraunces, Georgia, serif; pointer-events: none; white-space: nowrap; }
+.imap-info { position: absolute; left: 0; top: 0; z-index: 8; width: 270px; padding: 13px 16px 14px; background: #fffdf6; border-radius: 12px; box-shadow: 0 10px 34px #1c3a3540; font-size: 14px; pointer-events: none; cursor: auto; }
+.imap-info.kept { pointer-events: auto; }
+.imap-info strong { display: block; font: 500 21px/1.1 Fraunces, Georgia, serif; letter-spacing: -.02em; }
+.imap-info p { margin: 5px 0 0; font-size: inherit; }
+.imap-info address { margin-top: 5px; font-style: normal; color: #54705f; }
+.imap-info .goto { display: flex; gap: 16px; margin-top: 8px; }
+.imap-info .goto a { color: var(--rust); font-weight: 600; }
+.imap-zoom { position: absolute; right: 22px; bottom: 34px; z-index: 4; display: grid; border-radius: 10px; overflow: hidden; background: #fffdf6; box-shadow: 0 3px 14px #1c3a3530; }
+.imap-zoom[hidden] { display: none; }
+.imap-stage .imap-zoom button { width: 44px; height: 42px; font-size: 22px; }
+.imap-stage .imap-zoom button:disabled { opacity: .35; cursor: default; }
+.imap-zoom button + button { border-top: 1px solid #d9d8c5; }
+.imap-credit { position: absolute; right: 12px; bottom: 8px; z-index: 3; font-size: 11.5px; color: #40594e; text-shadow: 0 0 4px var(--cream), 0 0 4px var(--cream); }
+.imap-fallback { position: relative; z-index: 6; display: none; padding: 32px; }
+.imap-stage.unavailable { height: auto; cursor: auto; touch-action: auto; }
+.imap-stage.unavailable .imap-fallback { display: block; }
+.imap-stage.unavailable :is(canvas, .imap-place, .imap-town, .imap-zoom, .imap-credit) { display: none; }
+@media (max-width: 740px) {
+  .imap-stage { height: 72vh; height: 72svh; min-height: 420px; }
+  .imap-place .name { display: none; } .imap-place.open .name, .imap-stage.close .imap-place .name { display: block; font-size: 11px; }
+  .imap-town { font-size: 16px; } .imap-town.city { font-size: 24px; } .imap-town.eruv { font-size: 18px; }
+  .imap-info { left: 14px; right: 14px; top: auto; bottom: 34px; width: auto; transform: none !important; }
+  .imap-zoom { bottom: auto; top: 14px; right: 14px; display: flex; } .imap-zoom button + button { border: 0; border-left: 1px solid #d9d8c5; }
+}
+@media (prefers-reduced-motion: reduce) { .imap-place, .imap-place * { animation: none !important; transition: none !important; } }
+
+.drawing { display: block; width: 100%; height: 100%; overflow: visible; stroke: #1c3a35; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.drawing .r { fill: #d65a31; } .drawing .g { fill: #f4b942; } .drawing .t { fill: #46a19a; } .drawing .b { fill: #2f6796; }
+.drawing .p { fill: #f2a593; } .drawing .l { fill: #7ba653; } .drawing .c { fill: #fffaf0; } .drawing .d { fill: #1c3a35; }
+.drawing .v { fill: #8f70ad; } .drawing .s { fill: #a9d8dc; } .drawing .w { fill: #a66a3d; } .drawing .n { fill: #eda65c; }
+.drawing .q { fill: #3fb5ac; } .drawing .e { fill: #9db0b8; }
+.drawing .k { fill: none; } .drawing .x { stroke: none; } .drawing .thin { stroke-width: 1.3; } .drawing .fine { stroke-width: 1.4; } .drawing .fat { stroke-width: 3.2; }
+.drawing .light { stroke: #fffaf0; }
+.drawing .branch { fill: none; stroke-width: 7; } .drawing .branch.in { stroke: #f4b942; stroke-width: 3.6; }
+.drawing .frame { fill: none; stroke: #d65a31; stroke-width: 3.4; }
+.drawing text { font: 700 16px "Arial Hebrew", "Noto Sans Hebrew", Arial, sans-serif; text-anchor: middle; }
+.drawing .halo * { fill: #fffaf0 !important; stroke: #fffaf0 !important; stroke-width: 8 !important; }
+.drawing .halo text { display: none; }
+.drawing .halo .k, .drawing .halo .branch *, .drawing .halo .frame * { fill: none !important; }

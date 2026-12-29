@@ -5,10 +5,6 @@ module.exports = function (config) {
     config.addPassthroughCopy({
       ["src/" + path]: path === "public" ? "." : path,
     });
-  config.addPassthroughCopy({
-    "node_modules/leaflet/dist": "vendor/leaflet",
-    "node_modules/leaflet/LICENSE": "vendor/leaflet/LICENSE",
-  });
   config.addWatchTarget("tools/tokens.json");
   config.addWatchTarget("src/_content");
   config.addGlobalData("tokens", () =>

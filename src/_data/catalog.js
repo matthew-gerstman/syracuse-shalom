@@ -43,6 +43,5 @@ module.exports = () => {
     places,
     byId,
     events: read("events"),
-    stops: read("stops"),
   };
 };

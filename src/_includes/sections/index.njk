@@ -1,149 +1,128 @@
-<section class="hero">
-  {{ picture('round-lake', 'hero') }}
-  <h1>
-    The kind of
-    <br class="small">
-    place
-    <br class="wide">
-    you can <em>raise a family</em>
-  </h1>
-  <p>A Hebrew day school. Top public schools.<br>Shabbat with friends. Summers at the lake.</p>
-  <div class="pair"><a href="#schools" class="cta">Explore the schools {{ arrow() }}</a><a href="homes.html" class="link">See homes {{ arrow() }}</a></div>
-  <div class="spread">
-    <div class="caption">
-      <svg viewBox="0 0 20 24"
-           fill="none"
-           stroke="currentColor"
-           stroke-width="1.6"
-           aria-hidden="true">
-        <path d="M18 9c0 5-8 13-8 13S2 14 2 9a8 8 0 1116 0Z" />
-        <circle cx="10" cy="9" r="2.8" />
-      </svg>Round Lake, Green Lakes State Park
-    </div>
+{% macro snapshot(url,key,label) %}
+  <a class="snapshot" href="{{ url }}">
+    {{ picture(key,'snapshot') }}
+    <span>{{ label }}</span>
+  </a>
+{% endmacro %}
+<section class="home-cover">
+  {{ picture('round-lake','hero') }}
+  <div class="cover-copy">
+    <h1>The kind of place<br> you can <em>raise<br> a family</em></h1>
   </div>
+  <div class="location">Round Lake &nbsp; / &nbsp; Green Lakes State Park</div>
 </section>
-{% include "sections/facts.njk" %}
-{% include "sections/schools.njk" %}
-{% include "sections/community.njk" %}
-<section id="weekend" class="week">
-  <div class="eyebrow">Things to do</div>
-  <div class="spread">
-    <h2>What are we doing <em>this weekend?</em></h2>
-    <a class="link" href="{{ site.tldr }}">This week on TLDR Syracuse {{ arrow() }}</a>
-  </div>
-  <div class="stories">
-    <article class="story">
-      <div class="photo">{{ picture('challah', 'story') }}</div>
-      <div class="when">Friday night</div>
-      <h3>Shabbat at five.</h3>
-      <p>At Temple Concord’s Simchat Shabbat, little kids get the first service. Dinner follows at 5:30. Check the monthly date and reserve ahead.</p>
-      <a class="link" href="shabbat.html">Plan for Shabbat {{ arrow() }}</a></article>
-    <article class="story">
-      <div class="photo">{{ picture('popcorn', 'story') }}</div>
-      <div class="when">Saturday afternoon</div>
-      <h3>Rain in the forecast?</h3>
-      <p>At Destiny USA, you can ride an antique carousel, try the ropes course at WonderWorks and still make the IMAX matinee.</p>
-      <a class="link" href="destiny.html">Inside Destiny USA {{ arrow() }}</a></article>
-    <article class="story">
-      <div class="photo">{{ picture('cocktails', 'story') }}</div>
-      <div class="when">Saturday night</div>
-      <h3>Table for two.</h3>
-      <p>Save some stretch bread for the last of the hot tomato oil at Pastabilities. Then head around the corner to Awful Al’s for live music.</p>
-      <a class="link" href="date-night.html">Two nights out downtown {{ arrow() }}</a></article>
-  </div>
-</section>
-<section class="band">
-  <div class="spread">
-    <h2>Another weekend?</h2>
-    {{ more('things-to-do', 'All city guides') }}
-  </div>
-  <div class="picks">
-    {% for key,photo,label,detail in [
-      ['retro','cabinets','Games, comics & vinyl','Hunt for a Nintendo cartridge downtown, then dig through the record bins at the Sound Garden.'],
-      ['family-days','aquarium','Kids’ day out','Explore Harborview Aquarium, the MOST and the Rosamond Gifford Zoo.'],
-      ['bookstores','shelves','The used book trail','Give yourself an hour in the stacks at Books End on James Street.'],
-      ['shows','night','A night downtown','Catch a touring Broadway show at the Landmark Theatre.']
-    ] %}
-      <a href="{{ key }}.html">
-        <figure>{{ picture(photo) }}</figure>
-        <div><h3>{{ label }}</h3><p>{{ detail }}</p></div>
-        {{ arrow() }}
-      </a>
-    {% endfor %}
-  </div>
-</section>
-<section class="band seasons">
-  <div class="eyebrow">Lakes, trails &amp; orchards</div>
-  <h2>A year <em>outdoors.</em></h2>
-  <div class="season-grid">
-    {% for key,photo,season,place in [
-      ['outdoors','thornden','Spring','The lily pond at Thornden Park'],
-      ['finger-lakes','boat','Summer','Out on Skaneateles Lake'],
-      ['autumn','leaves','Fall','Apple picking near LaFayette'],
-      ['climate','winter','Winter','Cross-country skiing at Highland Forest']
-    ] %}
-      <a href="{{ key }}.html">
-        <figure>{{ picture(photo) }}</figure>
-        <h3>{{ season }} {{ arrow() }}</h3>
-        <p>{{ place }}</p>
-      </a>
-    {% endfor %}
-  </div>
-</section>
-<section class="visit">
-  <figure>
-    {{ picture('skaneateles-table', 'half') }}
+{% set familyContact = 'mailto:' + site.familyEmail + '?subject=Shabbat%20in%20Syracuse' %}
+<section class="letter" id="about">
+  <figure class="family-print">
+    {{ picture('founders','portrait') }}
+    <figcaption>Matthew &amp; Leah</figcaption>
   </figure>
   <div>
-    <div class="eyebrow">Homes in Central New York</div>
-    <h2>How many people <em>for dinner?</em></h2>
-    <p>Four on a Tuesday, fourteen for Passover? Picture the table with both leaves in. Then see what’s for sale in your price range.</p>
-    <div class="pair">{{ more('homes', 'See homes and recent sales') }}{% if site.showAgent %}<a class="link" href="agent.html?reason=showing">Ask Leah about homes {{ arrow() }}</a>{% endif %}</div>
+    <p class="overline">About us</p>
+    <h2>Hi we’re Matthew <em>and Leah.</em></h2>
+    <p>We’re originally from New York City. After October 7th we saw the way people we once trusted became cruel towards Jews. We were tired of dealing with the protest of the week and a city that seemed to be losing its mind.</p>
+    <p>We wanted kids and we wanted to raise them somewhere safe, somewhere affordable, and somewhere we’d enjoy living.</p>
+    <p class="letter-turn">We found Syracuse.</p>
+    <p>The more we learned about Syracuse, the harder it was to understand why more people weren’t moving here.</p>
+    <p>We came here to build a community and that’s what we’re trying to do with this website.</p>
+    {% if site.familyEmail %}
+      <p>If you’re thinking about moving here, or just want to come over for Shabbat dinner, reach out to us at <a class="family-email" href="{{ familyContact | escape }}">{{ site.familyEmail | escape }}</a>.</p>
+    {% else %}
+      {{ more('shabbat','Spend Shabbat in Syracuse') }}
+    {% endif %}
   </div>
 </section>
-{% include "sections/inventory.njk" %}
-<section class="band pale budget">
-  <div>
-    <div class="eyebrow">Cost of living</div>
-    <h2>What would change each month?</h2>
+<section id="why" aria-labelledby="infrastructure-heading">
+  <div class="why">
+    <h2 id="infrastructure-heading">Jewish <em>Infrastructure</em></h2>
+    <p>Whatever your level of observance, Syracuse can accommodate your family. There are four established synagogues, plus Chabad. There’s kosher meat at Wegmans and Trader Joe’s. The <a class="eruv-link" href="https://www.stocsyracuse.org/eruv">Syracuse eruv</a> includes all four synagogues, Chabad, the JCC and Hillel at Syracuse University.</p>
+    <p>The Hebrew day school teaches grades K–6. The JCC has preschool, daycare, and afterschool activities. There are excellent public schools in the area.</p>
   </div>
-  <div>
-    <p>Take a house you like and put its mortgage, property taxes and heating bills next to what you pay now. Adjust for childcare, commuting and changes in pay.</p>
-    {{ more('cost-of-living', 'Compare two budgets') }}
-  </div>
+  {% include "sections/home-map.njk" %}
 </section>
-<section class="band">
-  <div class="eyebrow">Neighborhoods &amp; villages</div>
-  <div class="spread">
-    <h2>Twelve places to explore</h2>
-    {{ more('neighborhoods', 'Compare neighborhoods') }}
-  </div>
-  {% include "sections/map.njk" %}
-</section>
-<section class="visit reverse">
-  <figure>{{ picture('sunrise', 'half') }}</figure>
+<section class="season-story" id="things-to-do">
+  <figure>{{ picture('hanover','half') }}</figure>
   <div>
-    <div class="eyebrow">Why Syracuse now</div>
-    <h2>What’s taking shape <em>in Clay?</em></h2>
-    <p>In July 2026, Micron poured the first concrete for its chip factory in Clay, north of Syracuse. It’s the first phase of a planned $100 billion investment.</p>
-    <p>Downtown, founders have a new home at INSPYRE. The Creekwalk leads to another project, the new Harborview Aquarium.</p>
-    <div class="pair">
-      {{ more('micron', 'Follow the investment') }}
-      {{ more('careers', 'Explore local jobs') }}
-      {{ more('inner-harbor', 'The waterfront') }}
+    <h2>Things <em>to do</em></h2>
+    <p>Syracuse surprises you. There are five places within a 30 minute drive to buy a Nintendo 64. There are bars, record stores, and giant bookstores. There are theaters where you can catch a play or musical. There’s a science museum and a brand-new aquarium. There are tons of nature trails. The mall has a theme park inside of it.</p>
+    <div class="snapshots">
+      {{ snapshot('things-to-do.html','controllers','Things to do') }}
+      {{ snapshot(site.tldr,'saxophone','This week’s events') }}
+      {{ snapshot(site.jccCalendar,'swimmers','JCC calendar') }}
     </div>
   </div>
 </section>
-<section class="article">
+<section class="price-story" id="cost">
   <div>
-    <div class="eyebrow">Your first visit</div>
-    <h2>Leave Sunday morning open.</h2>
-    <p>Pick a school, take a walk and find a place for dinner. Save a little time for the street you liked enough to walk twice.</p>
-    <p>Flying in? Syracuse has nonstop service to JFK and LaGuardia, plus Boston, Chicago, Denver and more.</p>
-    <div class="pair">
-      <a class="cta" href="visit.html">Build your weekend {{ arrow() }}</a>
-      {{ more('getting-here', 'All nonstop flights') }}
+    <h2>Housing</h2>
+    <p>I like to joke that the best way to get to know Syracuse is through Zillow.</p>
+    <p>The median home in the city of Syracuse sold for about <strong>$210,000</strong>. Yes, really.</p>
+    <p>In nearby Liverpool, a <a class="sale-link" href="https://www.realtor.com/realestateandhomes-detail/126-River-Park-Dr_Liverpool_NY_13090_M33475-45640">four-bedroom, two-bath house</a> sold for $284,900 in December 2026.</p>
+  </div>
+  <table>
+    <caption>Median home sale price by city <span>September–November 2026 · Redfin</span></caption>
+    <tbody>
+      <tr><th scope="row"><a href="https://www.redfin.com/city/18606/NY/Syracuse/housing-market">Syracuse</a></th><td>$210,000</td></tr>
+      <tr><th scope="row"><a href="https://www.redfin.com/city/30749/NY/New-York/housing-market">New York City</a></th><td>$874,000</td></tr>
+      <tr><th scope="row"><a href="https://www.redfin.com/city/17151/CA/San-Francisco/housing-market">San Francisco</a></th><td>$1,699,000</td></tr>
+    </tbody>
+  </table>
+  <div class="snapshots">
+    {{ snapshot('neighborhoods.html','westcott','Neighborhoods') }}
+  </div>
+</section>
+<section class="season-story" id="climate">
+  <figure>{{ picture('winter','half') }}</figure>
+  <div>
+    <h2>Climate <em>Change</em></h2>
+    <p>If you like four seasons, this is the place to be. Syracuse has a proper spring, summer, fall and winter. Particularly winter.</p>
+    <p>When we were thinking about where to raise a family, we were also thinking about what that place would look like in 30 years.</p>
+    <p>We liked being far inland, away from coastal storm surges, with fresh water close by. The city gets its drinking water primarily from Skaneateles Lake, one of the Finger Lakes.</p>
+    <details class="home-sources">
+      <summary>Water and climate sources</summary>
+      <a href="https://www.syr.gov/Departments/Water/Water-FAQs">City water supply</a>
+      <a href="https://www.syr.gov/Departments/NBD/Planning-and-Sustainability/Planning-Initiatives/Climate-Vulnerability-Interactive-Maps">Heat and flood maps</a>
+    </details>
+  </div>
+</section>
+<section class="change" id="investment">
+  <div>
+    <h2>Active <em>investment</em></h2>
+    <p>Micron is building its first New York memory chip factory in Clay, just north of Syracuse. The company plans to invest up to $100 billion here over the life of the project.</p>
+    <p>But you don't need to know about chips or AI to see it. In the last year, a Trader Joe’s opened a mile from our house. The movie theater at Destiny USA got a complete renovation. A new aquarium opened at the Inner Harbor. The airport keeps adding <a class="flight-link" href="getting-here.html">nonstop flights</a>.</p>
+    <p>You can feel that this is a place people are investing in.</p>
+    <div class="snapshots">
+      {{ snapshot('micron.html','silicon','Micron’s plans') }}
+      {{ snapshot('homes.html#sales','living','Recent home sales') }}
     </div>
   </div>
-  <figure>{{ picture('hanover', 'half') }}</figure>
+  <div class="journal">
+    <a href="https://www.tldrsyracuse.com/p/the-mizpah-wine-bar-syracuse-opens">
+      <small>Montgomery Street · July 2026</small>
+      <h3>The Mizpah {{ arrow() }}</h3>
+      <p>After decades sitting mostly empty, the former First Baptist Church reopened as a wine bar and event space under the original stained glass.</p>
+    </a>
+    <a href="https://www.vipstructures.com/the-post-apartments-ribbon-cutting/">
+      <small>Clinton Square · November 2026</small>
+      <h3>The Post Apartments {{ arrow() }}</h3>
+      <p>The rooms where the Post-Standard used to print and ship newspapers now hold 72 apartments.</p>
+    </a>
+    <a href="https://www.harborviewaquarium.com/">
+      <small>Inner Harbor · December 2026</small>
+      <h3>Harborview Aquarium {{ arrow() }}</h3>
+      <p>The new aquarium opened on Solar Street. Its exhibits follow the water from glacial lakes to the open ocean.</p>
+    </a>
+  </div>
+  <figure>{{ picture('sunrise','listing') }}</figure>
 </section>
+{% if site.familyEmail %}
+<section class="season-story" id="shabbat-dinner">
+  <figure>{{ picture('friday','half') }}</figure>
+  <div>
+    <h2>Come over for <em>Shabbat dinner</em></h2>
+    <p>If you’re coming to Syracuse and don’t know anyone here yet, send us a note. Tell us a little about yourselves and when you’ll be in town.</p>
+    <p>We’d love to meet you.</p>
+    <p><a class="family-email" href="{{ familyContact | escape }}">{{ site.familyEmail | escape }}</a></p>
+  </div>
+</section>
+{% endif %}

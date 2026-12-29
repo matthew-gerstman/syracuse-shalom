@@ -41,7 +41,6 @@ PAGES = [
     "schools",
     "climate",
     "community",
-    "cost-of-living",
     "micron",
     "neighborhoods",
     "visit",
@@ -216,10 +215,13 @@ def check_links(failures: list[str]) -> None:
     if not SITE["showAgent"]:
         hidden.add("agent")
         private = [SITE[key].lower() for key in ("agent", "email", "profile", "listings", "office", "broker")]
-        private.append(SITE["agent"].split()[0].lower())
+        # First names appear in the founders’ introduction. Keep brokerage details private.
         for path in SITE_DIR.rglob("*"):
             if path.suffix in {".html", ".js", ".xml", ".json", ".txt"}:
                 content = path.read_text().lower()
+                names = re.sub(r"matthew (?:(?:<em>)?and leah\.|&amp; leah</figcaption>)", "", content) if path.name == "index.html" else content
+                if re.search(r"\b" + re.escape(SITE["agent"].split()[0].lower()) + r"\b", names):
+                    failures.append(f"Agent name visible in {path.relative_to(SITE_DIR)}")
                 if any(value in content for value in private):
                     failures.append(f"Agent information visible in {path.relative_to(SITE_DIR)}")
     expected = [f"{ORIGIN}/{p}.html" for p in PAGES if p not in hidden]

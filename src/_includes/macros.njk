@@ -26,6 +26,8 @@
   {% set priority = eager or shape=='hero' %}
   {% set slots = {
     hero: '100vw',
+    snapshot: '150px',
+    portrait: '(max-width: 740px) 72vw, (max-width: 1050px) 35vw, 380px',
     half: '(max-width: 580px) 100vw, (max-width: 850px) 50vw, 52vw',
     story: '(max-width: 580px) 91vw, (max-width: 850px) 37vw, 30vw',
     listing: '(max-width: 520px) 90vw, 80vw'
@@ -35,7 +37,7 @@
       {{ sources(photo.portrait, '100vw', '(max-width: 580px) and (orientation: portrait)', true) }}
     {% endif %}
     {{ sources(photo.standard, slots[shape] if priority else 'auto, '+slots[shape], '', priority) }}
-    <img src="{{ fallback.jpg.url }}" alt="{{ alt or photos[key][0] }}"
+    <img src="{{ fallback.jpg.url }}" alt="{{ '' if shape=='snapshot' else (alt or photos[key][0]) }}"
          width="{{ fallback.width }}" height="{{ fallback.height }}"
          {% if priority %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
   </picture>

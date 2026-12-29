@@ -10,13 +10,14 @@
   "listings": "https://www.homes.com/real-estate-agents/leah-gerstman/f1f2cer/",
   "profile": "https://www.huntrealestate.com/bio/leahgerstman",
   "calendar": "https://www.jewishfederationcny.org/community-calendar",
-  "tldr": "https://www.tldrsyracuse.com/p/things-to-do-in-syracuse-this-week",
+  "tldr": "https://www.tldrsyracuse.com/archive",
+  "jccCalendar": "https://jccsyr.org/smartguide?departments=Community+Programming",
   "nav": {
-    "schools": "Schools",
     "community": "Jewish life",
+    "schools": "Schools",
     "things-to-do": "Things to do",
-    "homes": "Homes",
-    "micron": "Why Syracuse"
+    "neighborhoods": "Neighborhoods"
   },
-  "search": "https://www.realtor.com/realestateandhomes-search/Onondaga-County_NY"
+  "search": "https://www.realtor.com/realestateandhomes-search/Onondaga-County_NY",
+  "familyEmail": "contact@jewishsyracuse.com"
 }
