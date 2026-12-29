@@ -1,5 +1,12 @@
 [
   {
+    "id": "map-builder",
+    "title": "Map builder",
+    "intro": "Edit the starting view, places and controls for each illustrated Syracuse map.",
+    "photo": "round-lake",
+    "hidden": true
+  },
+  {
     "id": "index",
     "title": "Raising a family in Syracuse, New York",
     "intro": "We’re Matthew and Leah. Here’s why we chose Syracuse to raise a Jewish family, from the day school in DeWitt to the trails at Green Lakes.",

@@ -8,6 +8,7 @@ const layers = {
   retro: "Nostalgia",
   weekend: "Days out",
   dinner: "Food & drink",
+  transit: "Travel",
 };
 const places = [];
 function add(layer, id, title, lat, lng, address, detail, url, tags = "") {
@@ -439,6 +440,10 @@ add(
   "https://www.tldrsyracuse.com/p/the-mizpah-wine-bar-syracuse-opens",
   "bars",
 );
+add("transit", "airport", "Syracuse Hancock International Airport", 43.11118, -76.10632,
+  "1000 Col. Eileen Collins Blvd, Syracuse", "Nonstop flights from Syracuse.", "getting-here.html");
+add("transit", "station", "Regional Transportation Center", 43.0767, -76.1691,
+  "1 Walsh Circle, Syracuse", "Amtrak and intercity buses.", "https://www.amtrak.com/stations/syr");
 const areas = [
   ["dewitt", "DeWitt", 43.036, -76.071, "Census area"],
   [

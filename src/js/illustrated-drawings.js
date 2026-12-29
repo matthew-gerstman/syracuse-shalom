@@ -69,7 +69,16 @@ const DRAWINGS = {
   mall: `<circle class="c" cx="17" cy="19" r="7"/><circle class="g" cx="29" cy="12" r="7.500"/><circle class="c" cx="41" cy="14" r="7"/><circle class="g" cx="48" cy="22" r="6.500"/><circle class="c" cx="25" cy="22" r="7"/><circle class="c" cx="37" cy="23" r="7"/><path class="c" d="M9 25h46l-6 36H15z"/><path class="r" d="M9 25h9l3 36h-6zM27 25h10l-1.500 36h-7zM46 25h9l-6 36h-6z"/>`,
   landmark: `<path class="g" d="M3 58V17Q32-6 61 17v41z"/><path class="d" d="M10 58V23q22-14 44 0v35z"/><path class="r" d="M10 58V23q8-6 20-7-2 26-12 34v8zM54 58V23q-8-6-20-7 2 26 12 34v8z"/><path class="n" d="M8 52h48v7H8z"/><path class="g x" d="M32 27l2.500 5.500 6 .7-4.500 4 1.300 6L32 40l-5.300 3.200 1.300-6-4.500-4 6-.7z"/>`,
 };
+const dining = `<circle class="c" cx="33" cy="33" r="20"/><circle class="g" cx="33" cy="33" r="14"/><path class="k fat" d="M3 10v15q4 7 8 0V10M7 10v46M60 56V9q-8 6-6 25h6"/><path class="r" d="M25 29q10-8 16 2l-4 8-12-2z"/>`;
+Object.assign(DRAWINGS, {
+  bistro:dining, oaks:dining, pasta:dining, voltage:DRAWINGS.megaton,
+  comics:DRAWINGS.melodies, books:DRAWINGS.library,
+  carvel:`<path class="n" d="M16 26h32L32 62z"/><circle class="p" cx="32" cy="19" r="16"/><path class="c" d="M15 25h34q6 10-5 10l-9-3-9 3q-15 0-11-10z"/>`,
+  mizpah:`<path class="s" d="M6 14h52L32 42z"/><path class="r" d="M13 21h38L32 42z"/><path class="k fat" d="M32 42v16m-13 1h26M30 28L53 4"/><circle class="l" cx="42" cy="16" r="6"/>`,
+  airport:`<path class="b" d="M27 22V9q5-14 10 0v13l24 16v6l-24-7v14l8 6v4l-13-3-13 3v-4l8-6V37L3 44v-6z"/>`,
+  station:`<path class="k fat" d="M22 46L10 62m32-16 12 16M13 58h38"/><rect class="t" x="10" y="4" width="44" height="48" rx="10"/><rect class="c" x="15" y="13" width="34" height="18" rx="3"/><path class="k" d="M32 13v18"/><circle class="g" cx="21" cy="41" r="4"/><circle class="g" cx="43" cy="41" r="4"/>`,
+});
 const drawing = (id) =>
-  `<svg class="drawing" viewBox="-5 -5 74 74" aria-hidden="true"><g class="halo">${DRAWINGS[id]}</g><g>${DRAWINGS[id]}</g></svg>`;
+  `<svg class="drawing" viewBox="-5 -5 74 74" aria-hidden="true"><g class="halo">${DRAWINGS[id] || DRAWINGS.landmark}</g><g>${DRAWINGS[id] || DRAWINGS.landmark}</g></svg>`;
 window.mapDrawing = drawing;
 })();

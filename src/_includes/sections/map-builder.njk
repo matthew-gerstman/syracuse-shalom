@@ -1,0 +1,68 @@
+<section class="builder">
+  <div class="builder-top">
+    <h1>Map <em>builder</em></h1>
+    <div class="builder-actions">
+      <button id="reset-map">Reset page</button>
+      <button id="export-maps">Download JSON</button>
+      <button id="save-maps" hidden>Save to project</button>
+    </div>
+  </div>
+  <div class="builder-layout">
+    <div class="builder-panel">
+      <label>Page<select id="map-page">{% for key, entry in mapPresets %}<option value="{{ key }}">{{ entry.title }}</option>{% endfor %}</select></label>
+      <form id="map-settings">
+        <fieldset>
+          <legend>Starting view</legend>
+          <label>Boundaries<select name="boundaries"><option value="neighborhoods">Neighborhoods</option><option value="districts">School districts</option><option value="none">None</option></select></label>
+          <div id="district-settings">
+            <label>Open on<select name="district"><option value="">All districts</option>{% for d in schoolMap %}<option>{{ d.name }}</option>{% endfor %}</select></label>
+            <label>When selected<select name="selection"><option value="schools">Zoom and show schools</option><option value="highlight">Zoom and highlight only</option></select></label>
+          </div>
+          <div class="builder-pair">
+            <label>Center<select name="center"></select></label>
+            <label>Zoom<select name="zoom"><option value="wide">Wide</option><option value="medium">Medium</option><option value="close">Close</option></select></label>
+          </div>
+          <details><summary>Phone defaults</summary>
+            <div class="builder-pair">
+              <label>Center<select name="mobileCenter"></select></label>
+              <label>Zoom<select name="mobileZoom"><option value="">Inherit</option><option value="wide">Wide</option><option value="medium">Medium</option><option value="close">Close</option></select></label>
+            </div>
+          </details>
+        </fieldset>
+        <fieldset>
+          <legend>Show on arrival</legend>
+          <label class="check"><input name="eruv" type="checkbox">Eruv boundary</label>
+          <div id="builder-layers"></div>
+          <details><summary>Individual places</summary><div id="place-overrides"></div></details>
+        </fieldset>
+        <fieldset>
+          <legend>Appearance</legend>
+          <label>Place names<select name="labels"><option value="auto">Automatic</option><option value="always">Always visible</option><option value="hidden">On selection only</option></select></label>
+          <div class="builder-pair">
+            <label>Icons<select name="iconSize"><option value="0.75">Small</option><option value="1">Regular</option><option value="1.25">Large</option></select></label>
+            <label>Height<select name="height"><option value="compact">Compact</option><option value="regular">Regular</option><option value="full">Full</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Visitor controls</legend>
+          <label class="check"><input type="checkbox" name="controls">Show layer menu</label>
+          <details id="filter-options"><summary>Layers visitors can change</summary><label class="check"><input type="checkbox" name="changeBoundaries">Boundaries</label>
+            <label class="check"><input type="checkbox" name="toggleEruv">Eruv</label><div id="builder-filters"></div></details>
+        </fieldset>
+      </form>
+    </div>
+    <div class="builder-preview">
+      <div class="builder-bar">
+        <div role="group" aria-label="Preview size">
+          <button id="wide-view" aria-pressed="true">Desktop</button>
+          <button id="phone-view" aria-pressed="false">Phone</button>
+        </div>
+        <button id="take-view">Use current view</button>
+      </div>
+      <div class="builder-frame">{% include "sections/home-map.njk" %}</div>
+      <p id="builder-message" role="status"></p>
+    </div>
+  </div>
+  <p class="builder-help">Drafts stay in this browser. To apply them, save all page settings to <code>src/_data/mapPresets.json</code> and rebuild the site.</p>
+  <script type="application/json" id="map-presets">{{ mapPresets | jsonAttr | safe }}</script>
+</section>

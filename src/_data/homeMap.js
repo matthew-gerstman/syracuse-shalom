@@ -2,6 +2,8 @@
 const { places } = require("./atlas.js");
 
 const names = {
+  airport: "SYR Airport", station: "Amtrak & buses", oaks: "The Oaks", carvel: "Carvel",
+  voltage: "Voltage", comics: "Play the Game", books: "Books End",
   jcc: "JCC", shds: "Hebrew Day School", early: "JCC preschool", concord: "Temple Concord",
   adath: "Adath Yeshurun", cbscs: "Beth Sholom", shaarei: "Sha’arei Torah", chabad: "Chabad House",
   hillel: "Hillel", wegmans: "Wegmans", trader: "Trader Joe’s", price: "Price Chopper",
@@ -28,11 +30,23 @@ const shops = [
   },
 ];
 
-const listed = Object.entries(names).map(([id, name]) => {
-  const place = places.find((p) => p.id === id);
-  if (!place) throw new Error("Unknown place " + id);
-  const { title, lat, lng, address, detail, url } = place;
-  return { id, name, title, lat, lng, address, detail, url };
-});
-
-module.exports = { places: [...listed, ...shops] };
+const layers = {
+  synagogues: "Synagogues & Chabad", education: "Jewish education", jewish: "JCC & Hillel",
+  food: "Kosher dining", grocery: "Groceries", school: "Public schools",
+  health: "Hospitals", nature: "Parks & trails", weekend: "Attractions",
+  retro: "Retro shops & books", dinner: "Restaurants & bars", transit: "Travel",
+};
+function category({id, layer}) {
+  if (layer === "jewish" && !["jcc","hillel"].includes(id)) return "synagogues";
+  if (["shds","early"].includes(id)) return "education";
+  if (["canal","onondaga","lake","beach","thornden"].includes(id)) return "nature";
+  return layer;
+}
+const listed = [...places, ...shops.map(p => ({...p, layer:"retro"}))].map(p => ({
+  ...p, layer: category(p), name: names[p.id] || p.name || p.title,
+}));
+const centers = {
+  syracuse: ["Syracuse",43.044,-76.15], downtown: ["Downtown",43.048,-76.151],
+  east: ["East Side",43.042,-76.1], eruv: ["Eruv",43.035,-76.096],
+};
+module.exports = { places: listed, layers, centers };

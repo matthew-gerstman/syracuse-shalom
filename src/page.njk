@@ -9,8 +9,8 @@ permalink: "{{ item.id }}.html"
 
 {% from 'macros.njk' import arrow, picture, propertyPhoto, cards, more with context -%}
 {% set id = item.id %}{% set title = item.title+' · '+site.name %}{% set canonical = site.origin+'/'+id+'.html' %}
-{% set primary = id in ['index','community','things-to-do','neighborhoods','schools','map','school-map'] %}
-{% set mapped = primary or id=='retro' %}
+{% set primary = id in ['index','community','things-to-do','neighborhoods','schools','map','school-map','map-builder'] %}
+{% set mapped = mapPresets[id] or id=='map-builder' %}
 {% set photoKey = item.photo|localPhoto if item.property else item.photo %}
 {% set preview = images[photoKey or 'round-lake'].standard|fallback %}
 {% set social = site.origin+'/'+('og-image.png' if id=='index' else preview.jpg.url) %}
@@ -74,6 +74,10 @@ permalink: "{{ item.id }}.html"
       <link rel="stylesheet" href="css/illustrated-map.css">
       <script defer src="js/illustrated-drawings.js"></script>
       <script defer src="js/illustrated-map.js"></script>
+      {% if id=='map-builder' %}
+        <link rel="stylesheet" href="css/map-builder.css">
+        <script defer src="js/map-builder.js"></script>
+      {% endif %}
     {% endif %}
     {% if item.kind=="flights" %}
       <link rel="stylesheet" href="css/flights.css">

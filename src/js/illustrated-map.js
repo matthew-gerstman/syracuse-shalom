@@ -2,11 +2,12 @@
 // drawn at true scale. Each place gets a small drawing near its address, with a
 // line back to the exact spot when the drawing has to step aside.
 (() => {
-const stage = document.querySelector(".imap-stage");
+const section = document.querySelector(".imap");
+const stage = section?.querySelector(".imap-stage");
 if (!stage || !window.mapDrawing) return;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
-const $ = (s, el = stage) => el.querySelector(s);
+
 const make = (html) => {
   const t = document.createElement("template");
   t.innerHTML = html.trim();
@@ -103,7 +104,7 @@ function loadMap(D) {
   };
 }
 
-function camera() {
+function camera(stage) {
   const v = { x: 0, y: 0, k: 0.04, W: 0, H: 0, R: 1 };
   v.sx = (x) => v.W / 2 + (x - v.x) * v.k;
   v.sy = (y) => v.H / 2 - (y - v.y) * v.k;
@@ -254,44 +255,118 @@ const TOWNS = [
   ["Liverpool", 43.1165, -76.222], ["Camillus", 43.0315, -76.29], ["DeWitt", 43.0655, -76.0475],
   ["Fayetteville", 43.0322, -75.9955], ["Manlius", 42.9965, -75.972], ["Jamesville", 42.988, -76.0725],
 ];
-function start(D) {
-const section = stage.closest(".imap");
-const districts = JSON.parse(section.querySelector("[data-districts]")?.textContent || "null");
-const picker = document.querySelector(".school-tools select");
+const read = key => JSON.parse(section.querySelector("[data-"+key+"]")?.textContent || "null");
+const catalog = read("places"), centers = read("centers"), areas = read("areas");
+const districtData = read("districts"), layers = read("layers");
+const toolbar = section.querySelector(".map-toolbar");
+const picker = toolbar.querySelector("select");
+const panel = toolbar.querySelector("details");
+const options = toolbar.querySelector(".map-options");
+const params = new URLSearchParams(location.search);
+const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const requested = districtData?.find(d => slug(d.name) === params.get("district"));
+const near = areas.find(area => area.id === params.get("near"));
+const levels = ["wide", "medium", "close"];
+const preset = read("map-settings");
+const template = stage.cloneNode(true);
+let config, dispose, currentView;
+function visible(p, settings) {
+  return !settings.exclude?.includes(p.id) &&
+    (settings.include?.includes(p.id) || settings.layers.includes(p.layer));
+}
+function render(settings) {
+  config = structuredClone(settings);
+  if (requested) {
+    config.boundaries = "districts";
+    config.district = requested.name;
+    if (!config.layers.includes("school")) config.layers.push("school");
+  }
+  if (params.has("eruv")) config.eruv = true;
+  options.replaceChildren();
+  const controls = config.controls ? (config.filters || Object.keys(layers)) : [];
+  if (config.controls && config.changeBoundaries) {
+    const boundary = document.createElement("select");
+    boundary.setAttribute("aria-label", "Map boundaries");
+    for (const [key,title] of [["neighborhoods","Neighborhoods"],["districts","School districts"],["none","No boundaries"]]) {
+      boundary.add(new Option(title, key));
+    }
+    boundary.value = config.boundaries;
+    boundary.onchange = () => {
+      config.boundaries = boundary.value;
+      config.district = picker.value = "";
+      picker.hidden = config.boundaries !== "districts";
+      mount();
+    };
+    options.append(boundary);
+  }
+  for (const layer of [...controls, ...(config.controls && config.toggleEruv !== false ? ["eruv"] : [])]) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = layer;
+    input.checked = layer === "eruv" ? config.eruv : config.layers.includes(layer);
+    input.onchange = () => {
+      if (layer === "eruv") config.eruv = input.checked;
+      else if (input.checked) config.layers.push(layer);
+      else config.layers = config.layers.filter(key => key !== layer);
+      mount(currentView?.());
+    };
+    label.append(input, layer === "eruv" ? "Eruv" : layers[layer]);
+    options.append(label);
+  }
+  panel.hidden = !options.childElementCount;
+  panel.open = false;
+  picker.hidden = config.boundaries !== "districts";
+  toolbar.hidden = panel.hidden && picker.hidden;
+  picker.value = picker.hidden ? "" : config.district || "";
+  mount();
+}
+function mount(view) {
+  if (!window.syracuseHome) return;
+  dispose?.();
+  const next = template.cloneNode(true);
+  section.querySelector(".imap-stage").replaceWith(next);
+  start(window.syracuseHome, next, view);
+}
+function start(D, stage, previous) {
+const $ = s => stage.querySelector(s);
+const districts = config.boundaries === "districts" ? districtData : null;
+const showEruv = config.eruv;
+stage.dataset.labels = config.labels || "auto";
+stage.dataset.height = config.height || "regular";
+$(".imap-credit").hidden = !showEruv;
 let selected = null;
 if (districts) {
   D = { ...D, regions: districts.map((d,i) => ({...d, kind:"district", tint:i % TINTS.length})) };
-}
-const listed = JSON.parse(section.querySelector("[data-places]").textContent)
-  .filter(p => !districts || !["jd", "fm", "wg"].includes(p.id));
-const areas = JSON.parse(section.querySelector("[data-areas]").textContent);
-const params = new URLSearchParams(location.search);
-const near = areas.find((area) => area.id === params.get("near"));
+} else if (config.boundaries === "none") D = {...D, regions:[]};
+const listed = catalog.filter(p => visible(p,config) && (!districts || p.layer !== "school"));
 const map = loadMap(D), [ground, over] = stage.querySelectorAll("canvas");
-const g = ground.getContext("2d"), c = over.getContext("2d"), v = camera();
+const g = ground.getContext("2d"), c = over.getContext("2d"), v = camera(stage);
 const small = () => v.W < 740;
 const info = $(".imap-info");
-// The part of the map shown first, in metres: the city, the eruv, DeWitt and Fayetteville.
-const HOME = { x: 1616, y: 220, w: 17000, h: 12700 };
-const startView = near
-  ? { center: map.project(near.lat, near.lng), level: 2 }
-  : params.has("eruv")
-    ? { center: map.project(43.035, -76.096), level: 2 }
-    : section.hasAttribute("data-overview")
-      ? { center: map.project(43.044, -76.15), level: 0 }
-      : { center: [HOME.x, HOME.y], level: 1 };
-let level = startView.level, hood = null, open = null, dirty = true, saved = [];
+const HOME = { w: 17000, h: 12700 };
+function startingView() {
+  if (near) return { center:map.project(near.lat, near.lng), level:2 };
+  if (params.has("eruv")) return { center:map.project(...centers.eruv.slice(1)), level:2 };
+  const key = (small() && config.mobileCenter) || config.center;
+  const point = catalog.find(p=>p.id===key) || areas.find(p=>p.id===key);
+  const center = Array.isArray(key) ? key : point ? map.project(point.lat, point.lng)
+    : map.project(...(centers[key] || centers.syracuse).slice(1));
+  const zoom = (small() && config.mobileZoom) || config.zoom;
+  return {center, level: levels.indexOf(zoom)};
+}
+let level, hood = null, open = null, dirty = true, saved = [];
 
 function makePlace(p) {
   const [mx, my] = p.point || map.project(p.lat, p.lng);
-  const el = make(`<button type="button" class="imap-place" aria-label="${safe(p.title)}"><span class="art">${window.mapDrawing(p.id)}</span><span class="name">${safe(p.name)}</span></button>`);
+  const el = make(`<button type="button" class="imap-place" aria-label="${safe(p.title)}"><span class="art">${window.mapDrawing(p.id, p.layer)}</span><span class="name">${safe(p.name)}</span></button>`);
   if (p.point) el.classList.add("campus");
   stage.append(el);
   return { ...p, el, mx, my, region: map.regionAt(mx, my) };
 }
 const landmarks = listed.map(makePlace);
 let places = landmarks;
-const townLabels = districts ? districts.map(d => ({
+const townLabels = config.boundaries === "none" ? [] : districts ? districts.map(d => ({
   name:d.name, at:d.center, cls:"district",
 })) : [
   ...TOWNS.map(([name, lat, lng]) => ({ name, at: name === "Liverpool" ? map.project(43.1075, -76.2) : map.project(lat, lng) })),
@@ -300,7 +375,7 @@ const townLabels = districts ? districts.map(d => ({
 const labels = [
   ...townLabels,
   { name: "The eruv", at: map.project(43.0225, -76.1175), cls: "eruv" },
-].map((l) => {
+].filter(l => showEruv || l.cls !== "eruv").map((l) => {
   const el = make(`<div class="imap-town ${l.cls || ""}">${l.cls === "eruv" ? '<button type="button">The eruv</button>' : `<span>${l.name}</span>`}</div>`);
   if (l.cls === "district") {
     const button = make('<button type="button"></button>');
@@ -316,7 +391,7 @@ stage.append(chip);
 const spread = [0, 1].map((n) => {
   const all = places.map((p) => (n ? p.my : p.mx));
   if (districts) for (const d of districts) all.push(d.center[n]);
-  return [Math.min(...all), Math.max(...all)];
+  return all.length ? [Math.min(...all), Math.max(...all)] : [-8000,8000];
 });
 
 // Shuffle the drawings until lines are short, nothing crosses and the eruv shows.
@@ -404,10 +479,14 @@ function scale(n) {
 
 // Positions are worked out once per zoom level, over the whole map, so that
 // dragging only slides them. Units are screen pixels measured from the map's origin.
+function hideNames() {
+  return config.labels === "hidden" || (config.labels !== "always" && small() && level < 2);
+}
 function layout() {
+  stage.classList.toggle("no-names", hideNames());
   const k = v.k;
-  const s = small() ? [26, 32, 44][level] : clamp(v.W / 30, 40, 60) * [0.85, 1, 1.2][level];
-  const w = small() && level < 2 ? s : Math.max(s, 82);
+  const s = (config.iconSize || 1) * (small() ? [26, 32, 44][level] : clamp(v.W / 30, 40, 60) * [0.85, 1, 1.2][level]);
+  const w = hideNames() ? s : Math.max(s, 82);
   stage.classList.toggle("close", level === 2);
   const items = [];
   for (const p of places) {
@@ -426,7 +505,7 @@ function layout() {
     l.box = { ax: l.at[0] * k, ay: -l.at[1] * k, w: el.offsetWidth + 10, h: el.offsetHeight + 4, first: 1 };
     items.push(l.box);
   }
-  if (districts) {
+  if (districts || !showEruv || !places.length) {
     // Pack only illustrated places; district names are anchored inside their boundaries.
     const bounds = [spread[0][0]*k-400,-spread[1][1]*k-400,spread[0][1]*k+400,-spread[1][0]*k+400];
     const fixed = [];
@@ -440,7 +519,7 @@ function layout() {
       b.hidden = l.el.hidden;
     }
     pack(places.map(p=>p.box), bounds, fixed.map(b=>[b.x-b.w/2,b.y-b.h/2,b.x+b.w/2,b.y+b.h/2]));
-    return items;
+    return items.map(({x,y,w,h,s,hidden}) => ({x,y,w,h,s,hidden}));
   }
   const bounds = [spread[0][0] * k - 260, -spread[1][1] * k - 260, spread[0][1] * k + 260, -spread[1][0] * k + 260];
   // The eruv on a coarse grid, so asking "inside?" a million times stays quick.
@@ -463,36 +542,37 @@ function layout() {
   return items.map((i) => ({ x: i.x, y: i.y, w: i.w, h: i.h, s: i.s }));
 }
 function arrange() {
+  stage.classList.toggle("no-names", hideNames());
   if (saved[level]) {
     stage.classList.toggle("close", level === 2);
     places.forEach((p, i) => {
       const { s } = saved[level][i];
       p.el.style.setProperty("--s", s + "px");
-      p.el.style.setProperty("--w", (small() && level < 2 ? s : Math.max(s, 82)) + "px");
+      p.el.style.setProperty("--w", (hideNames() ? s : Math.max(s, 82)) + "px");
     });
   } else saved[level] = layout();
   [...places, ...labels].forEach((q, i) => (q.box = saved[level][i]));
-  if (districts) for (const l of labels) l.el.hidden = l.box.hidden;
+  for (const l of labels) l.el.hidden = !!l.box.hidden;
   stage.querySelectorAll("[data-z]").forEach((b) => (b.disabled = level + +b.dataset.z < 0 || level + +b.dataset.z > 2));
 }
 // Keep the middle of the view among the places.
 function hold() {
   if (districts) {
-    v.x = clamp(v.x, ...spread[0]);
-    v.y = clamp(v.y, ...spread[1]);
+    v.x = clamp(v.x, -35000, 30000);
+    v.y = clamp(v.y, -38000, 42000);
     return;
   }
   const f = map.frame;
   [v.x, v.y] = [v.x, v.y].map((at, n) => {
     const half = (n ? v.H : v.W) / 2 / v.k;
-    return clamp(clamp(at, ...spread[n]), f[n] + half, f[n + 2] - half);
+    return clamp(at, f[n] + half, f[n + 2] - half);
   });
 }
 const at = (q) => [v.sx(0) + q.box.x, v.sy(0) + q.box.y];
 function paint() {
   dirty = false;
   paintGround(g, v, map, { streets: 0.2, relief: 0.3, land: "#f6eed6", hood: 0.5, town: 0.24 });
-  paintEruv(g, v, map, { width: small() ? 3 : 4.4, fill: "#ffc34a66" });
+  if (showEruv) paintEruv(g, v, map, { width: small() ? 3 : 4.4, fill: "#ffc34a66" });
   v.screen(c);
   c.clearRect(0, 0, v.W, v.H);
   if (selected) {
@@ -561,7 +641,7 @@ function show(p, kept) {
   info.style.transform = `translate(${clamp(left, 12, v.W - w - 12)}px,${clamp(y - h / 2, 12, v.H - h - 12)}px)`;
 }
 function bindPlace(p) {
-  p.el.onpointerenter = (e) => { if (!drag && e.pointerType === "mouse" && !info.classList.contains("kept")) { setHood(null); show(p); } };
+  p.el.onpointerenter = (e) => { if (!drag && performance.now() > hoverAfter && e.pointerType === "mouse" && !info.classList.contains("kept")) { setHood(null); show(p); } };
   p.el.onpointerleave = () => { if (!info.classList.contains("kept")) show(null); };
   p.el.onfocus = () => {
     if (!p.el.matches(":focus-visible")) return;
@@ -592,11 +672,12 @@ function selectDistrict(name) {
   places = landmarks;
   selected = null;
   picker.value = name;
+  config.district = name;
   const d = districts.find(q => q.name === name);
   if (d) {
     const region = map.regions.find(q => q.name === name);
     const bounds = [...region.box];
-    const schools = d.schools.map(school => {
+    const schools = (config.layers.includes("school") && config.selection !== "highlight" ? d.schools : []).map(school => {
       const [x,y] = school.point;
       bounds[0] = Math.min(x,bounds[0]); bounds[1] = Math.min(y,bounds[1]);
       bounds[2] = Math.max(x,bounds[2]); bounds[3] = Math.max(y,bounds[3]);
@@ -615,7 +696,7 @@ function selectDistrict(name) {
   resize();
 }
 if (districts) picker.onchange = () => selectDistrict(picker.value);
-$(".imap-town.eruv button").onclick = () => {
+if (showEruv) $(".imap-town.eruv button").onclick = () => {
   show(null);
   info.hidden = false;
   info.innerHTML = "<strong>The eruv</strong><p>Inside this line, you can carry and push a stroller on Shabbat. It includes all four synagogues, Chabad, the JCC and Hillel.</p><p class=\"goto\"><a href=\"https://www.stocsyracuse.org/eruv\">Check this week’s status</a></p>";
@@ -626,7 +707,7 @@ $(".imap-town.eruv button").onclick = () => {
 };
 
 // Dragging can begin anywhere, including on a drawing. A drag is never a click.
-let drag = null, dragged = false;
+let drag = null, dragged = false, hoverAfter = 0;
 stage.addEventListener("pointerdown", (e) => {
   dragged = false;
   if (e.button || e.target.closest(".imap-zoom,.imap-info")) return;
@@ -654,9 +735,13 @@ stage.addEventListener("pointermove", (e) => {
   const r = stage.getBoundingClientRect();
   setHood(map.regionAt(v.wx(e.clientX - r.left), v.wy(e.clientY - r.top)) || null);
 });
-const release = () => { drag = null; stage.classList.remove("drag"); };
-addEventListener("pointerup", release);
-addEventListener("pointercancel", release);
+const release = () => {
+  if (dragged) hoverAfter = performance.now() + 180;
+  drag = null;
+  stage.classList.remove("drag");
+};
+stage.addEventListener("pointerup", release);
+stage.addEventListener("pointercancel", release);
 stage.addEventListener("pointerleave", () => setHood(null));
 stage.addEventListener("click", (e) => {
   if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
@@ -694,14 +779,21 @@ stage.querySelectorAll("[data-z]").forEach((b) => (b.onclick = () => {
 function resize() {
   v.measure();
   saved = [];
-  level = startView.level;
+  const startView = startingView();
+  level = selected ? 1 : startView.level;
   v.k = scale(level);
   [v.x, v.y] = startView.center;
-  if (districts) [v.x, v.y] = [1150, 0];
+
   if (selected) {
     const [l,b,r,t] = selected.bounds;
     v.x = (l+r)/2;
     v.y = (b+t)/2;
+  }
+  if (previous) {
+    [v.x,v.y] = previous.center;
+    level = levels.indexOf(previous.zoom);
+    v.k = scale(level);
+    previous = null;
   }
   hold();
   arrange();
@@ -718,21 +810,29 @@ const check = () => {
   if (sameWidth) { v.measure(); dirty = true; paint(); }
   else resize();
 };
-check();
+if (districts && picker.value) {
+  selectDistrict(picker.value);
+  size = stage.clientWidth + "x" + stage.clientHeight;
+} else check();
 $(".imap-zoom").hidden = false;
-new ResizeObserver(() => { clearTimeout(soon); soon = setTimeout(check, 120); }).observe(stage);
+const observer = new ResizeObserver(() => { clearTimeout(soon); soon = setTimeout(check, 120); });
+observer.observe(stage);
+dispose = () => { observer.disconnect(); clearTimeout(soon); picker.onchange = null; };
+currentView = () => ({center:[Math.round(v.x), Math.round(v.y)],zoom:levels[level],district:picker.value});
 map.relief.decode().then(wake, () => {});
 stage.classList.add("ready");
 }
 
+window.syracuseMap = {render, visible, catalog, layers, centers, areas, view: () => currentView?.()};
+render(preset);
 // The map data is large, so it loads when the map is nearly in view.
-const fail = () => stage.classList.add("unavailable");
+const fail = () => section.querySelector(".imap-stage").classList.add("unavailable");
 new IntersectionObserver((entries, watcher) => {
   if (!entries.some((e) => e.isIntersecting)) return;
   watcher.disconnect();
   const script = document.createElement("script");
   script.src = "maps/syracuse-home.js";
-  script.onload = () => document.fonts.ready.then(() => start(window.syracuseHome)).catch((e) => { fail(); throw e; });
+  script.onload = () => document.fonts.ready.then(() => mount()).catch((e) => { fail(); throw e; });
   script.onerror = fail;
   document.head.append(script);
 }, { rootMargin: "600px" }).observe(stage);

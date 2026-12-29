@@ -211,7 +211,7 @@ def check_no_junk_pages(failures: list[str]) -> None:
 
 
 def check_links(failures: list[str]) -> None:
-    hidden = {"editor", "school-map"}
+    hidden = {"editor", "school-map", "map-builder"}
     if not SITE["showAgent"]:
         hidden.add("agent")
         private = [SITE[key].lower() for key in ("agent", "email", "profile", "listings", "office", "broker")]

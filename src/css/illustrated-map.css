@@ -73,7 +73,8 @@
   padding-block: 24px;
   flex-wrap: wrap;
 }
-.school-tools h1 { font-size: clamp(34px,4vw,68px); }
+.school-tools h1 em {color:var(--copper)}
+.school-tools h1 { text-shadow:none; font-size: clamp(34px,4vw,68px); }
 .school-tools select {
   width:auto;
   padding: 12px 20px;
@@ -94,3 +95,38 @@
   .school-tools {padding-block:16px;}
   .school-tools select {width:100%;}
 }
+
+.map-toolbar {
+  width:var(--wrap);
+  margin:0 auto 16px;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+.map-toolbar :is(summary,select) {
+  border:1px solid var(--rule);
+  border-radius:24px;
+  background:var(--field);
+  color:var(--ink);
+  cursor:pointer;
+  font:600 15px/1.4 "DM Sans",sans-serif;
+  padding:11px 17px;
+  width:auto;
+  max-width:100%;
+}
+.map-toolbar summary { width:fit-content; }
+.map-toolbar details[open] { flex:1 1 320px; }
+.map-options {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));
+  gap:4px 15px;
+  padding:10px 0;
+}
+.map-options label { display:flex; align-items:center; gap:6px; font-size:15px; cursor:pointer; min-height:36px; }
+.map-options input { width:17px; height:17px; accent-color:var(--copper); }
+.imap-stage[data-height=compact] {height:clamp(320px,50svh,540px);min-height:0}
+.imap-stage[data-height=full] {height:92svh;}
+.imap-stage.no-names .imap-place:not(.open) .name {display:none}
+.imap-stage:not(.no-names) .imap-place .name {display:block}
+.imap-stage[data-labels=hidden] .imap-place.open .name {display:none}

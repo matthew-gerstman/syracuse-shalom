@@ -332,8 +332,10 @@ const start = async () => {
     await go("index.html#explore");
     await page.waitForSelector(".imap-stage.ready");
     const drawn = require("../src/_data/homeMap.js").places;
-    assert.equal(await page.locator(".imap-place").count(), drawn.length);
-    assert.equal(await page.locator(".imap-place svg").count(), drawn.length);
+    const presets = require("../src/_data/mapPresets.json");
+    const countFor = key => drawn.filter(p => presets[key].layers.includes(p.layer)).length;
+    assert.equal(await page.locator(".imap-place").count(), countFor("index"));
+    assert.equal(await page.locator(".imap-place svg").count(), countFor("index"));
     const spot = page.locator(".imap-place").first();
     const position = () => spot.evaluate((el) => el.style.transform);
     const rest = await position();
@@ -347,12 +349,17 @@ const start = async () => {
     await page.mouse.up();
     await page.waitForFunction((old) => document.querySelector(".imap-place").style.transform !== old, keyed);
     assert(!(await page.isVisible(".imap-info")));
+    await go("retro.html#explore");
+    await page.waitForSelector(".imap-stage.ready");
+    assert.equal(await page.locator(".imap-place").count(), countFor("retro"));
+    assert.equal(await page.locator(".imap-town.eruv").count(), 0);
     await page.locator('.imap-place[aria-label="Megaton Games"]').focus();
     await page.keyboard.press("Enter");
     assert.match(await text(".imap-info"), /2533 James Street/);
     assert.match(await page.getAttribute(".imap-info .goto a:last-child", "href"), /maps\/dir/);
     await page.keyboard.press("Escape");
     assert(!(await page.isVisible(".imap-info")));
+    await page.click('.imap-zoom [data-z="-1"]');
     await page.click('.imap-zoom [data-z="1"]');
     assert(await page.isDisabled('.imap-zoom [data-z="1"]'));
     await page.route("**/maps/syracuse-home.js", (route) => route.abort());
@@ -363,7 +370,7 @@ const start = async () => {
     await page.unroute("**/maps/syracuse-home.js");
     await go("school-map.html");
     await page.waitForSelector("#explore .imap-stage.ready");
-    const picker = page.locator(".school-tools select");
+    const picker = page.locator(".map-toolbar select");
     const districts = require("../src/_data/schoolMap.json");
     for (const district of districts) {
       await picker.selectOption({label: district.name});
@@ -383,7 +390,7 @@ const start = async () => {
     assert.equal(await page.locator(".imap-place.campus").count(), 5);
     await go("neighborhoods.html#explore");
     await page.waitForSelector(".imap-stage.ready");
-    assert.equal(await page.locator(".imap-place").count(), drawn.length);
+    assert.equal(await page.locator(".imap-place").count(), countFor("neighborhoods"));
     assert.equal(await page.locator('[href="#five"], [href="#compare"], [data-compare]').count(), 0);
     assert(await page.isVisible("#five h2"));
     const nearby = await page.getAttribute('a[href="map.html?near=camillus"]', "href");
@@ -392,6 +399,39 @@ const start = async () => {
     assert(await page.isDisabled('.imap-zoom [data-z="1"]'));
     assert.equal(await page.locator(".imap-place").count(), drawn.length);
     assert(!fs.existsSync(path.join("_site", "cost-of-living.html")));
+    await go("map.html?district=jamesville-dewitt#explore");
+    await page.waitForSelector(".imap-stage.ready");
+    assert.equal(await page.locator(".imap-place.campus").count(), 5);
+    await page.locator(".map-toolbar summary").click();
+    await page.getByLabel("Map boundaries").selectOption("none");
+    assert.equal(await page.locator(".imap-town.district").count(), 0);
+    await go("map-builder.html");
+    await page.waitForSelector(".imap-stage.ready");
+    const preset = page.locator("#map-page");
+    assert.equal(await page.locator("#map-page option").count(), Object.keys(presets).length);
+    for (const id of Object.keys(presets)) {
+      await preset.selectOption(id);
+      assert.equal(await page.locator(".imap-town.eruv").count(), Number(presets[id].eruv));
+      assert.equal(await page.locator(".imap-place svg").count(), await page.locator(".imap-place").count());
+    }
+    await preset.selectOption("index");
+    await page.locator("#map-settings [name=eruv]").uncheck();
+    await page.locator("#map-settings [name=boundaries]").selectOption("none");
+    const checkedLayers = page.locator("#builder-layers input:checked");
+    while (await checkedLayers.count()) await checkedLayers.first().uncheck();
+    assert.equal(await page.locator(".imap-place").count(),0);
+    await page.click("#phone-view");
+    await page.click("#take-view");
+    await page.reload();
+    await page.waitForSelector(".imap-stage.ready");
+    assert.equal(await page.locator(".imap-place").count(), 0);
+    const [download] = await Promise.all([page.waitForEvent("download"),page.click("#export-maps")]);
+    const exported = JSON.parse(fs.readFileSync(await download.path(),"utf8"));
+    assert.deepEqual(exported.index.layers, []);
+    assert.deepEqual(exported.schools,presets.schools);
+    assert(Array.isArray(exported.index.mobileCenter));
+    await page.click("#reset-map");
+    assert.equal(await page.locator(".imap-place").count(),countFor("index"));
     await go("homes.html");
     await page.click('[data-max="350000"]');
     assert.match(

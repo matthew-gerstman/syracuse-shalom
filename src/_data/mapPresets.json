@@ -1,0 +1,156 @@
+{
+  "index": {
+    "title": "Homepage",
+    "boundaries": "neighborhoods",
+    "layers": [
+      "synagogues",
+      "education",
+      "jewish",
+      "food",
+      "grocery"
+    ],
+    "center": "jcc",
+    "zoom": "medium",
+    "eruv": true,
+    "controls": false,
+    "mobileCenter": "eruv"
+  },
+  "community": {
+    "title": "Jewish life",
+    "boundaries": "neighborhoods",
+    "layers": [
+      "synagogues",
+      "education",
+      "jewish",
+      "food",
+      "grocery"
+    ],
+    "center": "eruv",
+    "zoom": "medium",
+    "eruv": true,
+    "controls": true
+  },
+  "schools": {
+    "title": "Schools",
+    "boundaries": "districts",
+    "layers": [
+      "education",
+      "jewish",
+      "school"
+    ],
+    "center": "syracuse",
+    "zoom": "medium",
+    "eruv": true,
+    "controls": true,
+    "exclude": [
+      "hillel"
+    ],
+    "filters": [
+      "school",
+      "education",
+      "jewish",
+      "synagogues",
+      "grocery"
+    ]
+  },
+  "neighborhoods": {
+    "title": "Neighborhoods",
+    "boundaries": "neighborhoods",
+    "layers": [
+      "synagogues",
+      "education",
+      "jewish",
+      "food",
+      "grocery",
+      "school",
+      "health"
+    ],
+    "center": "syracuse",
+    "zoom": "wide",
+    "eruv": true,
+    "controls": true
+  },
+  "things-to-do": {
+    "title": "Things to do",
+    "boundaries": "none",
+    "layers": [
+      "nature",
+      "weekend",
+      "retro",
+      "dinner"
+    ],
+    "center": "downtown",
+    "zoom": "wide",
+    "eruv": false,
+    "controls": true,
+    "filters": [
+      "nature",
+      "weekend",
+      "dinner",
+      "retro",
+      "transit"
+    ]
+  },
+  "retro": {
+    "title": "Retro shops",
+    "boundaries": "none",
+    "layers": [
+      "retro"
+    ],
+    "center": "downtown",
+    "zoom": "close",
+    "eruv": false,
+    "controls": true,
+    "filters": [
+      "retro",
+      "dinner",
+      "weekend"
+    ],
+    "toggleEruv": false
+  },
+  "map": {
+    "title": "Full map",
+    "boundaries": "neighborhoods",
+    "layers": [
+      "synagogues",
+      "education",
+      "jewish",
+      "food",
+      "grocery",
+      "school",
+      "health",
+      "nature",
+      "weekend",
+      "retro",
+      "dinner",
+      "transit"
+    ],
+    "center": "syracuse",
+    "zoom": "wide",
+    "eruv": true,
+    "controls": true,
+    "changeBoundaries": true
+  },
+  "school-map": {
+    "title": "District preview",
+    "boundaries": "districts",
+    "layers": [
+      "synagogues",
+      "education",
+      "jewish",
+      "food",
+      "grocery",
+      "school",
+      "health",
+      "nature",
+      "weekend",
+      "retro",
+      "dinner",
+      "transit"
+    ],
+    "center": "east",
+    "zoom": "medium",
+    "eruv": true,
+    "controls": true
+  }
+}
