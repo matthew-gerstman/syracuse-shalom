@@ -53,10 +53,19 @@ for rec in shapefile.Reader(str(districts)).iterShapeRecords():
     rings = [encode(r.coords) for p in parts for r in [p.exterior,*p.interiors]]
     schools = []
     for r in rows:
-        if r[1]!=code:
+        # The sheriff's education program is not a public school campus.
+        if r[1]!=code or r[0]=='362859006467':
             continue
         title = r[2].title().replace('Dewitt','DeWitt').replace('Lafayette','LaFayette').replace('Mckinley','McKinley')
+        title = title.replace('Institute Of Technology At', 'Institute of Technology at').replace('Steam At', 'STEAM at').replace('Stem At', 'STEM at').replace('Academy At', 'Academy at')
         schools.append(dict(name=title, address=r[4].title()+', '+r[5].title().replace('Dewitt','DeWitt')+' NY '+r[7],point=project(float(r[13]),float(r[12]))))
+    # STEAM opened after the 2024–25 NCES release. Use the historic building's
+    # Warren Street marker. https://www.wgpfoundation.org/historic-markers/lincoln-hall/
+    if code == '3628590' and not any('STEAM HIGH' in s['name'].upper() for s in schools):
+        schools.append(dict(name='Syracuse STEAM High School',
+                            address='701 S Warren St, Syracuse NY 13202',
+                            point=project(-76.150733, 43.042630),
+                            url='https://steam.syracusecityschools.com/'))
     regions.append(dict(name=name, rings=rings, center=project(label.x,label.y), schools=sorted(schools,key=lambda s:s['name'])))
 regions.sort(key=lambda d:d['name'])
 out=Path(__file__).resolve().parents[1]/'src/_data/schoolMap.json'

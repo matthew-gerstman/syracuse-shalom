@@ -370,6 +370,9 @@ const start = async () => {
       assert.equal(await page.locator(".imap-place.campus svg").count(), district.schools.length);
       assert.equal(await page.locator(".imap-place:not(.campus)").count(), drawn.length - 3);
     }
+    await picker.selectOption({label: "Syracuse City"});
+    assert.equal(await page.locator('.campus[aria-label="Syracuse STEAM High School"]').count(), 1);
+    assert.equal(await page.locator('.campus[aria-label*="Sheriff"]').count(), 0);
     await picker.selectOption({label: "Jamesville-DeWitt"});
     await page.locator(".imap-place.campus").first().click();
     await page.waitForSelector(".imap-info.kept");

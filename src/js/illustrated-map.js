@@ -578,6 +578,13 @@ function bindPlace(p) {
   p.el.onclick = () => { setHood(null); info.classList.contains("kept") && open === p ? show(null) : show(p, true); };
 }
 places.forEach(bindPlace);
+function schoolIcon(name) {
+  if (/Junior-Senior|Middle School High School/.test(name)) return "school";
+  if (/Middle|Junior High|Brighton Academy|STEM at Blodgett/.test(name)) return "middle";
+  if (/High School|Institute of Technology|Public Service Leadership/.test(name)) return "high";
+  if (/Elementary|Primary|Seymour Dual Language/.test(name)) return "elementary";
+  return "school";
+}
 function selectDistrict(name) {
   show(null);
   setHood(null);
@@ -594,10 +601,10 @@ function selectDistrict(name) {
       bounds[0] = Math.min(x,bounds[0]); bounds[1] = Math.min(y,bounds[1]);
       bounds[2] = Math.max(x,bounds[2]); bounds[3] = Math.max(y,bounds[3]);
       const p = makePlace({
-        id: school.name.includes("High") ? "wg" : school.name.includes("Middle") ? "fm" : "jd",
+        id: schoolIcon(school.name),
         title: school.name, name: school.name.replace(/ School$/, ""),
         point: school.point, detail: name + " school district", address: school.address,
-        url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(school.name + " " + school.address),
+        url: school.url || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(school.name + " " + school.address),
       });
       bindPlace(p);
       return p;

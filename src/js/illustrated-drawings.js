@@ -21,6 +21,18 @@ const bloom = (x, y, r, c, m = "g") =>
 const pine = (x, y, h, c = "l") =>
   `<path class="w" d="M${x - 1.5} ${y - 4}h3v7h-3z"/><path class="${c}" d="M${x} ${y - h}l${h * 0.3} ${h * 0.45}h-${h * 0.12}l${h * 0.24} ${h * 0.42}h-${h * 0.84}l${h * 0.24}-${h * 0.42}h-${h * 0.12}z"/>`;
 
+// Use the same silhouette at every zoom level, including the small phone markers.
+const schoolhouse = roof => `
+  <path class="k" d="M32 17V2"/><path class="r" d="M32 2h15l-4 4 4 4H32z"/>
+  <path class="n" d="M5 32h54v26H5z"/>
+  <path class="${roof}" d="M2 34l5-12h50l5 12z"/>
+  <path class="c" d="M19 58V28l13-12 13 12v30z"/>
+  <path class="${roof}" d="M14 29l18-17 18 17-4 4-14-13-14 13z"/>
+  <circle class="g" cx="32" cy="32" r="5.5"/><path class="k thin" d="M32 29v3l3 1"/>
+  <path class="s" d="M9 39h6v11H9zM49 39h6v11h-6z"/>
+  <path class="${roof}" d="M26 58V43h12v15z"/><path class="k" d="M32 43v15M3 58h58"/>
+  <path class="c" d="M21 58h22l3 4H18z"/>`;
+const highSchool = schoolhouse("b");
 const DRAWINGS = {
   jcc: `<path class="s" d="M5 34q27-9 54 0v20q-27 8-54 0z"/><path class="k thin" d="M10 50q4-3 8 0t8 0 8 0 8 0 8 0 6-1"/><path class="p" d="M18 45q5-13 17-9l-4 5q-7-2-9 5z"/><circle class="p" cx="40" cy="42" r="5.500"/><path class="r" d="M34.500 41a5.500 5.500 0 0 1 11 0z"/><path class="k" d="M52 33V7"/><path class="c" d="M52 8H29l4 7-4 7h23z"/>${star(43, 15, 5, "b")}`,
   shds: `<path class="k" d="M25 13q0-8 7-8t7 8"/><path class="t" d="M10 34q-4 2-4 8v8q0 4 5 4zM54 34q4 2 4 8v8q0 4-5 4z"/><path class="b" d="M12 28q0-17 20-17t20 17v25q0 6-6 6H18q-6 0-6-6z"/><rect class="g" x="19" y="38" width="26" height="15" rx="4"/><path class="k thin" d="M19 44h26M32 44v4"/><text class="c x" x="32" y="33" font-size="17">א</text>`,
@@ -39,9 +51,9 @@ const DRAWINGS = {
   upstate: `<path class="c" d="M16 22h32v37H16z"/><path class="t" d="M4 34h12v25H4zM48 34h12v25H48z"/><path class="s fine" d="M21 28h6v6h-6zM37 28h6v6h-6zM21 39h6v6h-6zM37 39h6v6h-6zM7 40h5v5H7zM52 40h5v5h-5z"/><path class="d" d="M28 50h8v9h-8z"/><path class="r" d="M23 5h18v17H23z"/><path class="c x" d="M30 8h4v4h4v4h-4v4h-4v-4h-4v-4h4z"/>`,
   crouse: `<path class="p" d="M32 57Q5 39 6 23 8 9 20 9q8 0 12 8 4-8 12-8 12 0 14 14 1 16-26 34z"/><path class="k" d="M6 32h13l5-10 8 20 6-13 3 5h17"/>`,
   joseph: `<path class="c" d="M4 17h36v31H4z"/><path class="c" d="M40 25h11l9 11v12H40z"/><path class="s" d="M44 29h6l5 7H44z"/><path class="r x" d="M5 38h54v4H5zM18 21h6v4h4v6h-4v4h-6v-4h-4v-6h4z"/><path class="r" d="M27 12h7v5h-7z"/><circle class="d" cx="16" cy="50" r="6.500"/><circle class="d" cx="48" cy="50" r="6.500"/><circle class="c x" cx="16" cy="50" r="2.500"/><circle class="c x" cx="48" cy="50" r="2.500"/>`,
-  jd: `<path class="k" d="M32 12V5"/><circle class="r" cx="32" cy="5" r="3"/><path class="k fat" d="M13 42H6v-8M51 42h7v-8"/><rect class="t" x="16" y="12" width="32" height="21" rx="6"/><circle class="c" cx="25" cy="22" r="4"/><circle class="c" cx="39" cy="22" r="4"/><circle class="d x" cx="26" cy="22" r="1.600"/><circle class="d x" cx="40" cy="22" r="1.600"/><rect class="g" x="13" y="36" width="38" height="16" rx="4"/><path class="k thin" d="M20 41h11M20 46h7"/><circle class="r" cx="42" cy="44" r="3.500"/><circle class="d" cx="22" cy="56" r="4.500"/><circle class="d" cx="42" cy="56" r="4.500"/>`,
-  fm: `<path class="g" d="M20 34h22v14H20q-8 0-8-7t8-7zm2 5q-4 0-4 2t4 2h15v-4z"/><path class="g" d="M4 27h32q11 0 22-13v32Q47 33 36 33H4z"/><path class="n" d="M58 14q4 16 0 32-4-16 0-32z"/><path class="c" d="M20 17h4v13h-4zM27 17h4v13h-4zM34 17h4v13h-4z"/><path class="k" d="M4 25v10"/>`,
-  wg: `<path class="b" d="M15 30v15q17 11 34 0V30z"/><path class="b" d="M2 25l30-13 30 13-30 13z"/><path class="k light" d="M12 25l20-8.500"/><path class="k" d="M32 25l22 5v14"/><path class="g" d="M51 43h6l2 13H49z"/>`,
+  jd: highSchool, fm: highSchool, wg: highSchool,
+  high: highSchool, middle: schoolhouse("t"), elementary: schoolhouse("r"),
+  school: schoolhouse("g"),
   megaton: `<path class="v" d="M18 19h28q13 0 16 21 1 13-7 13-5 0-11-11H20Q14 53 9 53q-8 0-7-13 3-21 16-21z"/><path class="c" d="M15 25h5v4h4v5h-4v4h-5v-4h-4v-5h4z"/><circle class="r" cx="50" cy="28" r="3.600"/><circle class="g" cx="43" cy="34" r="3.600"/><path class="k" d="M29 31h6"/>`,
   sound: `<circle class="d" cx="40" cy="32" r="21"/><circle class="k light thin" cx="40" cy="32" r="16"/><circle class="k light thin" cx="40" cy="32" r="12"/><circle class="g" cx="40" cy="32" r="7"/><circle class="d x" cx="40" cy="32" r="1.500"/><path class="r" d="M4 11h34v42H4z"/><path class="g x" d="M4 53V37L38 21v12z"/><path class="c x" d="M4 53l34-20v7L12 53z"/><path class="k" d="M4 11h34v42H4z"/>`,
   melodies: `<path class="r" d="M8 47h46v11H8z"/><path class="g" d="M13 36h42v11H13z"/><path class="t" d="M9 25h40v11H9z"/><path class="k thin" d="M15 47v11M20 47v11M20 36v11M43 25v11M38 25v11"/><path class="v" d="M15 21l35-11 3 9-35 11z"/><path class="c x" d="M28 19l12-4 1 3-12 4z"/>`,
