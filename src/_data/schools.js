@@ -1,45 +1,18 @@
-// Keep the first two district records in this order for the detailed guides.
 const gradeOrder = ["A+", "A", "A−", "B+", "B", "C"];
 module.exports = {
-  districts: [
-    {
-      id: "fayetteville-manlius",
-      name: "Fayetteville-Manlius",
-      short: "F-M",
-      enrollment: "4,138",
-      nces: "3618330",
-      rank: 1,
-      registration:
-        "https://www.fmschools.org/about-us/student-registration-change-of-address/",
-      counseling:
-        "https://www.fmschools.org/departments-services/counseling-services/middle-school-counseling-services/",
-    },
-    {
-      id: "jamesville-dewitt",
-      name: "Jamesville-DeWitt",
-      short: "J-D",
-      enrollment: "2,461",
-      nces: "3609090",
-      rank: 3,
-      registration:
-        "https://www.jamesvilledewitt.org/about-us/student-registration/",
-      counseling:
-        "https://www.jamesvilledewitt.org/departments-and-services/counseling-services/",
-    },
-  ],
   // 2027 Niche overall district grades.
   // GreatSchools ratings refer to the named high school only.
   // NYSED 2021 cohort, all students, 4 years through August 2025:
   // https://data.nysed.gov/files/gradrate/24-25/gradrate.zip
   gallery: [
     {
-      name: "Fayetteville-Manlius", logo: "fm", url: "fayetteville-manlius.html",
+      name: "Fayetteville-Manlius", logo: "fm", url: "https://www.fmschools.org/",
       grade: "A+", highSchool: 10, graduation: 96,
       institution: "800000040971",
       schoolPath: "manlius/1561-Fayetteville-Manlius-Senior-High-School",
     },
     {
-      name: "Jamesville-DeWitt", logo: "jd", url: "jamesville-dewitt.html",
+      name: "Jamesville-DeWitt", logo: "jd", url: "https://www.jamesvilledewitt.org/",
       grade: "A", highSchool: 9, graduation: 93,
       institution: "800000041078",
       schoolPath: "fayetteville/690-Jamesville-Dewitt-High-School",
@@ -93,6 +66,10 @@ module.exports = {
   ranking:
     "https://www.niche.com/k12/search/best-school-districts/m/syracuse-area/",
 };
+
+module.exports.officialUrls = Object.fromEntries(
+  module.exports.gallery.map(({ name, url }) => [name, url])
+);
 
 // Additional districts on the map. Same Niche edition and NYSED cohort as the gallery.
 // https://www.niche.com/k12/search/best-school-districts/m/syracuse-area/ (pages 1 and 2)

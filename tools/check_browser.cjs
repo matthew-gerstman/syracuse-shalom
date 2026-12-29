@@ -296,10 +296,15 @@ const start = async () => {
           if (index === 2) assert.equal(await rows.last().locator("th a").textContent(), "Syracuse City");
         }
       }
-      await rows.getByText("Jamesville-DeWitt", {exact: true}).click();
+      for (const [name, url] of [
+        ["Fayetteville-Manlius", "https://www.fmschools.org/"],
+        ["Jamesville-DeWitt", "https://www.jamesvilledewitt.org/"],
+        ["Skaneateles", "https://www.skanschools.org/"],
+      ]) {
+        assert.equal(await rows.getByRole("link", {name, exact:true}).getAttribute("href"), url);
+      }
     }
-    await page.waitForURL("**/jamesville-dewitt.html");
-    assert.match(await text("#high"), /Rochester Institute/);
+
     await go("community.html");
     const today = new Intl.DateTimeFormat("sv-SE", {
       timeZone: "America/New_York",

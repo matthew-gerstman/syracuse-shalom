@@ -204,7 +204,7 @@ add(
   -76.04692,
   "6845 Edinger Drive, Fayetteville",
   "J-D high school. Explore the engineering sequence and Syracuse University courses.",
-  "jamesville-dewitt.html#high",
+  "https://www.jamesvilledewitt.org/j-d-high-school/",
 );
 add(
   "school",
@@ -214,7 +214,7 @@ add(
   -75.96003,
   "8201 E. Seneca Turnpike, Manlius",
   "F-M high school. Compare college courses, music and clubs.",
-  "fayetteville-manlius.html#high",
+  "https://www.fmschools.org/fayetteville-manlius-high-school/",
 );
 add(
   "school",
