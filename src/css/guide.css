@@ -576,7 +576,11 @@ header#top {
 .district-scroll {
   --name-width: clamp(230px, 31vw, 560px);
   overflow: auto;
-  max-height: min(60vh, 32rem);
+  --logo-size: clamp(36px, 3.6vw, 60px);
+  --row-padding: 12px;
+  --row-height: calc(max(48px, var(--logo-size) + 2 * var(--row-padding)) + 1px);
+  /* Header, four full rows and half of the next district. */
+  max-height: calc(49px + 4.5 * var(--row-height));
   margin-top: clamp(20px, 3vw, 48px);
   scroll-padding: 52px 0 0 var(--name-width);
 }
@@ -630,7 +634,7 @@ header#top {
   align-items: center;
   min-height: 48px;
   gap: .55em;
-  padding-block: 12px;
+  padding-block: var(--row-padding);
 }
 .district-gallery tbody th a {
   font: 500 clamp(18px, 1.7vw, 32px)/1.12 var(--serif);
@@ -651,7 +655,7 @@ header#top {
   color: var(--copper);
 }
 .district-logo {
-  width: clamp(36px, 3.6vw, 60px);
+  width: var(--logo-size);
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
@@ -659,14 +663,13 @@ header#top {
   background: white;
   border-radius: 6px;
 }
-.district-gallery .district-key {
-  margin-top: 14px;
-  font-size: var(--small);
-  max-width: none;
-}
 @media (max-width: 760px) {
   .district-gallery { padding-inline: 3vw; }
-  .district-scroll { --name-width: clamp(156px, 46vw, 216px); max-height: min(60vh, 24rem); }
+  .district-scroll {
+    --name-width: clamp(156px, 46vw, 216px);
+    --logo-size: clamp(23px, 7vw, 32px);
+    --row-padding: 6px;
+  }
   .district-scroll th:first-child { box-shadow: 1px 0 var(--rule); }
   .district-scroll thead th { font-size: 13px; }
   .district-gallery tbody th a {
@@ -674,7 +677,5 @@ header#top {
     gap: .36em;
   }
   .district-gallery td a { font-size: 15px; }
-  .district-gallery a { padding-block: 6px; }
-  .district-logo { width: clamp(23px, 7vw, 32px); padding: 2px; }
-  .district-gallery .district-key { font-size: 12px; }
+  .district-logo { padding: 2px; }
 }

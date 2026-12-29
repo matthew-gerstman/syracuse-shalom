@@ -278,6 +278,12 @@ const start = async () => {
       const headers = page.locator("#districts thead button");
       const scroll = page.locator(".district-scroll");
       assert(await scroll.evaluate(el => el.scrollWidth > el.clientWidth && el.scrollHeight > el.clientHeight));
+      assert.equal(await rows.nth(3).locator("th").innerText(), "West Genesee");
+      const cutoff = await scroll.evaluate(el => {
+        const next = el.querySelector("tbody tr:nth-child(5)").getBoundingClientRect();
+        return (el.getBoundingClientRect().bottom - next.top) / next.height;
+      });
+      assert(Math.abs(cutoff - 0.5) < 0.03, "Half of the fifth row should be visible");
       for (const [index, first, reversed] of [
         [0, "Baldwinsville", "Westhill"], [1, "A+", "C"],
         [2, "10", "6"], [3, "96%", "71%"],
