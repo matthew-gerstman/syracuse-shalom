@@ -791,7 +791,6 @@ header#top {
 .shul-chabad .shul-stop { flex: 1; flex-direction: row; padding: 0; }
 .shul-chabad .shul-copy { align-items: start; }
 .shul-chabad p { flex: 1; margin: 0; }
-.shul-guide .pair { justify-content: center; }
 @media (max-width: 880px) {
   .shul-guide { text-align: left; }
   .shul-path { grid-template-columns: 1fr; gap: 22px; margin: 28px 0; }
@@ -801,5 +800,4 @@ header#top {
   .shul-copy { align-items: start; gap: 3px; }
   .shul-chabad { display: block; padding: 20px 0; }
   .shul-chabad p { margin-top: 14px; }
-  .shul-guide .pair { justify-content: start; flex-wrap: wrap; }
 }

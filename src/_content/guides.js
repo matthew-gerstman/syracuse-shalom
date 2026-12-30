@@ -141,66 +141,6 @@ guide(
 );
 guide(
   jewish,
-  "first-month",
-  "Your first month here",
-  "Making friends",
-  "books",
-  "The easiest first conversation often happens while you’re both doing something else.",
-  [
-    "Pull up a chair",
-    "The JCC runs a chess club open to beginners and experienced players, including children. You can come without a membership. For a quieter afternoon, try the book group or film discussion. Check the day and register with the organizer.",
-    "stacks",
-    { "JCC clubs and film screenings": activities },
-  ],
-  [
-    "Bring the book they love",
-    "PJ Library sends children’s books to eligible families and organizes local gatherings. The parent beside you at story time might know every word of your toddler’s favorite book.",
-    "play",
-    { "Meet PJ Library in Central New York": pj },
-  ],
-  [
-    "Pick a second date",
-    "It’s easier to recognize someone the second time around. Before you leave a concert, class or community dinner, find out when that group meets again. The Federation calendar combines programs from across the area.",
-    "hanover",
-    { "JCC calendar": "https://jccsyr.org/smartguide?departments=Community+Programming", "Jewish Federation calendar": fed },
-  ],
-);
-guide(
-  jewish,
-  "shabbat",
-  "Friday night through Saturday",
-  "Shabbat",
-  "loaf",
-  "Coming with a toddler? Walking to services? Plan the part of the weekend that matters to you first.",
-  [
-    "An early dinner",
-    "Temple Concord’s monthly Simchat Shabbat has included a 5 p.m. service for small children, dinner at 5:30 and music afterward. Book dinner ahead and confirm the next date. Ask about the menu and cost when signing up.",
-    "friday",
-    {
-      "An example evening":
-        fed + "/simchat-shabbat-featuring-shirat-shalom-singers",
-      "Next dates": fed,
-    },
-  ],
-  [
-    "For visitors",
-    "Check the congregation’s guest arrangements before you come. If you prefer to walk, trace your route from your lodging in advance and confirm entrance instructions with the office. Chabad’s university schedule follows campus life, so check who is hosting when school is out.",
-    "candles",
-    {
-      "Find a congregation": "congregations.html",
-      "Chabad Shabbat information":
-        "https://www.chabadsyracuse.com/templates/articlecco_cdo/aid/2703215/jewish/Shabbat.htm",
-    },
-  ],
-  [
-    "Leave Saturday open",
-    "Use Friday afternoon for groceries. Print your itinerary and save appointments, drives and house tours for Sunday. The trip planner can set aside the whole of Saturday.",
-    "westcott",
-    { "Plan a Shabbat weekend": "visit.html?shabbat=1" },
-  ],
-);
-guide(
-  jewish,
   "congregations",
   "Where to go for services",
   "Congregations",
