@@ -3,245 +3,11 @@ const pages = [];
 function guide(parent, id, title, label, photo, intro, ...parts) {
   pages.push({ parent, id, title, label, photo, intro, parts });
 }
-const schools = "schools",
-  jewish = "community",
-  city = "things-to-do",
-  why = "micron";
-const fed = "https://www.jewishfederationcny.org/community-calendar";
+const city = "things-to-do";
 const jcc = "https://jccsyr.org/";
-const pj = jcc + "children-and-teens/pj-library/";
 const activities = jcc + "community-programming/";
-const camp =
-  jcc +
-  "wp-content/uploads/2026/02/JCCSyr-SummerCampGuide-260128_fillable.pdf#page=6";
-const edu = "https://data.nysed.gov/";
-const fm = "https://www.fmschools.org/";
-const jd = "https://www.jamesvilledewitt.org/";
 const downtown = "https://downtownsyracuse.com/diningout";
 const visit = "https://www.visitsyracuse.com/";
-const weekly =
-  "https://www.tldrsyracuse.com/p/things-to-do-in-syracuse-this-week";
-const { daySchool, afterSchool } = require("../_data/schools");
-const shds = "https://www.shds.org/student-experience/";
-
-guide(
-  schools,
-  "jewish-education",
-  "Syracuse Hebrew Day School",
-  "DeWitt · Kindergarten through grade 6",
-  "hebrew",
-  "At 5655 Thompson Road, the day school shares a building with the JCC. A child can go from Hebrew class to an afternoon with friends from several school districts without leaving the building.",
-  [
-    "Learning to read in two languages",
-    "Children start Hebrew with songs and stories. The iTaLAM program pairs printed readers with games for practice. As the children progress, they work with both modern Hebrew and the language of the Torah. In English, they study literature, write and present their work. Math, science and social studies round out the day.",
-    "classroom",
-    {
-      "Hebrew and Judaic studies": shds + "hebrew-and-judaic-studies",
-      "General studies": shds + "general-studies",
-    },
-  ],
-  [
-    "A school year on the Jewish calendar",
-    "For Purim, students write cards to go with the mishloach manot they deliver to seniors at Menorah Park. Before Passover, they make matzah. The school play gives kids a choice between performing and working on the crew. Many clubs meet at lunch or recess.",
-    "braid",
-    {
-      "Holiday projects": shds + "hebrew-and-judaic-studies",
-      "Clubs and theater": shds + "clubs",
-    },
-  ],
-  [
-    "From drop-off to pickup",
-    "Drop-off begins at 7:45 a.m. School runs from 8 a.m. to 3 p.m. The JCC offers care starting at 7 a.m. and after school until 6 p.m. Families enroll separately with the JCC and need a family membership for those programs.",
-    "play",
-    { "School hours": daySchool.hours, "JCC child care": afterSchool },
-  ],
-  [
-    "Tuition for 2026–27",
-    "The school charges $14,750 for the first child and $13,750 for each sibling. Two children together cost $28,500 before aid. Supplies and class trips are included. Families can apply confidentially for need-based assistance through FACTS.",
-    "desk",
-    { "Tuition and financial aid": daySchool.tuition },
-  ],
-  [
-    "Visiting with your child",
-    "Email info@shds.org to request a tour. Include your child’s grade, when you hope to start and how much Hebrew they’ve studied. For a first-time Hebrew student, ask to see the class reader and how the teacher introduces the alphabet.",
-    "books",
-    {
-      "Email admissions": "mailto:info@shds.org",
-      "How to apply": daySchool.admissions,
-    },
-  ],
-  [
-    "Seventh grade",
-    "A sixth grader moving into Fayetteville-Manlius or Jamesville-DeWitt will be joining a middle school that starts in fifth grade. The two districts handle placement through different buildings. Start with a counselor and a copy of your child’s most recent report card.",
-    "coding",
-    {
-      "F-M middle schools": fm + "departments-services/counseling-services/middle-school-counseling-services/",
-      "J-D Middle School": jd + "j-d-middle-school/",
-    },
-  ],
-  [
-    "Hebrew alongside public school",
-    "Congregation Beth Sholom-Chevra Shas holds religious school on Sundays from 9 a.m. to noon for pre-K through seventh grade. Children in grades 3–7 also attend Syracuse Community Hebrew School. For teens, the congregation points families to the Epstein School of Jewish Studies.",
-    "torah",
-    {
-      "Beth Sholom-Chevra Shas": "https://www.cbscs.org/learn",
-      "Temple Adath Yeshurun": "https://www.adath.org/",
-      "Temple Concord": "https://templeconcord.org/",
-    },
-  ],
-);
-guide(
-  schools,
-  "early-years",
-  "Childcare before kindergarten",
-  "Birth to five",
-  "play",
-  "A preschool tour is most useful when you bring your work calendar.",
-  [
-    "Infants through pre-K",
-    "The JCC’s early childhood program in DeWitt starts at six weeks. Ask for availability in the room your child will enter on your move date, the latest pickup time and a copy of the holiday calendar. Ask about the next room, too.",
-    "classroom",
-    {
-      "Early childhood at the JCC": jcc + "children-and-teens/early-childhood/",
-    },
-  ],
-  [
-    "The rest of the week",
-    "Try a PJ Library gathering before you move. Families can meet over stories and holiday activities. If you’re visiting with a toddler, leave an hour for the playground and the lily pond at Thornden Park.",
-    "thornden",
-    {
-      "PJ Library family events": pj,
-      "Look up licensed care":
-        "https://ocfs.ny.gov/programs/childcare/looking/",
-    },
-  ],
-);
-guide(
-  schools,
-  "camp",
-  "The first summer",
-  "School breaks",
-  "swimmers",
-  "Summer camp can be a child’s first chance to meet other kids before the school year starts.",
-  [
-    "Swim lessons and Shabbat",
-    "The JCC’s Nitzanim program pairs swim instruction with free swim. Campers also spend time outdoors, act, make things and celebrate Shabbat together each week. The 2026 guide shows how the day worked. Check the current season for fees, dates and open groups.",
-    "hike",
-    { "See a sample camp schedule": camp, "Current JCC programs": jcc },
-  ],
-  [
-    "Build a summer calendar",
-    "Mark the last day of school and the first day back. Fill in camp weeks, then look closely at the gaps in August. Check early drop-off, late pickup and lunch arrangements before comparing weekly fees.",
-    "swimmers",
-    {
-      "F-M schools": fm,
-      "J-D schools": jd,
-    },
-  ],
-);
-guide(
-  jewish,
-  "congregations",
-  "Where to go for services",
-  "Congregations",
-  "torah",
-  "Six different starting points, including a campus community. Check with the office before your first visit.",
-  [
-    "Reform and Conservative",
-    "Temple Concord is a Reform congregation founded in 1839. Its old sanctuary on Madison Street appears in historic photographs. Check its current location when planning a visit. For Conservative services, look at Temple Adath Yeshurun and Congregation Beth Sholom-Chevra Shas.",
-    "hebrew",
-    {
-      "Temple Concord": "https://templeconcord.org/home/about-us/",
-      "Temple Adath Yeshurun": "https://www.adath.org/",
-      "Beth Sholom-Chevra Shas": "https://www.cbscs.org/",
-    },
-  ],
-  [
-    "Orthodox and Chabad",
-    "Contact Shaarei Torah for Orthodox services and local observance questions. Chabad of Central New York and Chabad at Syracuse University share some programming. Confirm whether an event is for students, the wider community or both.",
-    "braid",
-    {
-      "Shaarei Torah": "https://www.stocsyracuse.org/",
-      "Chabad of CNY": "https://www.chabadsyracuse.com/",
-      "Chabad at SU": "https://www.chabadsu.com/",
-    },
-  ],
-  [
-    "What to ask",
-    "Mention the date, whether children are coming and whether you’d like to stay for a meal. A quick note to the office can settle guest registration, accessible entry, seating and childcare in one go.",
-    "candles",
-    { "Community calendar": fed },
-  ],
-);
-guide(
-  jewish,
-  "jcc",
-  "An afternoon at the JCC",
-  "In DeWitt",
-  "swimmers",
-  "A preschool pickup, a swim lesson and a book discussion can all take you to the same address on Thompson Road.",
-  [
-    "For parents",
-    "Arrange a visit to the early childhood program and ask how the day changes during summer camp. If you have school-age kids, check the current list of districts and transportation options for after-school care.",
-    "play",
-    {
-      "Early childhood": jcc + "children-and-teens/early-childhood/",
-      "Summer camp": "camp.html",
-    },
-  ],
-  [
-    "For an evening of your own",
-    "Look at the programs for adults before signing up for a membership. The JCC has hosted a Jewish film festival, cooking workshops, author talks and music. Check the time, guest fee and registration for each.",
-    "bookshop",
-    { "Community programming": activities, "JCC calendar": "https://jccsyr.org/smartguide?departments=Community+Programming" },
-  ],
-);
-guide(
-  jewish,
-  "kosher",
-  "Shopping for Shabbat",
-  "Keeping kosher",
-  "dinner",
-  "Bring your Friday shopping list. Start with challah, then ask the local community where they buy meat and prepared food.",
-  [
-    "Start with Friday dinner",
-    "Check the kosher sections at Wegmans and Price Chopper. Ask the store about meat, challah and prepared foods before making a special trip. Check the certification on the package and confirm any supervision you rely on with your rabbi.",
-    "braid",
-    {
-      "Local Orthodox community resources": "https://www.osyr.org/",
-      "Wegmans locations": "https://www.wegmans.com/stores/",
-    },
-  ],
-  [
-    "Plan for a weekend away",
-    "Contact your host about meals, confirm current dining options with the local community and consider lodging with a kitchen. For any restaurant in the downtown guide, verify kosher certification directly before you book.",
-    "loaf",
-    { Congregations: "congregations.html", "Plan a visit": "visit.html" },
-  ],
-);
-guide(
-  jewish,
-  "holidays",
-  "A year of Jewish life",
-  "Holidays and culture",
-  "candles",
-  "A holiday can be an easy excuse to come through the door for the first time.",
-  [
-    "In the weeks before Hanukkah",
-    "Look for the Federation calendar’s concerts and family gatherings. Past Decembers have included a latke festival, a PJ Library celebration and even a Beatles-themed Shabbat. Dates and hosts change each year.",
-    "candle",
-    { "Federation calendar": fed, "PJ Library": pj },
-  ],
-  [
-    "From spring to summer",
-    "If you’re looking for a seat at a seder, contact congregations before Passover. For summer, look at the JCC camp calendar early enough to line up swim lessons and your childcare schedule.",
-    "place",
-    {
-      "Shabbat and holidays": "congregations.html",
-      "Camp at the JCC": "camp.html",
-    },
-  ],
-);
 const outdoor = visit + "blog/explore-outdoors-syracuse/";
 const mall = "https://www.destinyusa.com/";
 const harbor = "https://www.harborviewaquarium.com/";
@@ -351,7 +117,7 @@ guide(
     "stacks",
     {
       "Books End": visit + "directory/books-end/",
-      "More books and records": "bookstores.html",
+      "More books and records": "things-to-do.html#bookstores",
     },
   ],
 );
@@ -415,7 +181,6 @@ guide(
     "trail",
     {
       "Zoo hours and programs": "https://www.rosamondgiffordzoo.org/",
-      "Explore Strathmore": "strathmore.html",
     },
   ],
 );
@@ -432,7 +197,7 @@ guide(
     "snow-sign",
     {
       "Clinton Square ice rink": visit + "directory/clinton-square-ice-rink/",
-      "Indoor plans": "destiny.html",
+      "Indoor plans": "things-to-do.html#destiny",
     },
   ],
   [
@@ -459,7 +224,6 @@ guide(
     "Park once, walk down to the pier and follow the storefronts along Genesee Street. If a cruise is part of the plan, check the seasonal sailing calendar before promising a ride.",
     "lakefront",
     {
-      "Village guide": "skaneateles.html",
       "Skaneateles cruises": "https://www.midlakesnav.com/",
     },
   ],
@@ -540,46 +304,11 @@ guide(
     "After lunch",
     "Take a walk around the water at Green Lakes or try a village afternoon in Cazenovia. Save the apples at the bottom of the bag for applesauce.",
     "westcott",
-    { Cazenovia: "cazenovia.html", "Parks and waterfalls": "outdoors.html" },
+    { "Parks and waterfalls": "things-to-do.html#outdoors" },
   ],
 );
 guide(
-  why,
-  "careers",
-  "Work for both of you",
-  "Careers",
-  "work",
-  "If one person has a remote job and the other is looking locally, plan for both searches before making an offer.",
-  [
-    "Start with the local employers",
-    "For clinical work and research, start with Upstate Medical University. Look at Syracuse University for teaching, professional staff and technology roles. Check schedules, location and compensation on actual openings, especially for roles with shifts.",
-    "campus",
-    {
-      "Upstate careers": "https://careers.upstate.edu/",
-      "University jobs": "https://www.sujobopps.com/",
-      "Micron careers": "https://careers.micron.com/",
-    },
-  ],
-  [
-    "Keeping a job on Pacific time",
-    "A meeting that ends at five in San Francisco ends at eight in Syracuse. Put the standing meetings on an Eastern calendar beside daycare pickup. Confirm remote-work approval, salary location adjustments and travel expectations in writing.",
-    "remote",
-    {
-      "Nonstop flights from Syracuse": "getting-here.html",
-    },
-  ],
-  [
-    "If you run a company",
-    "INSPYRE opened downtown in September 2025. Look at its programs for founders and ask about events you can attend during a visit. A conversation with someone hiring in your field beats a regional projection.",
-    "office",
-    {
-      "INSPYRE’s first year":
-        "https://centerstateceo.com/news/publications/podcast-transcripts/s4e17-nora-spillane-craig-witmer",
-    },
-  ],
-);
-guide(
-  why,
+  city,
   "inner-harbor",
   "Along the water",
   "Downtown development",
@@ -595,40 +324,7 @@ guide(
     "What’s changing",
     "The Harborview Aquarium project adds a new family destination on the waterfront. Walk the surrounding blocks while you’re there. Watch for finished paths, open businesses and changes in access as the area develops.",
     "aquarium",
-    { "Aquarium updates": harbor, "Family day guide": "family-days.html" },
-  ],
-);
-guide(
-  "homes",
-  "buying",
-  "Before you make an offer",
-  "House hunting",
-  "sofa",
-  "Bring a tape measure, the listing and a few questions about the last twelve months.",
-  [
-    "Look up the parcel",
-    "Use the county record to confirm the municipality and school district. Look for both school and municipal tax bills. A seller’s exemptions may change after a sale. Ask your lender what to use for an estimate.",
-    "desk",
-    {
-      "Onondaga County tax records":
-        "https://ocfintax.ongov.net/imate/index.aspx",
-      "State school data": edu,
-    },
-  ],
-  [
-    "During a showing",
-    "Ask when the roof and heating system were installed, what the house cost to heat last winter and whether the basement takes on water in spring. A first visit is a good time to make a list for an independent inspector.",
-    "living",
-  ],
-  [
-    "The payment and the cash to close",
-    "Separate the monthly payment from your down payment and one-time expenses. Ask for a loan estimate that includes closing costs, mortgage insurance where applicable and escrow. Set aside money for moving and immediate repairs.",
-    "office",
-    {
-      "Buying a house with the CFPB":
-        "https://www.consumerfinance.gov/owning-a-home/",
-      "Homes and recent sales": "homes.html",
-    },
+    { "Aquarium updates": harbor, "Family day guide": "things-to-do.html#family-days" },
   ],
 );
 module.exports = pages;

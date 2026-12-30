@@ -8,18 +8,8 @@
     <a href="https://careers.micron.com/"><strong>Hiring now</strong>Check openings by location {{ arrow() }}</a>
   </div>
 </section>
-<section class="visit">
-  <figure>
-    {{ picture('silicon', 'half') }}
-  </figure>
-  <div>
-    <div class="eyebrow">Buying a home</div>
-    <h2>Would it work at today’s price?</h2>
-    <p>Try a house you like at today’s asking price. Use the current tax bill and your take-home pay to see how the monthly budget works if the home’s value stays flat.</p>
-    {{ more('buying', 'What to check before buying') }}
-  </div>
-</section>
 <section class="band">
   <h2>Beyond the factory</h2>
-  {{ cards(catalog.pages|children('micron')) }}
+  <a class="link" href="things-to-do.html#inner-harbor">Explore the Inner Harbor {{ arrow() }}</a>
 </section>
+{% include "sections/flights.njk" %}

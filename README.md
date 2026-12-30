@@ -4,15 +4,12 @@ A static Eleventy guide for families exploring Syracuse. Install Node 22 or newe
 
 ## Maintaining featured homes
 
-1. Open `editor.html` on the built site. This unlisted page is accessible to anyone. Only use information cleared for publication.
-2. Choose a property to edit or start a new one. Keep its ID stable so shared links keep working. Enter the most recent verification date, status, price, annual taxes, district, broker credit, source and notes. For a sold home, use its sale price. Enter one approved HTTPS photo URL or local reference such as `photo:listing-kitchen` per line. Local references use the image pipeline. External URLs stay with the original host and are lazy-loaded after the cover. The first image is the cover. A floor plan is optional.
-3. Save the draft. It stays in this browser. Download a JSON backup before switching devices. The import button replaces your local draft with a backup.
-4. Copy the catalog and open the GitHub editor from the page. Compare the existing catalog with your draft, especially if another person has made changes. Replace the contents of `src/_content/homes.json` and review the diff. Publishing requires repository write access and a successful deployment. Commit through a branch and pull request if required by the repository.
-5. Check each property page after deployment. Recheck prices, availability and photo rights when a listing changes. Remove a property when its publication rights end. An empty catalog is `[]` and leaves the external listing searches available.
+1. Edit `src/_content/homes.json` directly. Only use information cleared for publication.
+2. Choose a property to edit or start a new one. Keep its ID stable so shared links keep working. Enter the most recent verification date, status, price, annual taxes, district, broker credit, source and notes. For a sold home, use its sale price. Enter one approved HTTPS photo URL or local reference such as `photo:listing-kitchen` per image entry. Local references use the image pipeline. External URLs stay with the original host and are lazy-loaded after the cover. The first image is the cover. A floor plan is optional.
+3. Run `npm run check` and review the diff. Publishing requires repository write access and a successful deployment. Commit through a branch and pull request if required by the repository.
+4. Check each property page after deployment. Recheck prices, availability and photo rights when a listing changes. Remove a property when its publication rights end. An empty catalog is `[]`.
 
-There is no MLS sync or private data store. Live searches open Realtor.com. The weekend planner works independently of the real estate contact form.
-
-The agent profile and contact buttons are currently off. To restore them, set `showAgent` to `true` in `src/_data/site.json`, check the contact information, regenerate the print guide and refresh the reviewed text snapshots as described below. The form opens a draft that the visitor sends through their email app. With the profile off, `agent.html` is an unlisted, noindex page for old bookmarks. The switch controls published content only. Source files and Git history are public.
+There is no MLS sync or private data store. Live searches open Realtor.com.
 
 ## Updating the guides
 
@@ -25,7 +22,7 @@ The agent profile and contact buttons are currently off. To restore them, set `s
 
 ## Illustrated map
 
-The homepage, area guides and full map share one illustrated map. Each page has its own settings in `src/_data/mapPresets.json`, keyed by page ID.
+The homepage, Schools, Jewish Life and Things to Do share one illustrated map. Each page has its own settings in `src/_data/mapPresets.json`, keyed by page ID.
 
 Open `/map-builder.html` on your local server. Choose a page and adjust its boundaries, places and visitor controls. Pan and zoom, then click **Use current view** to keep that position. Switch to the phone preview to set a separate mobile view. Selecting a starting district fits the map to that district.
 
@@ -33,7 +30,7 @@ Drafts stay in the current browser. **Reset page** restores the selected page to
 
 The map draws from shared data. Places are listed in `src/_data/homeMap.js`, which takes details from `src/_data/atlas.js` and adds shops of its own. Each place needs a drawing with the same ID in `src/js/illustrated-drawings.js`. `src/js/illustrated-map.js` draws the map, arranges the drawings and applies the page settings. The streets, borders, parks, eruv and hill shading in `src/public/maps/syracuse-home.js` and `syracuse-relief.webp` come from `python3 tools/build_home_map.py`, which needs pyshp 3, shapely 2.1, numpy and Pillow and downloads public source data. The eruv is an approximation. Compare it with [Sha’arei Torah’s map](https://www.stocsyracuse.org/eruv) whenever the route changes.
 
-The school district preview at `school-map.html` uses this same template and renderer. It replaces the neighborhood boundaries with district boundaries and adds the selected district’s schools. Rebuild `src/_data/schoolMap.json` with `python3 tools/build_school_map.py` (pyshp and shapely).
+The district map on the Schools page uses this same template and renderer. It replaces the neighborhood boundaries with district boundaries and adds the selected district’s schools. Rebuild `src/_data/schoolMap.json` with `python3 tools/build_school_map.py` (pyshp and shapely).
 
 ## Nonstop flights
 
@@ -45,7 +42,7 @@ The map uses [Natural Earth](https://www.naturalearthdata.com/) relief and bound
 
 1. Place one high-quality, rights-cleared master in `photos/`. Use a lowercase key such as `village-green.jpg`. JPEG, PNG, WebP and AVIF are supported. Use a source at least 2,160 pixels wide for full spreads, or about 4,000 for a wide cover. Remove private metadata before committing the master to this public repository.
 2. Add a matching entry in `src/_data/photos.json` with the description, source link, creator and optional CC BY-SA version. The credits page uses this record. Preserve license terms and confirm the rights cover publication of both the master and its resized copies.
-3. Use the key in a guide or template, such as `{{ picture('village-green', 'half') }}`. Use `hero` for full-width covers and `story` for cards. Mark just the lead image as high priority. For property photos, use `photo:village-green` in the editor after deploying the master and its credits.
+3. Use the key in a guide or template, such as `{{ picture('village-green', 'half') }}`. Use `hero` for full-width covers and `story` for cards. Mark just the lead image as high priority. For property photos, use `photo:village-green` in the homes catalog after deploying the master and its credits.
 4. Run `npm run clean && npm run check`. Check important crops at phone and desktop widths. The build generates AVIF and WebP sizes, a progressive JPEG fallback and a portrait crop for the Round Lake cover. It limits each width to the source resolution and strips metadata from published variants.
 
 `tools/images.cjs` caches variants by source content, encoder version and processing code. The first build takes longer. The local cache in `.cache/images` survives clean builds and GitHub Actions restores it across deployments. Only generated files in `_site/photos` go to Pages. Change the master under the same key to replace a photo and refresh its URLs.
@@ -54,7 +51,7 @@ Browsers choose a format and size from the rendered markup. The reduced-data med
 
 ## Checks and deployment
 
-`npm run check` verifies palette, generated metadata, sitemap coverage, internal links, generated photo sizes and metadata, assets and the original nine URL text snapshots. To accept reviewed wording changes after building, run `python3 tools/check_rendered_text.py --refresh-baseline --from _site` and inspect the changes. Calendar entries and property cards are excluded from the snapshots.
+`npm run check` verifies palette, generated metadata, sitemap coverage, internal links, generated photo sizes and metadata, assets and the reviewed text snapshots. To accept reviewed wording changes after building, run `python3 tools/check_rendered_text.py --refresh-baseline --from _site` and inspect the changes. Calendar entries and property cards are excluded from the snapshots.
 
 `npm run check:browser` runs Playwright against the built files with local Google Chrome. Set `CHROME_PATH` to use another Chromium executable. The tests block outbound HTTP requests and do not send email.
 

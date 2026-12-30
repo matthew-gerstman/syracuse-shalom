@@ -35,11 +35,11 @@
   gap: 10px;
   padding-block: 10px 19px;
 }
-.flight-guide h1 {
+.flight-guide .heading h2 {
   text-shadow: none;
   font-size: clamp(26px, 5.9vw, 60px);
 }
-.flight-guide h1 em {
+.flight-guide .heading h2 em {
   color: inherit;
   font-size: inherit;
 }
@@ -291,7 +291,7 @@
   text-transform: uppercase;
   color: var(--sage);
 }
-.flight-guide h2 {
+.flight-guide .ticket h2 {
   font-size: clamp(27px, 4.65vw, 52px);
   margin: 7px 0 14px;
 }
@@ -415,7 +415,7 @@
   .flight-guide .heading {
     padding-block: 8px 14px;
   }
-  .flight-guide h1 {
+  .flight-guide .heading h2 {
     font-size: 6.15vw;
   }
   .flight-guide .switch {
@@ -471,7 +471,7 @@
   .flight-guide .flight {
     font-size: 10px;
   }
-  .flight-guide h2 {
+  .flight-guide .ticket h2 {
     font-size: clamp(25px, 7.4vw, 34px);
     margin: 5px 0 0;
   }

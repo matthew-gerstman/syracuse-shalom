@@ -1,6 +1,6 @@
 {% set builder = id=='map-builder' %}
 {% set preset = mapPresets.index if builder else mapPresets[id] %}
-{% set hasDistricts = builder or preset.boundaries=='districts' or preset.changeBoundaries or id=='map' %}
+{% set hasDistricts = builder or preset.boundaries=='districts' or preset.changeBoundaries %}
 <div class="imap" id="explore" data-preset="{{ id }}">
   {% if mapHeading %}
   <div class="imap-title">

@@ -13,13 +13,6 @@
     "photo": "round-lake"
   },
   {
-    "id": "school-map",
-    "title": "School district map",
-    "intro": "Select a Syracuse-area school district to see its public schools and addresses.",
-    "photo": "classroom",
-    "hidden": true
-  },
-  {
     "id": "schools",
     "kind": "schools",
     "title": "Schools in Syracuse",
@@ -42,20 +35,6 @@
     "intro": "Make plans for a rainy afternoon, a night downtown or the first warm day when everyone wants to be outside."
   },
   {
-    "id": "homes",
-    "title": "Homes for sale",
-    "photo": "living",
-    "label": "Greater Syracuse",
-    "intro": "Set a budget, browse listings across Onondaga County and see what buyers paid for nearby homes."
-  },
-  {
-    "id": "neighborhoods",
-    "title": "Neighborhoods around Syracuse",
-    "photo": "westcott",
-    "label": "Five places to start",
-    "intro": "Spend a morning in DeWitt, Jamesville, Fayetteville, Camillus or Liverpool. Compare the places you’d go every week."
-  },
-  {
     "id": "micron",
     "title": "Why Syracuse now?",
     "label": "Why Syracuse now",
@@ -63,47 +42,10 @@
     "intro": "Micron has broken ground in Clay. Downtown, entrepreneurs are moving into INSPYRE. Follow the construction, look at local jobs and see what’s taking shape along the Inner Harbor."
   },
   {
-    "id": "visit",
-    "title": "Come for a weekend",
-    "label": "Plan your visit",
-    "photo": "hanover",
-    "intro": "Pick the things you’d want to do if you lived here. Build a weekend around them, send it to your partner and save time for a few house tours."
-  },
-  {
-    "id": "agent",
-    "title": "Meet Leah Gerstman",
-    "label": "Tours and showings",
-    "photo": "skaneateles-table",
-    "intro": "Send Leah a few addresses you’ve saved or the dates you’ll be in town. She can help you compare homes, plan a tour of Syracuse and arrange showings."
-  },
-  {
-    "id": "getting-here",
-    "parent": "micron",
-    "kind": "flights",
-    "title": "Nonstop flights from Syracuse",
-    "label": "Travel",
-    "photo": "sunrise",
-    "intro": "Friday dinner in Queens, a long weekend in Chicago or spring break in Florida. Fly nonstop from Syracuse to JFK, LaGuardia and airports across the country."
-  },
-  {
     "id": "credits",
     "title": "Photography and sources",
     "label": "About this guide",
     "photo": "boat",
     "intro": "Local landscapes appear alongside illustrative photography. The people pictured aren’t presented as residents, customers or students. Interior photographs outside individual listings are for inspiration."
-  },
-  {
-    "id": "editor",
-    "title": "Property editor",
-    "photo": "desk",
-    "label": "Jewish Syracuse",
-    "intro": "Prepare approved properties for publication. Changes stay on this device until you save the catalog to the site repository.",
-    "hidden": true
-  },
-  {
-    "id": "map",
-    "title": "Map of Jewish Syracuse",
-    "intro": "Explore the illustrated map of shuls, schools, parks, hospitals, shops and the eruv around Syracuse.",
-    "photo": "sunrise"
   }
 ]

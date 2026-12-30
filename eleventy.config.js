@@ -27,6 +27,24 @@ module.exports = function (config) {
     }),
   );
 
+  // Wait for every paginated page, including the photo on the credits page itself.
+  config.on("eleventy.after", async ({ results }) => {
+    const credits = results.find(page => page.url === "/credits.html");
+    if (!credits?.outputPath) return;
+    const used = new Set();
+    for (const { content, url } of results) {
+      if (!url.endsWith(".html") && url !== "/") continue;
+      for (const match of content.matchAll(/photos\/([a-z0-9-]+)-[a-f0-9]{16}-/g)) {
+        used.add(match[1]);
+      }
+    }
+    const filtered = credits.content.replace(
+      /<li data-photo-credit="([^"]+)">[\s\S]*?<\/li>/g,
+      (entry, key) => used.has(key) ? entry : "",
+    );
+    await fs.promises.writeFile(credits.outputPath, filtered);
+  });
+
   config.addWatchTarget("photos");
   config.addWatchTarget("tools/images.cjs");
   const { buildImages } = require("./tools/images.cjs");

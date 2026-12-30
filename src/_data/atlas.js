@@ -34,7 +34,7 @@ add(
   -76.074,
   jcc,
   "Kindergarten through sixth grade, in the same building as the JCC.",
-  "jewish-education.html",
+  "schools.html#schools",
   "SHDS Jewish",
 );
 add(
@@ -288,7 +288,7 @@ add(
   -75.97,
   "Green Lakes State Park, Fayetteville",
   "Follow the shore of Green Lake to the trail for Round Lake.",
-  "outdoors.html",
+  "things-to-do.html#outdoors",
   "nature hiking",
 );
 add(
@@ -299,7 +299,7 @@ add(
   -76.124,
   "Thornden Park, Syracuse",
   "Rose garden, pond and paths near the university.",
-  "outdoors.html",
+  "things-to-do.html#outdoors",
   "nature",
 );
 add(
@@ -343,7 +343,7 @@ add(
   -76.171,
   "1 Destiny USA Drive, Syracuse",
   "Movies, the Apple Store and indoor attractions under one roof.",
-  "destiny.html",
+  "things-to-do.html#destiny",
   "mall",
 );
 add(
@@ -357,7 +357,7 @@ add(
   "https://landmarktheatre.org/",
 );
 add("transit", "airport", "Syracuse Hancock International Airport", 43.11118, -76.10632,
-  "1000 Col. Eileen Collins Blvd, Syracuse", "Nonstop flights from Syracuse.", "getting-here.html");
+  "1000 Col. Eileen Collins Blvd, Syracuse", "Nonstop flights from Syracuse.", "micron.html#flights");
 add("transit", "station", "Regional Transportation Center", 43.0767, -76.1691,
   "1 Walsh Circle, Syracuse", "Amtrak and intercity buses.", "https://www.amtrak.com/stations/syr");
 const areas = [

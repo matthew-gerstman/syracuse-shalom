@@ -2,12 +2,31 @@
   <div><h1>What are we doing <em>Saturday?</em></h1><p>On a summer morning we’d start at Green Lakes. In January we’d head downtown, give the kids a couple of hours at the science museum and get lunch around the corner.</p><div class="pair"><a class="link" href="{{ site.tldr }}">This week in TLDR Syracuse {{ arrow() }}</a><a href="#explore" class="link">See the map {{ arrow() }}</a></div></div>
   <figure>{{ picture('thornden','half',true) }}</figure>
 </section>
+<section class="band" id="guides">
+  <h2>Explore by interest</h2>
+  <div class="choices">
+    {% for guide in catalog.outings %}<a href="#{{ guide.id }}">{{ guide.label }}</a>{% endfor %}
+  </div>
+</section>
 <section class="outings">
-  <article><figure>{{ picture('round-lake','half') }}</figure><div><p class="overline">Outside</p><h2>Past the beach</h2><p>Green Lake has the swimming beach. Follow the shoreline through the trees and take the path to Round Lake, the quieter of the two. Closer to downtown, walk through the rose garden at Thornden Park.</p><div class="pair">{{ more('outdoors','Trails and lakes') }} {{ more('climate','Winter outings') }}</div></div></article>
-  <article><figure>{{ picture('brick','half') }}</figure><div><p class="overline">Downtown</p><h2>Start in Armory Square</h2><p>Take a lap through the record bins at The Sound Garden. Walk east to the Landmark Theatre for a touring musical or head up to Clinton Square for ice skating in winter.</p><div class="pair">{{ more('shows','Live shows') }} <a class="link" href="{{ site.tldr }}">This week’s events {{ arrow() }}</a></div></div></article>
-  <article><figure>{{ picture('controllers','half') }}</figure><div><p class="overline">Retro games, comics &amp; vinyl</p><h2>Nerd paradise</h2><p>Voltage on South Warren Street sells the consoles you grew up with. Browse trading cards and tabletop games at Play the Game, Read the Story in Destiny USA, then head to Eastwood for used sci-fi at Books End.</p><div class="pair">{{ more('retro','Retro shops') }} {{ more('bookstores','Bookstores') }} {{ more('destiny','Destiny USA') }}</div></div></article>
+  <article><figure>{{ picture('round-lake','half') }}</figure><div><p class="overline">Outside</p><h2>Past the beach</h2><p>Green Lake has the swimming beach. Follow the shoreline through the trees and take the path to Round Lake, the quieter of the two. Closer to downtown, walk through the rose garden at Thornden Park.</p><div class="pair"><a class="link" href="#outdoors">Trails and lakes {{ arrow() }}</a> <a class="link" href="#climate">Winter outings {{ arrow() }}</a></div></div></article>
+  <article><figure>{{ picture('brick','half') }}</figure><div><p class="overline">Downtown</p><h2>Start in Armory Square</h2><p>Take a lap through the record bins at The Sound Garden. Walk east to the Landmark Theatre for a touring musical or head up to Clinton Square for ice skating in winter.</p><div class="pair"><a class="link" href="#shows">Live shows {{ arrow() }}</a> <a class="link" href="{{ site.tldr }}">This week’s events {{ arrow() }}</a></div></div></article>
+  <article><figure>{{ picture('controllers','half') }}</figure><div><p class="overline">Retro games, comics &amp; vinyl</p><h2>Nerd paradise</h2><p>Voltage on South Warren Street sells the consoles you grew up with. Browse trading cards and tabletop games at Play the Game, Read the Story in Destiny USA, then head to Eastwood for used sci-fi at Books End.</p><div class="pair"><a class="link" href="#retro">Retro shops {{ arrow() }}</a> <a class="link" href="#bookstores">Bookstores {{ arrow() }}</a> <a class="link" href="#destiny">Destiny USA {{ arrow() }}</a></div></div></article>
   <article><figure>{{ picture('aquarium','half') }}</figure><div><p class="overline">With the kids</p><h2>The MOST &amp; Harborview</h2><p>The old armory houses the Milton J. Rubenstein Museum of Science &amp; Technology. Down at the Inner Harbor, the new aquarium takes you from the freshwater habitats of our region to the ocean.</p><div class="pair"><a class="link" href="https://www.most.org/">Science museum {{ arrow() }}</a><a class="link" href="https://www.harborviewaquarium.com/">Aquarium tickets {{ arrow() }}</a></div></div></article>
-  <article><figure>{{ picture('cocktails','half') }}</figure><div><p class="overline">Bars &amp; restaurants</p><h2>Save some bread</h2><p>At Pastabilities, you’ll want it for the hot tomato oil at the bottom of the plate. After dinner, try Awful Al’s for live music or have a glass of wine under the vaulted ceiling at The Mizpah.</p><div class="pair">{{ more('date-night','Dinner downtown') }} <a class="link" href="community.html#kosher">Kosher options {{ arrow() }}</a></div></div></article>
+  <article><figure>{{ picture('cocktails','half') }}</figure><div><p class="overline">Bars &amp; restaurants</p><h2>Save some bread</h2><p>At Pastabilities, you’ll want it for the hot tomato oil at the bottom of the plate. After dinner, try Awful Al’s for live music or have a glass of wine under the vaulted ceiling at The Mizpah.</p><div class="pair"><a class="link" href="#date-night">Dinner downtown {{ arrow() }}</a> <a class="link" href="community.html#kosher">Kosher options {{ arrow() }}</a></div></div></article>
 </section>
 {% set mapHeading = 'Plan your stops' %}
 {% include "sections/home-map.njk" %}
+{% for item in catalog.outings %}
+  <section class="intro" id="{{ item.id }}">
+    <div>
+      <a class="back" href="#guides">↑ All activities</a>
+      <div class="eyebrow">{{ item.label }}</div>
+      <h2>{{ item.title }}</h2>
+      <p>{{ item.intro }}</p>
+      {% if item.id=="retro" %}<a class="link" href="#explore">Plan a shop crawl {{ arrow() }}</a>{% endif %}
+    </div>
+    <figure>{{ picture(item.photo,'half') }}</figure>
+  </section>
+  {% include "sections/guide-parts.njk" %}
+{% endfor %}

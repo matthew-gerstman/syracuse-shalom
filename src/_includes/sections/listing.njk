@@ -1,6 +1,6 @@
 {% set h = item.property %}
 <section class="band">
-  <a class="back" href="homes.html">← All homes</a>
+  <a class="back" href="index.html#cost">← Housing costs</a>
   <div class="eyebrow">{{ h.status }} · Checked {{ h.checked }}</div>
   <h1>{{ h.address|escape }}</h1>
   <div class="gallery">
@@ -24,10 +24,6 @@
       <p>Listed by {{ h.broker|escape }}. Confirm price, status, taxes and school assignment directly.</p>
     </div>
     <div>
-      {% if site.showAgent %}
-      <a href="agent.html?reason=showing&amp;home={{ h.address|uris }}"
-            class="cta">{% if h.status=="Active" %}Request a showing{% else %}Ask about similar homes{% endif %} {{ arrow() }}</a>
-      {% endif %}
       <div class="choices">
         <a href="{{ h.source|escape }}">Original listing {{ arrow() }}</a>
         {% if h.plan %}<a href="{{ h.plan|escape }}">Floor plan {{ arrow() }}</a>{% endif %}

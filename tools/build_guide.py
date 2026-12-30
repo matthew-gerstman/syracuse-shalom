@@ -600,23 +600,23 @@ PAGES.append("""
 # 12. Back cover --------------------------------------------------------------
 if SITE["showAgent"]:
     visit_options = f"""
-  <p class="lede">Build a weekend at <a href="{SITE['origin']}/visit.html">{DOMAIN}/visit.html</a> and share your itinerary with Leah to arrange a tour or request showings.</p>
+  <p class="lede">Find things to do at <a href="{SITE['origin']}/things-to-do.html">{DOMAIN}/things-to-do.html</a> and contact Leah to arrange a tour or request showings.</p>
   <div class="agent">
     <div class="name">{SITE['agent']}</div>
     <p>{SITE['title']}<br>{SITE['broker']}<br>{SITE['office']}</p>
   </div>
   <div class="contact">
     <div><div class="lbl">EMAIL LEAH</div><div class="val"><a href="mailto:{SITE['email']}">{SITE['email']}</a></div></div>
-    <div><div class="lbl">TOURS AND SHOWINGS</div><div class="val"><a href="{SITE['origin']}/agent.html">{DOMAIN}/agent.html</a></div></div>
+    <div><div class="lbl">PLAN A VISIT</div><div class="val"><a href="{SITE['origin']}/things-to-do.html">{DOMAIN}/things-to-do.html</a></div></div>
   </div>
 """
 else:
     visit_options = f"""
-  <p class="lede">Build a weekend at <a href="{SITE['origin']}/visit.html">{DOMAIN}/visit.html</a>.
-  Choose a few stops and share your itinerary with someone coming along.</p>
+  <p class="lede">Find things to do at <a href="{SITE['origin']}/things-to-do.html">{DOMAIN}/things-to-do.html</a>.
+  Check nonstop flights and choose a few stops for your weekend.</p>
   <div class="contact">
-    <div><div class="lbl">NEIGHBORHOOD MAP</div><div class="val"><a href="{SITE['origin']}/neighborhoods.html">Explore twelve places</a></div></div>
-    <div><div class="lbl">HOMES</div><div class="val"><a href="{SITE['origin']}/homes.html">Listings and recent sales</a></div></div>
+    <div><div class="lbl">NONSTOP FLIGHTS</div><div class="val"><a href="{SITE['origin']}/micron.html#flights">Explore destinations</a></div></div>
+    <div><div class="lbl">HOMES</div><div class="val"><a href="{SITE['origin']}/index.html#cost">Housing costs</a></div></div>
   </div>
 """
 PAGES.append(f"""

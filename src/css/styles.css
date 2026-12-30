@@ -808,7 +808,7 @@ h3 {
   display: block;
   margin-top: 22px;
 }
-.intro h1,
+.intro :is(h1, h2),
 .band h1 {
   font-size: clamp(45px, 5vw, 100px);
   letter-spacing: -0.04em;
@@ -827,7 +827,7 @@ h3 {
 .article img {
   object-position: center 52%;
 }
-.article h2 {
+.article :is(h2, h3) {
   font-size: clamp(34px, 3.55vw, 72px);
 }
 .article .link {
@@ -1382,7 +1382,7 @@ footer .bottom {
     min-height: 0;
     aspect-ratio: 1.9;
   }
-  .intro h1,
+  .intro :is(h1, h2),
   .band h1 {
     font-size: clamp(37px, 9.8vw, 63px);
   }
@@ -1760,7 +1760,7 @@ footer .bottom {
     aspect-ratio: auto;
     align-self: stretch;
   }
-  .intro h1,
+  .intro :is(h1, h2),
   .band h1 {
     font-size: clamp(33px, 5.35vw, 46px);
   }
@@ -1787,7 +1787,7 @@ footer .bottom {
   .article figure {
     aspect-ratio: 0.92;
   }
-  .article h2,
+  .article :is(h2, h3),
   .visit h2 {
     font-size: clamp(29px, 4.8vw, 37px);
   }

@@ -3,8 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright-core");
-const { validate } = require("../src/js/property");
-const { showAgent, familyEmail, tldr, jccCalendar, calendar } = require("../src/_data/site.json");
+const { familyEmail, tldr, jccCalendar, calendar } = require("../src/_data/site.json");
 const base = pathToFileURL(path.resolve("_site") + "/");
 async function checkFlights(browser, page) {
   const data = require("../src/_data/flights.json");
@@ -75,7 +74,7 @@ async function checkFlights(browser, page) {
   );
   const plain = await browser.newPage({ javaScriptEnabled: false });
   try {
-    await plain.goto(new URL("getting-here.html", base).href);
+    await plain.goto(new URL("micron.html#flights", base).href);
     const fallback = plain.locator(".routes a:visible");
     assert.deepEqual(
       await fallback.evaluateAll((links) => links.map((link) => link.href)),
@@ -165,14 +164,6 @@ const start = async () => {
       await page.goto(new URL(name, base).href);
     };
     // The contact page uses a deferred script to prefill the form from the URL.
-    const openContact = async (selector) => {
-      await page.click(selector);
-      await page.waitForURL("**/agent.html?**");
-      await page.waitForFunction(
-        () => !!document.querySelector("#contact")?.onsubmit,
-      );
-    };
-    const value = (s) => page.inputValue(s);
     const text = (s) => page.innerText(s);
     await go("index.html");
     assert.equal(await text("header .brand"), "Jewish Syracuse");
@@ -204,7 +195,7 @@ const start = async () => {
       await prints.evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
       [
         "things-to-do.html", tldr, jccCalendar,
-        "neighborhoods.html", "micron.html", "homes.html#sales",
+        "micron.html", "micron.html#flights",
       ],
     );
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -311,27 +302,6 @@ const start = async () => {
         links.map(link => [link.getAttribute("href"), Boolean(link.querySelector("img"))])),
       [[jccCalendar, true], [calendar, true], [tldr, true]],
     );
-    if (showAgent) {
-      for (const [action, reason, message] of [
-        [".cta", "visit", /arrange a tour/],
-        [".link", "showing", /see homes/],
-      ]) {
-        await go("micron.html");
-        await openContact(".closing " + action);
-        assert.equal(await value("[name=reason]"), reason);
-        await page.click("[data-copy]");
-        assert.match(await page.evaluate(() => window.copied), message);
-      }
-    } else {
-      assert.equal(await page.locator('a[href*="agent.html"]').count(), 0);
-      await go("agent.html?reason=showing&budget=350000");
-      assert.equal(await page.locator("#contact").count(), 0);
-      assert.equal(
-        await page.getAttribute('meta[name="robots"]', "content"),
-        "noindex",
-      );
-      assert.equal(await page.getAttribute("main .cta", "href"), "visit.html");
-    }
     await go("index.html#explore");
     await page.waitForSelector(".imap-stage.ready");
     const { places: drawn, layers, centers } = require("../src/_data/homeMap.js");
@@ -362,9 +332,14 @@ const start = async () => {
     await page.mouse.up();
     await page.waitForFunction((old) => document.querySelector(".imap-place").style.transform !== old, keyed);
     assert(!(await page.isVisible(".imap-info")));
-    await go("retro.html#explore");
+    await go("things-to-do.html#explore");
+    const outings = require("../src/_data/catalog.js")().outings;
+    for (const guide of outings) {
+      assert.equal(await page.locator("#" + guide.id + " h2").textContent(), guide.title);
+      assert(!fs.existsSync(new URL(guide.id + ".html", base)));
+    }
     await page.waitForSelector(".imap-stage.ready");
-    assert.equal(await page.locator(".imap-place").count(), countFor("retro"));
+    assert.equal(await page.locator(".imap-place").count(), countFor("things-to-do"));
     assert.equal(await page.locator(".imap-town.eruv").count(), 0);
     await page.locator('.imap-place[aria-label="Megaton Games"]').focus();
     await page.keyboard.press("Enter");
@@ -372,9 +347,8 @@ const start = async () => {
     assert.match(await page.getAttribute(".imap-info .goto a:last-child", "href"), /maps\/dir/);
     await page.keyboard.press("Escape");
     assert(!(await page.isVisible(".imap-info")));
-    await page.click('.imap-zoom [data-z="-1"]');
     await page.click('.imap-zoom [data-z="1"]');
-    assert(await page.isDisabled('.imap-zoom [data-z="1"]'));
+    await page.click('.imap-zoom [data-z="-1"]');
     await page.route("**/maps/syracuse-home.js", (route) => route.abort());
     await go("index.html");
     await page.locator("#explore").scrollIntoViewIfNeeded();
@@ -412,44 +386,7 @@ const start = async () => {
     assert.equal(await page.locator(".imap-place").count(), overview);
     assert.equal(await page.locator(".imap-place.campus").count(), 0);
     assert(await page.isVisible(".imap-town.eruv"));
-    await go("school-map.html");
-    await page.waitForSelector("#explore .imap-stage.ready");
-    const picker = page.locator(".map-toolbar select");
-    const districts = require("../src/_data/schoolMap.json");
-    for (const district of districts) {
-      await picker.selectOption({label: district.name});
-      assert.equal(await page.locator(".imap-ratings a").count(), district.name === "Lyncourt" ? 1 : 3);
-      assert.equal(await page.locator(".imap-place.campus svg").count(), district.schools.length);
-      assert.equal(await page.locator(".imap-place:not(.campus)").count(), drawn.length - 3);
-    }
-    await picker.selectOption({label: "Syracuse City"});
-    assert.equal(await page.locator('.campus[aria-label="Syracuse STEAM High School"]').count(), 1);
-    assert.equal(await page.locator('.campus[aria-label*="Sheriff"]').count(), 0);
-    await picker.selectOption({label: "Jamesville-DeWitt"});
-    await page.locator(".imap-place.campus").first().click();
-    await page.waitForSelector(".imap-info.kept");
-    assert.match(await text(".imap-info"), /Jamesville Elementary School/);
-    await picker.selectOption({label: "All districts"});
-    assert.equal(await page.locator(".imap-place.campus").count(), 0);
-    await page.locator(".imap-town.district button", {hasText: "Jamesville-DeWitt"}).click();
-    assert.equal(await page.locator(".imap-place.campus").count(), 5);
-    await go("neighborhoods.html#explore");
-    await page.waitForSelector(".imap-stage.ready");
-    assert.equal(await page.locator(".imap-place").count(), countFor("neighborhoods"));
-    assert.equal(await page.locator('[href="#five"], [href="#compare"], [data-compare]').count(), 0);
-    assert(await page.isVisible("#five h2"));
-    const nearby = await page.getAttribute('a[href="map.html?near=camillus"]', "href");
-    await go(nearby + "#explore");
-    await page.waitForSelector(".imap-stage.ready");
-    assert(await page.isDisabled('.imap-zoom [data-z="1"]'));
-    assert.equal(await page.locator(".imap-place").count(), drawn.length);
     assert(!fs.existsSync(path.join("_site", "cost-of-living.html")));
-    await go("map.html?district=jamesville-dewitt#explore");
-    await page.waitForSelector(".imap-stage.ready");
-    assert.equal(await page.locator(".imap-place.campus").count(), 5);
-    await page.locator(".map-toolbar summary").click();
-    await page.getByLabel("Map boundaries").selectOption("none");
-    assert.equal(await page.locator(".imap-town.district").count(), 0);
     await go("map-builder.html");
     await page.waitForSelector(".imap-stage.ready");
     const preset = page.locator("#map-page");
@@ -477,96 +414,10 @@ const start = async () => {
     assert(Array.isArray(exported.index.mobileCenter));
     await page.click("#reset-map");
     assert.equal(await page.locator(".imap-place").count(),countFor("index"));
-    await go("homes.html");
-    await page.click('[data-max="350000"]');
-    assert.match(
-      await page.getAttribute("[data-search]", "href"),
-      /price-na-350000$/,
-    );
-    if (showAgent) {
-      await openContact("[data-showing]");
-      assert.equal(await value("[name=reason]"), "showing");
-      assert.match(await value("[name=message]"), /350,000/);
-    } else {
-      assert.equal(await page.locator("[data-showing]").count(), 0);
-      assert.match(await text("[data-search-note]"), /350,000/);
-    }
-    await go("visit.html?shabbat=1");
-    await page.selectOption("select", "Summer");
-    await page.check("[name=park]");
-    await page.check("[name=kids]");
-    const plan = await text("#itinerary");
-    assert(plan.indexOf("Saturday") < plan.indexOf("Sunday morning"));
-    assert(plan.indexOf("Sunday morning") < plan.indexOf("Green Lakes"));
-    assert.equal(await page.locator("[data-directions] a").count(), 2);
-    await page.click("[data-share]");
-    const trip = await page.evaluate(() => window.copied);
-    await go("index.html");
-    await page.goto(trip);
-    assert.equal(await text("#itinerary"), plan);
-    if (showAgent) {
-      await openContact("[data-arrange]");
-      assert.equal(await value("[name=reason]"), "both");
-      await page.click("[data-copy]");
-      assert.match(
-        await page.evaluate(() => window.copied),
-        /Hi Leah,[\s\S]*Green Lakes/,
-      );
-    } else {
-      assert.equal(await page.locator("[data-arrange]").count(), 0);
-      assert.match(plan, /open house/);
-      assert.equal(
-        await page.locator('#itinerary a[href="homes.html"]').count(),
-        1,
-      );
-      assert.equal(await page.locator('a[href*="agent.html"]').count(), 0);
-    }
-    await go("editor.html");
-    const data = {
-      id: "sample-id",
-      address: "Test & Example",
-      checked: "2026-10-02",
-      beds: "3",
-      baths: "2.5",
-      sqft: "1600",
-      price: "399000",
-      tax: "5000",
-      district: "Example",
-      broker: "Test",
-      note: "Test only",
-      source: "https://example.org/",
-      images: "https://example.org/one.jpg\nhttps://example.org/two.jpg",
-    };
-    for (const [name, v] of Object.entries(data))
-      await page.fill("#property [name=" + name + "]", v);
-    await page.check("#property [type=checkbox]");
-    assert(
-      await page.evaluate(() =>
-        document.querySelector("#property").checkValidity(),
-      ),
-    );
-    await page.click("#property .cta");
-    await page.click("[data-export]");
-    const draft = JSON.parse(await page.evaluate(() => window.copied));
-    validate(draft);
-    const sample = draft.at(-1);
-    assert.equal(sample.baths, 2.5);
-    assert.equal(sample.images.length, 2);
-    assert.throws(() => validate([sample, sample]));
-    assert.throws(() =>
-      validate([{ ...sample, source: "javascript:void(0)" }]),
-    );
-    await page.locator("[data-existing] button").last().click();
-    assert.equal(await value("[name=address]"), data.address);
-    await page.selectOption("[name=status]", "Pending");
-    await page.check("#property [type=checkbox]");
-    await page.click("#property .cta");
-    assert.match(await text("[data-existing]"), /Pending/);
     const filenames = fs.readdirSync(base).filter((f) => f.endsWith(".html"));
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       for (const file of filenames) {
-        if (file === "editor.html") page.once("dialog", (d) => d.dismiss());
         await go(file);
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.locator("h1").count(), 1, file);
@@ -607,7 +458,7 @@ const start = async () => {
       );
       assert(!metrics.overflow, "Home overflows at " + width);
     }
-    await page.click('a[href="getting-here.html"]');
+    await page.click('a.flight-link');
     await checkFlights(browser, page);
     await page.emulateMedia({ colorScheme: "light" });
     assert.equal(
@@ -621,7 +472,7 @@ const start = async () => {
     console.log(
       "PASS",
       filenames.length,
-      "pages on mobile and desktop, visit, contact, calendar, map, flight, listing and editor flows",
+      "pages on mobile and desktop, calendar, map and flight flows",
     );
   } finally {
     await browser.close();

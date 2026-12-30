@@ -18,13 +18,10 @@ SITE_DIR = REPO_ROOT / "_site"
 
 PAGES = [
     "index",
-    "agent",
     "schools",
-    "climate",
+    "things-to-do",
     "community",
     "micron",
-    "neighborhoods",
-    "visit",
 ]
 
 SCRIPT_STYLE = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.S | re.I)

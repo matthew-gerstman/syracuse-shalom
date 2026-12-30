@@ -22,6 +22,12 @@ async function check() {
     assert(!expected.has(name) || expected.get(name) === Number(size), name);
     expected.set(name, Number(size));
   }
+  const used = new Set(
+    [...expected.keys()].map(name => name.replace(/-[a-f0-9]{16}-.+$/, "")),
+  );
+  const credits = await fs.readFile("_site/credits.html", "utf8");
+  const listed = [...credits.matchAll(/data-photo-credit="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(listed.sort(), [...used].sort(), "Photo credits must match published photos");
   const masters = new Set();
   for (const file of files) {
     const match =
@@ -54,7 +60,7 @@ async function check() {
     files.length,
     "generated files from",
     masters.size,
-    "credited photographs",
+    "source photographs",
   );
 }
 check().catch((error) => {

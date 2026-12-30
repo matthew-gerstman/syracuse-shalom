@@ -6,7 +6,7 @@
   <p>Photos are resized, cropped for display and served as AVIF, WebP or JPEG. The Creative Commons versions below retain their respective licenses. Each source links to the original photograph.</p>
   <ul class="sources">
     {% for key,p in photos %}
-      <li>
+      <li data-photo-credit="{{ key }}">
         {% if p[1] %}
           <a href="{{ p[1]|escape }}">{{ p[0]|escape }} · {{ p[2]|escape }}</a>
           {% if p[3] == "logo" %}Newsletter logo{% elif p[3] == "permission" %}Used with permission{% elif p[3] %}<a href="https://creativecommons.org/licenses/by-sa/{{ p[3] }}/">CC BY-SA {{ p[3] }}</a>{% else %}<a href="https://unsplash.com/license">Unsplash License</a>{% endif %}

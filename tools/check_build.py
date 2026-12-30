@@ -37,13 +37,10 @@ SITE = json.loads((REPO_ROOT / "src/_data/site.json").read_text())
 
 PAGES = [
     "index",
-    "agent",
     "schools",
-    "climate",
+    "things-to-do",
     "community",
     "micron",
-    "neighborhoods",
-    "visit",
 ]
 
 PAGES = sorted(set(PAGES) | {p.stem for p in SITE_DIR.glob("*.html")})
@@ -54,7 +51,7 @@ EXPECTED_ASSETS = {
     "robots.txt": "d67a1983e65e6ca4ea140495e0fc6b811b1bb1c7c534e60c5b64f57798dcb455",
     "og-image.png": "d4880f91670b06006d68068133c43d903b3fff49be1f5d7153dd92de74385696",
     "jewish-family-guide-to-syracuse.pdf":
-        "7ffde359e74d31afec85bf3ff02eef373103598abe86b0419fa14564104f1fb8",
+        "914bde8bcd78925f5dfa314b5f026976176965efb200bc961e2cb15b6e78038c",
     "assets/img/CREDITS.md":
         "d29427c2640dcc8c1fb9880dbb40341176c2283c6dda0b4a45db9be4c7ae1e13",
     "assets/img/green-street-autumn.jpg":
@@ -211,9 +208,8 @@ def check_no_junk_pages(failures: list[str]) -> None:
 
 
 def check_links(failures: list[str]) -> None:
-    hidden = {"editor", "school-map", "map-builder"}
+    hidden = {"map-builder"}
     if not SITE["showAgent"]:
-        hidden.add("agent")
         private = [SITE[key].lower() for key in ("agent", "email", "profile", "listings", "office", "broker")]
         # First names appear in the founders’ introduction. Keep brokerage details private.
         for path in SITE_DIR.rglob("*"):
