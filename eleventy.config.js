@@ -11,6 +11,7 @@ module.exports = function (config) {
   config.addGlobalData("tokens", () =>
     JSON.parse(fs.readFileSync("tools/tokens.json", "utf8")),
   );
+  config.addFilter("number", (n) => n.toLocaleString("en-US"));
   config.addFilter("money", (n) =>
     Number(n).toLocaleString("en-US", {
       style: "currency",

@@ -173,11 +173,20 @@ const start = async () => {
       "Hi we’re Matthew and Leah.",
       "Jewish Infrastructure",
       "Things to do",
-      "Housing",
+      "What sold in December",
       "Climate Change",
       "Active investment",
       ...(familyEmail ? ["Come over for Shabbat dinner"] : []),
     ]);
+    const sales = page.locator("#cost .houses a:visible");
+    assert.equal(await sales.count(), 13);
+    await page.getByLabel("School district", {exact:true}).selectOption("Fayetteville-Manlius");
+    assert.equal(await sales.count(), 3);
+    await page.getByLabel("Sort homes").selectOption("Highest price");
+    assert.equal(await sales.first().locator("strong").innerText(), "115 Chapel St");
+    await page.getByLabel("School district", {exact:true}).selectOption("");
+    assert.equal(await sales.first().locator("strong").innerText(), "115 Woodberry Ln");
+    await page.getByLabel("Sort homes").selectOption("Lowest price");
     const portrait = page.locator("#about .family-print img");
     await portrait.scrollIntoViewIfNeeded();
     assert(await portrait.evaluate(async (img) => {

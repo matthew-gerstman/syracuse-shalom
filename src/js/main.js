@@ -60,3 +60,27 @@ for (const table of all(".district-scroll table")) {
     };
   });
 }
+
+const grid = one("#cost .houses");
+if (grid) {
+  const cards = Array.from(grid.children);
+  const [district, sort] = all("#cost select");
+  for (const name of [...new Set(cards.map(card => card.dataset.district))].sort()) {
+    district.add(new Option(name, name));
+  }
+  function refresh() {
+    const key = sort.selectedIndex === 2 ? "area" : "price";
+    const direction = sort.selectedIndex === 0 ? 1 : -1;
+    cards.sort((a, b) => direction * (a.dataset[key] - b.dataset[key]));
+    let count = 0;
+    for (const card of cards) {
+      card.hidden = !!district.value && district.value !== card.dataset.district;
+      if (!card.hidden) count++;
+      grid.append(card);
+    }
+    one("#sale-count").textContent = count + (count === 1 ? " home" : " homes");
+    grid.classList.toggle("full", count === cards.length);
+  }
+  district.onchange = sort.onchange = refresh;
+  refresh();
+}

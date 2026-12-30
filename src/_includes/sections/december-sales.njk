@@ -1,0 +1,29 @@
+<section id="cost">
+  <h2>What sold in <em>December</em></h2>
+  <p>I like to joke that the best way to get to know Syracuse is through Zillow.</p>
+  <div class="sale-tools">
+    <select aria-label="School district"><option value="">All school districts</option></select>
+    <div id="sale-count" aria-live="polite">{{ decemberSales.length }} homes</div>
+    <select aria-label="Sort homes">
+      <option>Lowest price</option>
+      <option>Highest price</option>
+      <option>Most space</option>
+    </select>
+  </div>
+  <div class="houses full">
+    {% for home in decemberSales %}
+    <a data-district="{{ home.district }}" data-price="{{ home.price }}" data-area="{{ home.area }}"
+       href="{{ photos[home.photo][1] }}" target="_blank" rel="noopener">
+      {{ picture(home.photo, 'half' if loop.first else 'story') }}
+      <div>
+        <b>{{ home.price | money }}</b>
+        <strong>{{ home.street }}</strong>
+        <small>{{ home.town }} · Dec {{ home.day }}</small>
+        <small>{{ home.beds }} bed · {{ home.baths }} bath · {{ home.area | number }} sq ft</small>
+        <span>{{ home.district }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="note">Selected December 2026 sales · Photos via Redfin / CNYIS</p>
+</section>

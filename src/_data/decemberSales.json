@@ -1,0 +1,145 @@
+[
+  {
+    "street": "41 Grover St",
+    "town": "East Syracuse",
+    "district": "East Syracuse-Minoa",
+    "price": 205000,
+    "beds": 3,
+    "baths": 1,
+    "area": 1268,
+    "day": 22,
+    "photo": "sold-41-grover-st"
+  },
+  {
+    "street": "707 Westmoreland Ave",
+    "town": "Syracuse",
+    "district": "Syracuse City",
+    "price": 239800,
+    "beds": 4,
+    "baths": 2,
+    "area": 1472,
+    "day": 23,
+    "photo": "sold-707-westmoreland-ave"
+  },
+  {
+    "street": "314 Cleveland Blvd",
+    "town": "Fayetteville",
+    "district": "Fayetteville-Manlius",
+    "price": 250000,
+    "beds": 3,
+    "baths": 2,
+    "area": 1372,
+    "day": 17,
+    "photo": "sold-314-cleveland-blvd"
+  },
+  {
+    "street": "631 Stinard Ave",
+    "town": "Syracuse",
+    "district": "Syracuse City",
+    "price": 275000,
+    "beds": 3,
+    "baths": 2,
+    "area": 1502,
+    "day": 16,
+    "photo": "sold-631-stinard-ave"
+  },
+  {
+    "street": "325 Washington Blvd",
+    "town": "Fayetteville",
+    "district": "Fayetteville-Manlius",
+    "price": 280000,
+    "beds": 4,
+    "baths": 2,
+    "area": 1411,
+    "day": 9,
+    "photo": "sold-325-washington-blvd"
+  },
+  {
+    "street": "3109 Eager Rd",
+    "town": "Jamesville",
+    "district": "LaFayette",
+    "price": 308000,
+    "beds": 3,
+    "baths": 2,
+    "area": 1932,
+    "day": 22,
+    "photo": "sold-3109-eager-rd"
+  },
+  {
+    "street": "37 Elm Hill Way",
+    "town": "Camillus",
+    "district": "West Genesee",
+    "price": 355000,
+    "beds": 4,
+    "baths": 2.5,
+    "area": 1948,
+    "day": 22,
+    "photo": "sold-37-elm-hill-way"
+  },
+  {
+    "street": "4940 Crestwood Ln",
+    "town": "Syracuse",
+    "district": "Westhill",
+    "price": 360000,
+    "beds": 4,
+    "baths": 2.5,
+    "area": 2058,
+    "day": 15,
+    "photo": "sold-4940-crestwood-ln"
+  },
+  {
+    "street": "115 Chapel St",
+    "town": "Fayetteville",
+    "district": "Fayetteville-Manlius",
+    "price": 389900,
+    "beds": 4,
+    "baths": 1.5,
+    "area": 2082,
+    "day": 7,
+    "photo": "sold-115-chapel-st"
+  },
+  {
+    "street": "216 Pelham Rd",
+    "town": "Syracuse",
+    "district": "Jamesville-DeWitt",
+    "price": 415000,
+    "beds": 3,
+    "baths": 1.5,
+    "area": 2047,
+    "day": 16,
+    "photo": "sold-216-pelham-rd"
+  },
+  {
+    "street": "314 Kimber Rd",
+    "town": "Syracuse",
+    "district": "Syracuse City",
+    "price": 536000,
+    "beds": 4,
+    "baths": 3,
+    "area": 2905,
+    "day": 1,
+    "photo": "sold-314-kimber-rd"
+  },
+  {
+    "street": "4624 Mystic Dr",
+    "town": "Jamesville",
+    "district": "Jamesville-DeWitt",
+    "price": 553000,
+    "beds": 4,
+    "baths": 3.5,
+    "area": 2441,
+    "day": 21,
+    "photo": "sold-4624-mystic-dr"
+  },
+  {
+    "street": "115 Woodberry Ln",
+    "town": "Fayetteville",
+    "district": "Jamesville-DeWitt",
+    "price": 570000,
+    "beds": 4,
+    "baths": 3.5,
+    "area": 3473,
+    "day": 16,
+    "photo": "sold-115-woodberry-ln"
+  }
+]

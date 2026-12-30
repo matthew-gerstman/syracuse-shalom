@@ -77,8 +77,7 @@ header#top {
 .feature-intro,
 .school-story,
 .directory-spread,
-.season-story,
-.price-story {
+.season-story {
   padding-block: var(--space);
   margin: auto;
   width: var(--wrap);
@@ -91,7 +90,6 @@ header#top {
 .reason,
 .directory-spread,
 .season-story,
-.price-story,
 .outings article {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -134,7 +132,6 @@ header#top {
     .change,
     .season-story,
     .directory-spread,
-    .price-story,
     .photo-pair
   )
   p:not(.overline) {
@@ -313,7 +310,6 @@ header#top {
     .why,
     .change,
     .season-story,
-    .price-story,
     .directory-spread,
     .school-story,
     .outings,
@@ -332,7 +328,6 @@ header#top {
     .change,
     .season-story,
     .directory-spread,
-    .price-story,
     #districts
   )
   .pair {
@@ -342,67 +337,163 @@ header#top {
   gap: 5px 1.6em;
 }
 .season-story,
-.price-story,
 .tinted {
   width: 100%;
   padding-inline: calc((100% - var(--wrap)) / 2);
   background: var(--faint);
 }
-.price-story {
-  row-gap: 30px;
+
+#cost {
   background: var(--deep);
   color: var(--on-deep);
+  padding: clamp(34px, 5vw, 88px) calc((100% - var(--wrap)) / 2);
 }
-.price-story em,
-.price-story tr:first-child {
+#cost h2 {
+  font-size: clamp(36px, 4vw, 74px);
+}
+#cost em {
   color: var(--honey);
 }
-.price-story a:not(.snapshot) {
+#cost p {
+  font-size: var(--reading);
+  margin: 12px 0 24px;
+}
+#cost .sale-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+#cost select {
+  width: auto;
+  background: var(--deep);
   color: inherit;
-  border-color: currentColor;
+  border: 1px solid #ffffff60;
+  border-radius: 30px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  padding: 9px 14px;
+  margin: 0;
 }
-.price-story > .snapshots {
-  margin-top: 0;
+#cost #sale-count {
+  margin-right: auto;
+  font-size: 14px;
 }
-@media (min-width: 741px) {
-  .price-story table {
-    grid-area: 1 / 2 / 3 / 3;
+#cost .houses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(13px, 2vw, 32px);
+}
+#cost a {
+  background: #fbf8ef;
+  color: #123b31;
+  padding: clamp(7px, 0.85vw, 16px);
+  border-radius: 3px;
+  box-shadow: 0 4px 10px #0002;
+  transition: transform 0.2s;
+  display: block;
+}
+#cost a[hidden] {
+  display: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #cost a:hover {
+    transform: translateY(-4px) rotate(-0.5deg);
   }
 }
-.price-story table {
-  width: 100%;
-  border-collapse: collapse;
+#cost img {
+  height: auto;
+  aspect-ratio: 1.55;
 }
-.price-story caption {
-  text-align: left;
-  font-size: var(--reading);
-  font-weight: 600;
-  padding-bottom: 1em;
+#cost a div {
+  padding: 10px 3% 6px;
+  font-size: clamp(13px, 1.25vw, 22px);
+  line-height: 1.45;
 }
-.price-story caption span {
+#cost b {
+  font: 500 clamp(24px, 2.45vw, 44px)/1.2 var(--serif);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  letter-spacing: -0.04em;
+  margin-bottom: 5px;
+}
+#cost b:after {
+  content: "↗";
+  font: normal 0.7em "DM Sans";
+  color: #964019;
+}
+#cost small,
+#cost span {
+  font-size: 0.93em;
   display: block;
-  font-size: var(--small);
-  font-weight: 400;
 }
-.price-story tr {
-  border-top: 1px solid currentColor;
+#cost span {
+  color: #964019;
+  font-weight: 600;
+  margin-top: 7px;
 }
-.price-story th {
-  text-align: left;
-  font-weight: 500;
-  font-size: clamp(14px, 1.3vw, 22px);
+#cost .full a:first-child {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 3%;
+  align-items: center;
 }
-.price-story .sale-link,
-.price-story th a {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+#cost .full a:first-child img {
+  aspect-ratio: 1.9;
 }
-.price-story td {
-  text-align: right;
-  padding: 0.45em 0;
-  font: 500 clamp(23px, 2.7vw, 48px)/1.2 var(--serif);
-  font-variant-numeric: lining-nums tabular-nums;
+#cost .full a:first-child b {
+  font-size: clamp(34px, 4vw, 70px);
 }
+#cost .full a:first-child div {
+  font-size: clamp(16px, 1.55vw, 25px);
+}
+#cost .note {
+  font-size: 13px;
+  margin: 18px 0 0;
+  opacity: 0.8;
+}
+@media (max-width: 640px) {
+  #cost {
+    padding-inline: 4%;
+  }
+  #cost .houses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 9px;
+  }
+  #cost #sale-count {
+    display: none;
+  }
+  #cost select {
+    font-size: 13px;
+    padding: 9px 5px;
+  }
+  #cost a {
+    padding: 5px;
+  }
+  #cost b {
+    font-size: clamp(20px, 5.5vw, 27px);
+  }
+  #cost a div {
+    font-size: clamp(11px, 3.1vw, 15px);
+    padding: 7px 2px 4px;
+  }
+  #cost .full a:first-child img {
+    aspect-ratio: 1.16;
+  }
+  #cost .full a:first-child b {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+  #cost .full a:first-child div {
+    font-size: clamp(12px, 3.3vw, 16px);
+  }
+  #cost .full a:first-child {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+}
+
 .change,
 .directory-spread,
 .photo-pair {
@@ -510,7 +601,6 @@ header#top {
   .reason,
   .directory-spread,
   .season-story,
-  .price-story,
   .outings article {
     grid-template-columns: 1fr;
   }
