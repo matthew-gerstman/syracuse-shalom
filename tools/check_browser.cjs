@@ -129,9 +129,9 @@ async function checkResponsiveImages(browser) {
         hero,
       );
       if (slow) assert(pixels(downtown) <= 800, downtown);
-      for (const key of ["round-lake", "hanover"])
+      for (const key of ["round-lake", "autumn"])
         assert.equal(
-          requested.filter((url) => url.includes("/" + key + "-")).length,
+          requested.filter((url) => url.includes("/" + key + "-") && !url.includes("/round-lake-autumn-")).length,
           1,
           "Duplicate request for " + key,
         );
