@@ -358,140 +358,171 @@ header#top {
   font-size: var(--reading);
   margin: 12px 0 24px;
 }
-#cost .sale-tools {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-#cost select {
-  width: auto;
-  background: var(--deep);
-  color: inherit;
-  border: 1px solid #ffffff60;
-  border-radius: 30px;
-  font-size: clamp(14px, 1.1vw, 18px);
-  padding: 9px 14px;
-  margin: 0;
-}
-#cost #sale-count {
-  margin-right: auto;
-  font-size: 14px;
-}
-#cost .houses {
+.sales {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(13px, 2vw, 32px);
+  grid-template-columns: minmax(0, 1.84fr) minmax(212px, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.8vw, 46px);
 }
-#cost a {
-  background: #fbf8ef;
-  color: #123b31;
-  padding: clamp(7px, 0.85vw, 16px);
-  border-radius: 3px;
-  box-shadow: 0 4px 10px #0002;
-  transition: transform 0.2s;
+.sales-map {
+  position: relative;
+  align-self: stretch;
+  min-height: clamp(366px, 43vw, 670px);
+  background: #f7f0d9;
+  border-radius: 4px;
+  overflow: hidden;
+  color-scheme: light;
+}
+.sales-map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sales-map button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fffdf4;
+  color: #123e33;
+  border: 1px solid #6e8877;
+  padding: .42em .62em;
+  border-radius: 30px;
+  font-size: clamp(12px, 1.18vw, 19px);
+  line-height: 1.1;
+  font-weight: 600;
+  box-shadow: 0 2px 5px #29332228;
+}
+.sales-map button::after {
+  content: "";
+  position: absolute;
+  inset: -7px -3px;
+}
+.sales-map button:hover {
+  color: #a33d1c;
+  border-color: #af411f;
+}
+.sales-map button[aria-pressed=true] {
+  background: #ac421f;
+  color: white;
+  box-shadow: 0 0 0 2px #fffaf4, 0 2px 8px #59402366;
+  border-color: #ac421f;
+  z-index: 1;
+}
+.sales-map button:focus-visible {
+  outline-color: #123b31;
+}
+.sales-map:not(.ready) button {
+  visibility: hidden;
+}
+.sales-map[hidden] + .sale-viewer {
+  grid-column: 1 / -1;
+  width: min(100%, 440px);
+  justify-self: center;
+}
+.sale-cards a:not([hidden]) {
   display: block;
+  background: #fcf8ee;
+  color: #10352f;
+  padding: clamp(8px, .85vw, 15px);
+  border-radius: 3px;
+  box-shadow: 0 4px 10px #071b1830;
 }
-#cost a[hidden] {
-  display: none;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #cost a:hover {
-    transform: translateY(-4px) rotate(-0.5deg);
-  }
-}
-#cost img {
+.sale-cards img {
   height: auto;
-  aspect-ratio: 1.55;
+  aspect-ratio: 1.42;
 }
-#cost a div {
-  padding: 10px 3% 6px;
-  font-size: clamp(13px, 1.25vw, 22px);
+.sale-cards a div {
+  padding: .85em .45em .5em;
+  font-size: clamp(13px, 1.2vw, 20px);
   line-height: 1.45;
 }
-#cost b {
-  font: 500 clamp(24px, 2.45vw, 44px)/1.2 var(--serif);
+.sale-cards b {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  letter-spacing: -0.04em;
+  font: 500 clamp(27px, 2.8vw, 48px)/1.08 var(--serif);
+  letter-spacing: -.045em;
   margin-bottom: 5px;
 }
-#cost b:after {
-  content: "↗";
-  font: normal 0.7em "DM Sans";
+.sale-cards .arrow {
   color: #964019;
+  width: .7em;
+  height: .7em;
 }
-#cost small,
-#cost span {
-  font-size: 0.93em;
+.sale-cards small {
   display: block;
+  font-size: .94em;
 }
-#cost span {
+.sale-cards span {
+  display: block;
   color: #964019;
   font-weight: 600;
   margin-top: 7px;
 }
-#cost .full a:first-child {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  gap: 3%;
+.sale-controls {
+  display: flex;
+  justify-content: center;
   align-items: center;
+  gap: 17px;
+  margin-top: 16px;
+  font-size: clamp(14px,1vw,17px);
+  font-variant-numeric: tabular-nums;
 }
-#cost .full a:first-child img {
-  aspect-ratio: 1.9;
+.sale-controls span {
+  min-width: 4em;
+  text-align: center;
 }
-#cost .full a:first-child b {
-  font-size: clamp(34px, 4vw, 70px);
+.sale-controls button {
+  height: 44px;
+  width: 44px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
 }
-#cost .full a:first-child div {
-  font-size: clamp(16px, 1.55vw, 25px);
+.sale-controls button:hover {
+  background: #fff2;
 }
 #cost .note {
   font-size: 13px;
-  margin: 18px 0 0;
-  opacity: 0.8;
+  margin: 16px 0 0;
+  opacity: .82;
 }
-@media (max-width: 640px) {
-  #cost {
-    padding-inline: 4%;
+@media (max-width: 740px) {
+  #cost { padding-inline: 4%; }
+  .sales { grid-template-columns: 100%; gap: 13px; }
+  .sales-map {
+    min-height: 0;
+    height: clamp(340px, 78vw, 440px);
+    margin-inline: -4vw;
+    border-radius: 0;
   }
-  #cost .houses {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 9px;
+  .sale-cards a:not([hidden]) {
+    display: grid;
+    grid-template-columns: 41% 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 6px;
   }
-  #cost #sale-count {
-    display: none;
+  .sale-cards picture {
+    display: block;
+    position: relative;
+    align-self: stretch;
+    min-height: clamp(116px, 33vw, 210px);
   }
-  #cost select {
-    font-size: 13px;
-    padding: 9px 5px;
+  .sale-cards img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
   }
-  #cost a {
-    padding: 5px;
-  }
-  #cost b {
-    font-size: clamp(20px, 5.5vw, 27px);
-  }
-  #cost a div {
-    font-size: clamp(11px, 3.1vw, 15px);
-    padding: 7px 2px 4px;
-  }
-  #cost .full a:first-child img {
-    aspect-ratio: 1.16;
-  }
-  #cost .full a:first-child b {
-    font-size: clamp(22px, 6vw, 32px);
-  }
-  #cost .full a:first-child div {
-    font-size: clamp(12px, 3.3vw, 16px);
-  }
-  #cost .full a:first-child {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
+  .sale-cards a div { padding: 5px 0; font-size: clamp(12px,3.3vw,17px); }
+  .sale-cards b { font-size: clamp(23px,5.9vw,32px); }
+  .sale-controls { margin-top: 10px; }
+  #cost .note { text-align: center; font-size: 11px; }
+}
+@media (max-width: 420px) {
+  #cost h2 { font-size: 8.6vw; }
+  .sales-map button { padding: 5px; font-size: 11px; }
 }
 
 .change,

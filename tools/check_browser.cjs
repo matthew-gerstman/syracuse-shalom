@@ -178,15 +178,44 @@ const start = async () => {
       "Active investment",
       ...(familyEmail ? ["Come over for Shabbat dinner"] : []),
     ]);
-    const sales = page.locator("#cost .houses a:visible");
-    assert.equal(await sales.count(), 13);
-    await page.getByLabel("School district", {exact:true}).selectOption("Fayetteville-Manlius");
-    assert.equal(await sales.count(), 3);
-    await page.getByLabel("Sort homes").selectOption("Highest price");
-    assert.equal(await sales.first().locator("strong").innerText(), "115 Chapel St");
-    await page.getByLabel("School district", {exact:true}).selectOption("");
-    assert.equal(await sales.first().locator("strong").innerText(), "115 Woodberry Ln");
-    await page.getByLabel("Sort homes").selectOption("Lowest price");
+    const sales = page.locator(".sales");
+    const card = sales.locator(".sale-cards a:visible");
+    const pins = sales.locator(".sales-map button");
+    await sales.scrollIntoViewIfNeeded();
+    await sales.locator(".sales-map.ready").waitFor();
+    assert.equal(await pins.count(), 13);
+    assert.equal(await card.locator("strong").innerText(), "115 Chapel St");
+    for (const width of [320, 390, 740, 768, 1440]) {
+      await page.setViewportSize({ width, height: 840 });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert(await sales.evaluate(root => {
+        const map = root.querySelector(".sales-map").getBoundingClientRect();
+        const boxes = [...root.querySelectorAll(".sales-map button")].map(b => b.getBoundingClientRect());
+        return boxes.every((b, i) =>
+          b.left >= map.left && b.right <= map.right && b.top >= map.top && b.bottom <= map.bottom &&
+          boxes.every((a, j) => i === j || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top));
+      }), "Overlapping or clipped prices at " + width);
+      const photo = await card.locator("img").boundingBox();
+      const price = await card.locator("b").boundingBox();
+      if (width <= 740) assert(photo.x + photo.width <= price.x, "Mobile photo should sit beside price");
+      else assert(photo.y + photo.height <= price.y, "Desktop photo should sit above price");
+    }
+    await page.setViewportSize({ width: 390, height: 840 });
+    const december = require("../src/_data/decemberSales.json");
+    for (const [i, house] of december.entries()) {
+      await pins.nth(i).click();
+      assert.equal(await pins.nth(i).getAttribute("aria-pressed"), "true");
+      assert.equal(await card.locator("strong").innerText(), house.street);
+      assert.equal(await card.locator("span").innerText(), house.district);
+      assert.equal(await card.getAttribute("href"), require("../src/_data/photos.json")[house.photo][1]);
+      assert((await card.locator("img").evaluate(async img => { await img.decode(); return img.currentSrc; })).includes(house.photo));
+    }
+    await sales.getByRole("button", {name: "Next home"}).click();
+    assert.equal(await text(".sale-controls span"), "1 / 13");
+    await sales.getByRole("button", {name: "Previous home"}).click();
+    assert.equal(await text(".sale-controls span"), "13 / 13");
+    await pins.last().press("ArrowRight");
+    assert.equal(await pins.first().getAttribute("aria-pressed"), "true");
     const portrait = page.locator("#about .family-print img");
     await portrait.scrollIntoViewIfNeeded();
     assert(await portrait.evaluate(async (img) => {

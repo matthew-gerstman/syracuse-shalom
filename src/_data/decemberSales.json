@@ -8,7 +8,11 @@
     "baths": 1,
     "area": 1268,
     "day": 22,
-    "photo": "sold-41-grover-st"
+    "photo": "sold-41-grover-st",
+    "lat": 43.077311,
+    "lng": -76.083607,
+    "labelX": 54,
+    "labelY": 10
   },
   {
     "street": "707 Westmoreland Ave",
@@ -19,7 +23,11 @@
     "baths": 2,
     "area": 1472,
     "day": 23,
-    "photo": "sold-707-westmoreland-ave"
+    "photo": "sold-707-westmoreland-ave",
+    "lat": 43.041655,
+    "lng": -76.114216,
+    "labelX": 42,
+    "labelY": 19
   },
   {
     "street": "314 Cleveland Blvd",
@@ -30,7 +38,11 @@
     "baths": 2,
     "area": 1372,
     "day": 17,
-    "photo": "sold-314-cleveland-blvd"
+    "photo": "sold-314-cleveland-blvd",
+    "lat": 43.033362,
+    "lng": -76.032433,
+    "labelX": 81,
+    "labelY": 24
   },
   {
     "street": "631 Stinard Ave",
@@ -41,7 +53,11 @@
     "baths": 2,
     "area": 1502,
     "day": 16,
-    "photo": "sold-631-stinard-ave"
+    "photo": "sold-631-stinard-ave",
+    "lat": 43.027162,
+    "lng": -76.173658,
+    "labelX": 26,
+    "labelY": 47
   },
   {
     "street": "325 Washington Blvd",
@@ -52,7 +68,11 @@
     "baths": 2,
     "area": 1411,
     "day": 9,
-    "photo": "sold-325-washington-blvd"
+    "photo": "sold-325-washington-blvd",
+    "lat": 43.033601,
+    "lng": -76.031406,
+    "labelX": 91,
+    "labelY": 34
   },
   {
     "street": "3109 Eager Rd",
@@ -63,7 +83,11 @@
     "baths": 2,
     "area": 1932,
     "day": 22,
-    "photo": "sold-3109-eager-rd"
+    "photo": "sold-3109-eager-rd",
+    "lat": 42.921791,
+    "lng": -76.08329,
+    "labelX": 73,
+    "labelY": 91
   },
   {
     "street": "37 Elm Hill Way",
@@ -74,7 +98,11 @@
     "baths": 2.5,
     "area": 1948,
     "day": 22,
-    "photo": "sold-37-elm-hill-way"
+    "photo": "sold-37-elm-hill-way",
+    "lat": 43.050675,
+    "lng": -76.267383,
+    "labelX": 12,
+    "labelY": 41
   },
   {
     "street": "4940 Crestwood Ln",
@@ -85,7 +113,11 @@
     "baths": 2.5,
     "area": 2058,
     "day": 15,
-    "photo": "sold-4940-crestwood-ln"
+    "photo": "sold-4940-crestwood-ln",
+    "lat": 43.011256,
+    "lng": -76.207956,
+    "labelX": 16,
+    "labelY": 61
   },
   {
     "street": "115 Chapel St",
@@ -96,7 +128,12 @@
     "baths": 1.5,
     "area": 2082,
     "day": 7,
-    "photo": "sold-115-chapel-st"
+    "photo": "sold-115-chapel-st",
+    "lat": 43.029261,
+    "lng": -76.006476,
+    "labelX": 88,
+    "labelY": 51,
+    "featured": true
   },
   {
     "street": "216 Pelham Rd",
@@ -107,7 +144,11 @@
     "baths": 1.5,
     "area": 2047,
     "day": 16,
-    "photo": "sold-216-pelham-rd"
+    "photo": "sold-216-pelham-rd",
+    "lat": 43.03715,
+    "lng": -76.067157,
+    "labelX": 68,
+    "labelY": 55
   },
   {
     "street": "314 Kimber Rd",
@@ -118,7 +159,11 @@
     "baths": 3,
     "area": 2905,
     "day": 1,
-    "photo": "sold-314-kimber-rd"
+    "photo": "sold-314-kimber-rd",
+    "lat": 43.038137,
+    "lng": -76.093499,
+    "labelX": 49,
+    "labelY": 54
   },
   {
     "street": "4624 Mystic Dr",
@@ -129,7 +174,11 @@
     "baths": 3.5,
     "area": 2441,
     "day": 21,
-    "photo": "sold-4624-mystic-dr"
+    "photo": "sold-4624-mystic-dr",
+    "lat": 42.992758,
+    "lng": -76.121187,
+    "labelX": 39,
+    "labelY": 73
   },
   {
     "street": "115 Woodberry Ln",
@@ -140,6 +189,10 @@
     "baths": 3.5,
     "area": 3473,
     "day": 16,
-    "photo": "sold-115-woodberry-ln"
+    "photo": "sold-115-woodberry-ln",
+    "lat": 43.015778,
+    "lng": -76.051779,
+    "labelX": 75,
+    "labelY": 67
   }
 ]

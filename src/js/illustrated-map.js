@@ -322,6 +322,140 @@ function render(settings) {
   picker.value = config.boundaries === "districts" ? config.district || "" : "";
   mount();
 }
+// The sales view uses the same street geometry as the larger map. The labels
+// have separate positions so neighbors can be selected even a block apart.
+function setupSales(root) {
+  const panel = root.querySelector(".sales-map");
+  panel.hidden = false;
+  root.querySelector(".sale-controls").hidden = false;
+  const pins = [...panel.querySelectorAll("button")];
+  const cards = [...root.querySelectorAll(".sale-cards a")];
+  const [prev, next] = root.querySelectorAll(".sale-controls button");
+  const count = root.querySelector(".sale-controls span");
+  let current = pins.findIndex(pin => pin.getAttribute("aria-pressed") === "true");
+  let paintPins;
+
+  function select(index) {
+    current = (index + pins.length) % pins.length;
+    pins.forEach((pin, i) => {
+      pin.setAttribute("aria-pressed", i === current);
+      cards[i].hidden = i !== current;
+    });
+    count.textContent = (current + 1) + " / " + pins.length;
+    paintPins?.();
+  }
+  prev.onclick = () => select(current - 1);
+  next.onclick = () => select(current + 1);
+  pins.forEach((pin, i) => { pin.onclick = () => select(i); });
+  root.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    select(current + (e.key === "ArrowRight" ? 1 : -1));
+    if (panel.contains(e.target)) pins[current].focus({ preventScroll: true });
+    else if (e.target.closest("a")) cards[current].focus({ preventScroll: true });
+  });
+  select(Math.max(0, current));
+
+  return function attach(map) {
+    const [ground, overlay] = panel.querySelectorAll("canvas");
+    const g = ground.getContext("2d"), c = overlay.getContext("2d");
+    const v = camera(panel);
+    const homes = pins.map(({ dataset }) => map.project(+dataset.lat, +dataset.lng));
+    const jcc = catalog.find(place => place.id === "jcc");
+    const [jx, jy] = map.project(jcc.lat, jcc.lng);
+    const locations = [];
+
+    function dot(ctx, x, y, radius, fill) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    function label(name, x, y, size, color = "#3d5948") {
+      g.font = "bold " + size + "px Georgia";
+      g.textAlign = "center";
+      const margin = g.measureText(name).width / 2 + 5;
+      x = clamp(x, margin, v.W - margin);
+      g.lineWidth = 3;
+      g.strokeStyle = "#f7f0d9";
+      g.strokeText(name, x, y);
+      g.fillStyle = color;
+      g.fillText(name, x, y);
+    }
+
+    function mark(i) {
+      const { x, y, left, top } = locations[i];
+      const color = i === current ? "#ac421f" : "#244e42";
+      c.beginPath();
+      c.moveTo(left, top);
+      c.lineTo(x, y);
+      c.strokeStyle = color;
+      c.lineWidth = i === current ? 2 : 1;
+      c.stroke();
+      dot(c, x, y, i === current ? 5 : 3.5, color);
+    }
+    paintPins = () => {
+      if (!locations.length) return;
+      c.clearRect(0, 0, v.W, v.H);
+      locations.forEach((_, i) => { if (i !== current) mark(i); });
+      mark(current);
+    };
+    function resize() {
+      v.measure();
+      if (!v.W || !v.H) return;
+      v.x = -1400;
+      v.y = -3400;
+      v.k = Math.min(v.W / 29000, v.H / 23800);
+      paintGround(g, v, { ...map, regions: [] }, {
+        land: "#f7f0d9", streets: .18, relief: 0, freeway: "#ce8449",
+      });
+      v.screen(g);
+      v.screen(c);
+      const size = clamp(v.W / 35, 11, 18);
+      label("Syracuse", v.sx(-4700), v.sy(1400), size + 3);
+      label("Camillus", v.sx(-13100), v.sy(3300), size);
+      label("Jamesville", v.sx(1550), v.sy(-10600), size);
+      label("Fayetteville", v.sx(10800), v.sy(-6500), size);
+      label("East Syracuse", v.sx(5700), v.sy(6800), size);
+      dot(g, v.sx(jx), v.sy(jy), 5, "#674089");
+      label("JCC", v.sx(jx), v.sy(jy) - 10, size, "#5b397b");
+      g.fillStyle = "#27493d";
+      g.fillRect(15, v.H - 24, v.k * 3218.69, 2);
+      g.font = "12px 'DM Sans', sans-serif";
+      g.textAlign = "left";
+      g.fillText("2 miles", 15, v.H - 30);
+
+      pins.forEach((pin, i) => {
+        const [mx, my] = homes[i];
+        const left = v.W * pin.dataset.x / 100;
+        const top = v.H * pin.dataset.y / 100;
+        locations[i] = { x: v.sx(mx), y: v.sy(my), left, top };
+        pin.style.left = left + "px";
+        pin.style.top = top + "px";
+      });
+      paintPins();
+      panel.classList.add("ready");
+    }
+    overlay.onclick = event => {
+      let closest = 16;
+      let index = -1;
+      locations.forEach(({ x, y }, i) => {
+        const distance = Math.hypot(event.offsetX - x, event.offsetY - y);
+        if (distance < closest) { closest = distance; index = i; }
+      });
+      if (index >= 0) select(index);
+    };
+    new ResizeObserver(resize).observe(panel);
+  };
+}
+
+const sales = document.querySelector(".sales");
+const attachSales = sales && setupSales(sales);
+let baseMap;
 function mount(view) {
   if (!window.syracuseHome) return;
   dispose?.();
@@ -341,7 +475,8 @@ if (districts) {
   D = { ...D, regions: districts.map((d,i) => ({...d, kind:"district", tint:i % TINTS.length})) };
 } else if (config.boundaries === "none") D = {...D, regions:[]};
 const listed = catalog.filter(p => visible(p,config) && (!districts || p.layer !== "school"));
-const map = loadMap(D), [ground, over] = stage.querySelectorAll("canvas");
+const map = D === window.syracuseHome ? (baseMap ??= loadMap(D)) : loadMap(D);
+const [ground, over] = stage.querySelectorAll("canvas");
 const g = ground.getContext("2d"), c = over.getContext("2d"), v = camera(stage);
 const small = () => v.W < 740;
 const info = $(".imap-info");
@@ -915,14 +1050,22 @@ stage.classList.add("ready");
 window.syracuseMap = {render, visible, catalog, layers, centers, areas, view: () => currentView?.()};
 render(preset);
 // The map data is large, so it loads when the map is nearly in view.
-const fail = () => section.querySelector(".imap-stage").classList.add("unavailable");
-new IntersectionObserver((entries, watcher) => {
+const fail = () => {
+  section.querySelector(".imap-stage").classList.add("unavailable");
+  if (sales) sales.querySelector(".sales-map").hidden = true;
+};
+const loader = new IntersectionObserver((entries, watcher) => {
   if (!entries.some((e) => e.isIntersecting)) return;
   watcher.disconnect();
   const script = document.createElement("script");
   script.src = "maps/syracuse-home.js";
-  script.onload = () => document.fonts.ready.then(() => mount()).catch((e) => { fail(); throw e; });
+  script.onload = () => document.fonts.ready.then(() => {
+    mount();
+    if (attachSales) attachSales(baseMap ?? loadMap(window.syracuseHome));
+  }).catch((e) => { fail(); throw e; });
   script.onerror = fail;
   document.head.append(script);
-}, { rootMargin: "600px" }).observe(stage);
+}, { rootMargin: "600px" });
+loader.observe(stage);
+if (sales) loader.observe(sales);
 })();

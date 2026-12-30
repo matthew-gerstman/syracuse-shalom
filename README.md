@@ -30,6 +30,8 @@ Drafts stay in the current browser. **Reset page** restores the selected page to
 
 The map draws from shared data. Places are listed in `src/_data/homeMap.js`, which takes details from `src/_data/atlas.js` and adds shops of its own. Each place needs a drawing with the same ID in `src/js/illustrated-drawings.js`. `src/js/illustrated-map.js` draws the map, arranges the drawings and applies the page settings. The streets, borders, parks, eruv and hill shading in `src/public/maps/syracuse-home.js` and `syracuse-relief.webp` come from `python3 tools/build_home_map.py`, which needs pyshp 3, shapely 2.1, numpy and Pillow and downloads public source data. The eruv is an approximation. Compare it with [Sha’arei Torah’s map](https://www.stocsyracuse.org/eruv) whenever the route changes.
 
+The homepage sales map shares the main map’s street data. Edit `src/_data/decemberSales.json` to change the homes. The map uses approximate US Census Geocoder coordinates (`lat`, `lng`), with `labelX` and `labelY` giving the price label position as percentages from the left and top. Set `featured` on one home to open there. Each photo key in `src/_data/photos.json` links to the original listing.
+
 The district map on the Schools page uses this same template and renderer. It replaces the neighborhood boundaries with district boundaries and adds the selected district’s schools. Rebuild `src/_data/schoolMap.json` with `python3 tools/build_school_map.py` (pyshp and shapely).
 
 ## Nonstop flights

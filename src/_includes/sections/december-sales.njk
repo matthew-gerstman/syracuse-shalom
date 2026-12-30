@@ -1,29 +1,39 @@
-<section id="cost">
-  <h2>What sold in <em>December</em></h2>
+<section id="cost" aria-labelledby="sales-heading">
+  <h2 id="sales-heading">What sold in <em>December</em></h2>
   <p>I like to joke that the best way to get to know Syracuse is through Zillow.</p>
-  <div class="sale-tools">
-    <select aria-label="School district"><option value="">All school districts</option></select>
-    <div id="sale-count" aria-live="polite">{{ decemberSales.length }} homes</div>
-    <select aria-label="Sort homes">
-      <option>Lowest price</option>
-      <option>Highest price</option>
-      <option>Most space</option>
-    </select>
-  </div>
-  <div class="houses full">
-    {% for home in decemberSales %}
-    <a data-district="{{ home.district }}" data-price="{{ home.price }}" data-area="{{ home.area }}"
-       href="{{ photos[home.photo][1] }}" target="_blank" rel="noopener">
-      {{ picture(home.photo, 'half' if loop.first else 'story') }}
-      <div>
-        <b>{{ home.price | money }}</b>
-        <strong>{{ home.street }}</strong>
-        <small>{{ home.town }} · Dec {{ home.day }}</small>
-        <small>{{ home.beds }} bed · {{ home.baths }} bath · {{ home.area | number }} sq ft</small>
-        <span>{{ home.district }}</span>
+  <div class="sales">
+    <div class="sales-map" hidden role="group" aria-label="Select a home by sale price">
+      <canvas aria-hidden="true"></canvas>
+      <canvas aria-hidden="true"></canvas>
+      {% for home in decemberSales %}
+      <button type="button" data-lat="{{ home.lat }}" data-lng="{{ home.lng }}"
+              data-x="{{ home.labelX }}" data-y="{{ home.labelY }}"
+              aria-pressed="{{ 'true' if home.featured else 'false' }}"
+              aria-label="{{ home.price | money }} · {{ home.street }}, {{ home.town }}">${{ home.price / 1000 }}k</button>
+      {% endfor %}
+    </div>
+    <div class="sale-viewer">
+      <div class="sale-cards" aria-live="polite" aria-atomic="true">
+        {% for home in decemberSales %}
+        <a href="{{ photos[home.photo][1] }}" target="_blank" rel="noopener"
+           {% if not home.featured %}hidden{% endif %}>
+          {{ picture(home.photo, 'story') }}
+          <div>
+            <b>{{ home.price | money }} {{ arrow() }}</b>
+            <strong>{{ home.street }}</strong>
+            <small>{{ home.town }} · Dec {{ home.day }}</small>
+            <small>{{ home.beds }} bed · {{ home.baths }} bath · {{ home.area | number }} sq ft</small>
+            <span>{{ home.district }}</span>
+          </div>
+        </a>
+        {% endfor %}
       </div>
-    </a>
-    {% endfor %}
+      <div class="sale-controls" hidden>
+        <button type="button" aria-label="Previous home">←</button>
+        <span></span>
+        <button type="button" aria-label="Next home">→</button>
+      </div>
+    </div>
   </div>
-  <p class="note">Selected December 2026 sales · Photos via Redfin / CNYIS</p>
+  <p class="note">Selected sales · December 2026 · Approximate locations · Photos via Redfin / CNYIS</p>
 </section>
