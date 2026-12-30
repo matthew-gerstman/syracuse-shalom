@@ -48,15 +48,57 @@
     </article>
   </div>
 </section>
+<section class="kosher-guide" id="kosher">
+  <h2>Keeping <em>Kosher</em></h2>
+  <p>You can buy kosher meat at Wegmans and Trader Joe’s. Lipman’s in Rochester delivers about once a month. And if your kids go to preschool, Hebrew Day School or after-school care at the JCC, they can bring home your challah on Friday.</p>
+
+  <h3>Grocery shopping</h3>
+  <div class="grocers">
+    <a href="https://www.wegmans.com/stores/dewitt-ny">
+      <img src="grocers/wegmans.svg" alt="Wegmans">
+      <span>6789 E. Genesee St.</span>
+    </a>
+    <a href="https://locations.traderjoes.com/ny/syracuse/537/">
+      <img src="grocers/trader-joes.svg" alt="Trader Joe’s">
+      <span>3422 Erie Blvd. East</span>
+    </a>
+    <a href="https://www.pricechopper.com/stores/ny/syracuse/price-chopper-172.html">
+      <img src="grocers/price-chopper.png" alt="Price Chopper">
+      <span>2515 Erie Blvd. East</span>
+    </a>
+    <a href="https://www.lipmanskoshermarket.com/upstate-ny-delivery-schedule">
+      <img src="grocers/lipmans.png" alt="Lipman’s Kosher Market">
+      <span>Delivery dates {{ arrow() }}</span>
+    </a>
+  </div>
+  <p>For Lipman’s, order by Tuesday and pick up your groceries on the scheduled Thursday at Temple Adath Yeshurun, 450 Kimber Road. You can add an order from Malek’s Bakery in Rochester and pay one $10 delivery fee.</p>
+
+  <div class="kosher-kitchen">
+    <h3>From the JCC kitchen</h3>
+    <div class="pickup-days">
+      <a href="https://jccsyr.org/challah-sales">
+        {{ 'challah' | mapDrawing | safe }}
+        <strong>Challah</strong>
+        <span>Every Friday</span>
+      </a>
+      <a href="https://jccsyr.org/to-go/">
+        {{ 'pizza' | mapDrawing | safe }}
+        <strong>Pizza</strong>
+        <span>First Wednesday of the month</span>
+      </a>
+      <a href="https://jccsyr.org/to-go/">
+        {{ 'sandwich' | mapDrawing | safe }}
+        <strong>Pastrami &amp; corned beef</strong>
+        <span>Fourth Monday of the month</span>
+      </a>
+    </div>
+    <p>Order ahead for pickup at the JCC. The pizzas are 15 inches across, and the deli meat comes freshly sliced by the pound.</p>
+    <a class="link" href="https://jccsyr.org/to-go/">JCC takeout orders {{ arrow() }}</a>
+  </div>
+
+  <h3>Eating out</h3>
+  <p>For a sit-down meal, <a href="https://www.stocsyracuse.org/visitors-to-the-area">The Oaks at Menorah Park</a> takes reservations from the public. Call <a href="tel:+13154493309">315-449-3309</a> ahead of time. For ice cream, the Carvel at 4322 East Genesee Street in DeWitt is under the supervision of the Syracuse Vaad Ha’Ir.</p>
+</section>
 {% set mapHeading = 'Jewish Syracuse on the map' %}
 {% include "sections/home-map.njk" %}
-<section class="directory-spread tinted" id="kosher">
-  <div><h2>What’s for <em>dinner?</em></h2><figure>{{ picture('loaf','half') }}</figure></div>
-  <div class="journal">
-    <a href="https://www.osyr.org/"><h3>Buying kosher meat {{ arrow() }}</h3><p>Orthodox in Syracuse lists Empire and other glatt meats locally. Start with the packaged options at Wegmans in DeWitt or Price Chopper on Erie Boulevard. Call the meat counter for a specific cut.</p></a>
-    <a href="https://menorahparkofcny.com/visit-the-bistro/"><h3>Gerber Bistro {{ arrow() }}</h3><p>Menorah Park’s kosher restaurant is inside its wellness pavilion on East Genesee Street. The Oaks also takes reservations for meals from the public.</p></a>
-    <a href="https://www.stocsyracuse.org/visitors-to-the-area"><h3>Ice cream in DeWitt {{ arrow() }}</h3><p>Sha’arei Torah lists the Carvel at 4322 East Genesee Street under local kosher supervision. Check its visitor guide for current options.</p></a>
-    <section><h3>The Syracuse eruv</h3><p>The eruv includes the JCC and several congregations. Families who rely on it for carrying or pushing a stroller on Shabbat can check this week’s status and the boundary map with Sha’arei Torah.</p><div class="pair"><a class="link" href="https://www.stocsyracuse.org/eruv">Current status {{ arrow() }}</a><a class="link" href="map.html?eruv=1">See the area {{ arrow() }}</a></div></section>
-  </div>
-</section>
 {% include "sections/calendar.njk" %}

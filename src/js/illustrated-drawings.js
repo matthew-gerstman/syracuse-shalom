@@ -41,6 +41,28 @@ const DRAWINGS = {
   adath: `<g class="branch"><path d="M10 23a22 20 0 0 0 44 0M17 23a15 13 0 0 0 30 0M25 23a7 6 0 0 0 14 0M32 22v32M21 56h22"/></g><g class="branch in"><path d="M10 23a22 20 0 0 0 44 0M17 23a15 13 0 0 0 30 0M25 23a7 6 0 0 0 14 0M32 22v32M21 56h22"/></g>${[10, 17, 25, 32, 39, 47, 54].map((x) => `<path class="r fine" d="M${x} 9q4.500 6 0 9.500q-4.500-3.500 0-9.500z"/>`).join("")}`,
   cbscs: `<path class="b" d="M12 59V27a20 20 0 0 1 40 0v32z"/><path class="g" d="M12 59V43h20v16z"/><path class="t" d="M52 59V43H32v16z"/><path class="p" d="M12 43V27a20 20 0 0 1 5-13l15 13-20 16z"/><path class="v" d="M52 43V27a20 20 0 0 0-5-13L32 27l20 16z"/><circle class="c" cx="32" cy="29" r="10.500"/>${star(32, 29, 8, "r")}`,
   shaarei: `<path class="w" d="M20 52h5v9h-5zM39 52h5v9h-5z"/><path class="v" d="M17 26h30l4 29H13z"/><path class="g fine" d="M12.500 53h39l.5 4h-40z"/><path class="g" d="M19 26L15 11l9 6 8-11 8 11 9-6-4 15z"/><circle class="r fine" cx="32" cy="20" r="2.500"/>${star(32, 40, 8, "g")}`,
+  challah: `<g transform="rotate(-15 32 32)">
+    <path class="w" d="M3 37C3 18 16 14 34 14s27 8 27 22c0 12-12 15-30 15S3 48 3 37Z"/>
+    <path class="n" d="M5 41Q-2 24 16 20l14 8Q13 48 5 41ZM16 20Q19 8 35 16l10 10-13 9Z"/>
+    <path class="g" d="M11 44Q18 32 33 22L43 32Q24 57 11 44ZM33 22Q44 5 55 21L43 34Z"/>
+    <path class="n" d="M27 47Q36 32 50 25L59 35Q46 53 27 47ZM51 25Q56 17 60 28l1 11Z"/>
+    <path class="light thin" d="m10 30 3-2m12-8 3 1m-6 16 3-3m18-13 3-2m-5 20 3-2"/>
+  </g>`,
+  pizza: `<path class="n" d="M6 16Q32-2 59 16L31 60Z"/>
+    <path class="g" d="m9 22 24 36 6-12q4 2 4-5l13-19Q32 7 9 22Z"/>
+    <path class="n" d="M4 15Q32-4 60 15q4 9-5 9Q32 10 9 24q-9 0-5-9Z"/>
+    <g class="c thin"><circle cx="22" cy="27" r="5"/><circle cx="41" cy="26" r="5"/><circle cx="32" cy="41" r="4"/></g>
+    <path class="l thin" d="M29 22q9 0 4 10-7-4-4-10Zm10 12q7-4 8 1-4 6-8-1Z"/>
+    <path class="light" d="M11 16q7-5 14-5"/>
+  `,
+  sandwich: `<path class="n" d="M5 42h54v7L36 60 5 51Z"/>
+    <path class="p" d="M4 37q4-7 13-3l40-3q10 8-2 12L37 52q-10-6-18-5T4 37Z"/>
+    <path class="r" d="M5 31 28 20l31 8q5 10-4 10L37 46Q-1 41 5 31Z"/>
+    <path class="l" d="M4 28q-2-9 13-7l37 1q14 8-2 10l-17 7Q-2 35 4 28Z"/>
+    <path class="w" d="M5 19 27 7l33 9v8L37 36 5 27Z"/>
+    <path class="n" d="M5 19Q0 9 17 10L28 4q10-4 16 3l12 4q7 1 4 6L37 29Z"/>
+    <path class="k thin" d="m21 15 2-1m8-3 2 1m5 7 2-1m4-5 2 1"/>
+  `,
   chabad: `<path class="w" d="M4 49h56l-4 8H8z"/><path class="n" d="M6 42q1-17 26-19 25 2 26 19 0 7-7 7H13q-7 0-7-7z"/><path class="k thin" d="M11 47q3-15 15-22M20 48q2-13 16-24M30 48q1-11 16-21M41 48q1-8 12-14M10 34q8 1 12 9M19 27q9 2 13 12M31 24q8 3 11 13M43 26q7 5 8 13"/>`,
   hillel: `<path class="k" d="M20 15q-4-4 0-8M29 15q-4-4 0-8M38 15q-4-4 0-8"/><path class="k fat" d="M43 27h5q9 0 9 9t-9 9h-6"/><path class="b" d="M11 21h34v26q0 10-10 10H21q-10 0-10-10z"/>${star(28, 39, 9, "c")}`,
   wegmans: `<path class="g" d="M37 30L46 6q4-3 7 1l-6 24z"/><path class="k thin" d="M46 13l5 2M44 19l5 2"/><path class="l" d="M20 30q-10-6-5-14 1-8 8-7 7-4 9 4 7 6 0 17z"/><path class="r" d="M30 32q-3-10 5-9 8-1 6 9z"/><path class="n" d="M11 28h41l-3 32H14z"/><path class="k thin" d="M11 28l4 6 5-6 5 6 5-6 5 6 5-6 5 6 7-6"/>`,
