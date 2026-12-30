@@ -849,7 +849,6 @@ header#top {
 .kosher-kitchen {
   margin-top: clamp(32px, 4vw, 64px);
   padding-block: clamp(32px, 4vw, 64px);
-  border-block: 1px solid var(--rule);
 }
 .pickup-days { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1020px; margin: 26px auto 0; gap: 24px 12px; }
 .pickup-days .drawing { width: 88px; height: 88px; }
