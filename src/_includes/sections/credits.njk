@@ -9,7 +9,7 @@
       <li>
         {% if p[1] %}
           <a href="{{ p[1]|escape }}">{{ p[0]|escape }} · {{ p[2]|escape }}</a>
-          {% if p[3] %}<a href="https://creativecommons.org/licenses/by-sa/{{ p[3] }}/">CC BY-SA {{ p[3] }}</a>{% else %}<a href="https://unsplash.com/license">Unsplash License</a>{% endif %}
+          {% if p[3] == "permission" %}Used with permission{% elif p[3] %}<a href="https://creativecommons.org/licenses/by-sa/{{ p[3] }}/">CC BY-SA {{ p[3] }}</a>{% else %}<a href="https://unsplash.com/license">Unsplash License</a>{% endif %}
         {% else %}
           {{ p[0]|escape }} · {{ p[2]|escape }}
         {% endif %}

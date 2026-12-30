@@ -817,8 +817,7 @@ header#top {
   margin-top: clamp(32px, 4vw, 62px);
 }
 .institution-grid article:nth-child(even) figure { transform: rotate(1.3deg); }
-.institution-grid article:nth-child(3) img { object-position: center 85%; }
-.institution-grid article:last-child img { object-position: center top; }
+.institution-grid article:nth-child(2) img { object-position: 75% center; }
 .institution-grid h3 { font: 500 clamp(27px, 2.7vw, 46px)/1.1 var(--serif); letter-spacing: -.035em; }
 .institution-grid h3 a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
 .institution-grid .arrow { width: .6em; height: .6em; }
