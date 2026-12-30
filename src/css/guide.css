@@ -8,16 +8,6 @@ header#top {
   border-bottom: 1px solid var(--rule);
   padding-block: clamp(13px, 1.25vw, 24px);
 }
-#top .atlas-link {
-  display: inline-flex;
-  gap: 9px;
-  padding: 11px 21px;
-  font-size: 15px;
-}
-.atlas-link svg {
-  width: 19px;
-  height: 19px;
-}
 #top nav {
   font-size: clamp(14px, 1.08vw, 18px);
 }
@@ -585,12 +575,6 @@ header#top {
 @media (max-width: 850px) {
   #top .brand {
     font-size: clamp(19px, 4.9vw, 31px);
-  }
-  #top .atlas-link {
-    padding: 9px 15px;
-    min-height: 40px;
-    gap: 6px;
-    font-size: 14px;
   }
   .home-cover {
     padding-bottom: 78px;

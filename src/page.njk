@@ -93,9 +93,6 @@ permalink: "{{ item.id }}.html"
       <nav aria-label="Main" id="navigation">{% for key,name in site.nav %}<a href="{{ key }}.html"{% if key==id %} aria-current="page"{% elif key==item.parent %} aria-current="location"{% endif %}>{{ name }}</a>{% endfor %}
         <a class="mobile-contact" href="index.html#about">About us</a>
       </nav>
-      <a class="cta atlas-link" href="index.html#explore">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg> Map
-      </a>
       <button class="menu"
               aria-label="Menu"
               aria-expanded="false"
