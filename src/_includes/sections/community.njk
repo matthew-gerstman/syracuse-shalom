@@ -1,17 +1,5 @@
-<section class="feature-intro">
-  <div><h1>Jewish life <em>in Syracuse</em></h1>
-    <p>Bring a toddler to a Friday night service. Sit down across a chessboard at the JCC on Sunday. If you’re coming for the first time, here’s where to start.</p>
-    <div class="pair"><a href="#shuls" class="link">Find a shul {{ arrow() }}</a><a href="#kosher" class="link">Keeping kosher {{ arrow() }}</a><a href="#explore" class="link">Map {{ arrow() }}</a></div>
-  </div>
-  <figure>{{ picture('challah','half',true) }}</figure>
-</section>
-<section class="photo-pair">
-  <a href="jcc.html"><figure>{{ picture('swimmers','half') }}</figure><h2>The JCC {{ arrow() }}</h2><p>At 5655 Thompson Road in DeWitt, you’ll find infant care, preschool, summer camp and a pool. Come back in the evening for a film screening or an author talk.</p></a>
-  <a href="jewish-education.html"><figure>{{ picture('hebrew','half') }}</figure><h2>Hebrew day school {{ arrow() }}</h2><p>In the same building, children learn to read in English and Hebrew. Every Purim they write notes to go with the gifts they deliver to seniors at Menorah Park.</p></a>
-</section>
 <section class="shul-guide" id="shuls">
   <h2>What’s your <em>observance level?</em></h2>
-  <p>Here’s how we’d place Syracuse’s four shuls, from more liberal to more traditional.</p>
   {% macro congregation(id,tradition) %}
     {% for place in atlas.places %}{% if place.id == id %}
       <a class="shul-stop" href="{{ place.url }}">
@@ -30,12 +18,22 @@
     {{ congregation('adath','Traditional Conservative') }}
     {{ congregation('shaarei','Orthodox') }}
   </div>
-  <p class="shul-campus">Temple Concord meets on Temple Adath Yeshurun’s campus at 450 Kimber Road.</p>
   <div class="shul-chabad">
     {{ congregation('chabad','Chabad · Hasidic') }}
     <p>Wherever you fall on the line, you’re welcome at Chabad. Friday nights at the university start with services and Shabbat dinner.</p>
   </div>
   <div class="pair">{{ more('shabbat','Planning for Shabbat') }} {{ more('first-month','Meeting people') }}</div>
+</section>
+<section class="feature-intro">
+  <div><h1>Jewish life <em>in Syracuse</em></h1>
+    <p>Bring a toddler to a Friday night service. Sit down across a chessboard at the JCC on Sunday. If you’re coming for the first time, here’s where to start.</p>
+    <div class="pair"><a href="#shuls" class="link">Find a shul {{ arrow() }}</a><a href="#kosher" class="link">Keeping kosher {{ arrow() }}</a><a href="#explore" class="link">Map {{ arrow() }}</a></div>
+  </div>
+  <figure>{{ picture('challah','half',true) }}</figure>
+</section>
+<section class="photo-pair">
+  <a href="jcc.html"><figure>{{ picture('swimmers','half') }}</figure><h2>The JCC {{ arrow() }}</h2><p>At 5655 Thompson Road in DeWitt, you’ll find infant care, preschool, summer camp and a pool. Come back in the evening for a film screening or an author talk.</p></a>
+  <a href="jewish-education.html"><figure>{{ picture('hebrew','half') }}</figure><h2>Hebrew day school {{ arrow() }}</h2><p>In the same building, children learn to read in English and Hebrew. Every Purim they write notes to go with the gifts they deliver to seniors at Menorah Park.</p></a>
 </section>
 {% set mapHeading = 'Jewish Syracuse on the map' %}
 {% include "sections/home-map.njk" %}

@@ -779,7 +779,6 @@ header#top {
 @media (prefers-reduced-motion: no-preference) {
   .shul-stop:is(:hover,:focus-visible) .shul-icon svg { transform: rotate(-7deg) scale(1.12); }
 }
-.shul-campus { font-style: italic; font-size: 16px; }
 .shul-chabad {
   display: flex;
   gap: 5%;
