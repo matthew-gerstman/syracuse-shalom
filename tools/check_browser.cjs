@@ -179,7 +179,6 @@ const start = async () => {
     assert.equal(await text("#about h2"), "Hi we’re Matthew and Leah.");
     assert.deepEqual(await page.locator("main h2").allTextContents(), [
       "Hi we’re Matthew and Leah.",
-      "Jewish Infrastructure",
       "Things to do",
       "Housing",
       "Climate Change",
@@ -215,7 +214,7 @@ const start = async () => {
     await page.locator("header").scrollIntoViewIfNeeded();
     if (familyEmail) {
       assert.match(await text("#about"), /Shabbat dinner/);
-      const invitation = new URL(await page.getAttribute("#about a", "href"));
+      const invitation = new URL(await page.getAttribute("#about .family-email", "href"));
       assert.equal(
         await page.getAttribute("#shabbat-dinner a", "href"),
         invitation.href,

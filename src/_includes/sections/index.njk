@@ -18,20 +18,15 @@
     <p>We wanted kids and we wanted to raise them somewhere safe, somewhere affordable, and somewhere we’d enjoy living.</p>
     <p class="letter-turn">We found Syracuse.</p>
     <p>The more we learned about Syracuse, the harder it was to understand why more people weren’t moving here.</p>
+    <p id="why">Whatever your level of observance, Syracuse can accommodate your family. There are four established synagogues, plus Chabad. There’s kosher meat at Wegmans and Trader Joe’s. The <a class="eruv-link" href="https://www.stocsyracuse.org/eruv">Syracuse eruv</a> includes all four synagogues, Chabad, the JCC and Hillel at Syracuse University.</p>
+    <p>The Hebrew day school teaches grades K–6. The JCC has preschool, daycare, and afterschool activities. There are excellent public schools in the area.</p>
     <p>We came here to build a community and that’s what we’re trying to do with this website.</p>
     {% if site.familyEmail %}
       <p>If you’re thinking about moving here, or just want to come over for Shabbat dinner, reach out to us at <a class="family-email" href="{{ familyContact | escape }}">{{ site.familyEmail | escape }}</a>.</p>
     {% endif %}
   </div>
 </section>
-<section id="why" aria-labelledby="infrastructure-heading">
-  <div class="why">
-    <h2 id="infrastructure-heading">Jewish <em>Infrastructure</em></h2>
-    <p>Whatever your level of observance, Syracuse can accommodate your family. There are four established synagogues, plus Chabad. There’s kosher meat at Wegmans and Trader Joe’s. The <a class="eruv-link" href="https://www.stocsyracuse.org/eruv">Syracuse eruv</a> includes all four synagogues, Chabad, the JCC and Hillel at Syracuse University.</p>
-    <p>The Hebrew day school teaches grades K–6. The JCC has preschool, daycare, and afterschool activities. There are excellent public schools in the area.</p>
-  </div>
-  {% include "sections/home-map.njk" %}
-</section>
+{% include "sections/home-map.njk" %}
 <section class="season-story" id="things-to-do">
   <figure>{{ picture('hanover','half') }}</figure>
   <div>

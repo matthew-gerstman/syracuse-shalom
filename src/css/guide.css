@@ -71,7 +71,6 @@ header#top {
 .letter,
 .change,
 .photo-pair,
-.why,
 .outings,
 .feature-intro,
 .school-story,
@@ -110,7 +109,6 @@ header#top {
 }
 .feature-intro h1 em,
 .letter em,
-.why em,
 .school-story em,
 .directory-spread em,
 .change em,
@@ -125,7 +123,6 @@ header#top {
 }
 :is(
     .letter,
-    .why,
     .outings,
     .feature-intro,
     .reason,
@@ -142,7 +139,6 @@ header#top {
   line-height: 1.62;
 }
 :is(
-    .why,
     .outings,
     .feature-intro,
     .school-story,
@@ -159,7 +155,6 @@ header#top {
   aspect-ratio: 1.32;
 }
 :is(
-    .why,
     .outings,
     .feature-intro,
     .school-story,
@@ -308,7 +303,6 @@ header#top {
 }
 :is(
     .letter,
-    .why,
     .change,
     .season-story,
     .price-story,
@@ -323,7 +317,6 @@ header#top {
 }
 :is(
     .letter,
-    .why,
     .outings,
     .feature-intro,
     .school-story,
@@ -338,13 +331,6 @@ header#top {
   flex-wrap: wrap;
   margin-top: 1.4em;
   gap: 5px 1.6em;
-}
-.why {
-  padding-bottom: 20px;
-  border-top: 1px solid var(--rule);
-}
-.why p:not(.overline) {
-  max-width: none;
 }
 .season-story,
 .price-story,
