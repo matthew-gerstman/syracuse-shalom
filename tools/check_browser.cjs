@@ -174,7 +174,7 @@ const start = async () => {
       "Jewish Infrastructure",
       "Things to do",
       "Housing",
-      "Climate Change",
+      "Climate Haven",
       "Active investment",
       ...(familyEmail ? ["Come over for Shabbat dinner"] : []),
     ]);
