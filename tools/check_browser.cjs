@@ -384,7 +384,7 @@ const start = async () => {
     await page.waitForSelector("#explore .imap-stage.ready");
     assert(await page.isVisible("main > #districts:first-child + .school-options + #explore .imap-stage"));
     assert(!await page.isVisible("#explore .map-toolbar"));
-    assert.equal(await text("#explore .imap-title h2"), "Where are the schools?");
+    assert.equal(await page.locator("#explore .imap-title").count(), 0);
     await page.locator(".imap-stage").press("ArrowRight");
     const beforeDistrict = await page.evaluate(() => window.syracuseMap.view());
     const overview = await page.locator(".imap-place").count();

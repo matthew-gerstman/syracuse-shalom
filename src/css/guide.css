@@ -604,8 +604,7 @@ header#top {
 #preschool .school-print { transform: rotate(1.3deg); }
 #preschool .school-print img { object-position: center 85%; }
 .school-print img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
-.district-gallery, .school-options { border-bottom: 1px solid var(--rule); }
-.imap[data-preset="schools"] .imap-title { margin-block: clamp(28px, 3vw, 54px); }
+.district-gallery { border-bottom: 1px solid var(--rule); }
 @media (max-width: 760px) {
   .school-lead, .school-options { grid-template-columns: 1fr; }
   .school-lead { gap: 20px; }
