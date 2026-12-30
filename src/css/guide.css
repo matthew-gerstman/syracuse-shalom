@@ -207,7 +207,8 @@ header#top {
   gap: 15px;
   container-type: inline-size;
 }
-#things-to-do .snapshots {
+#things-to-do .snapshots,
+#community-events .snapshots {
   width: min(96%, 500px);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -868,4 +869,5 @@ header#top {
 
 #community-events { text-align: center; padding-block: clamp(32px, 4vw, 64px); }
 #community-events em { color: var(--copper); }
+#community-events > p { margin-inline: auto; text-wrap: balance; }
 #community-events .snapshots { margin-inline: auto; }

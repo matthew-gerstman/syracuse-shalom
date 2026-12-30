@@ -308,7 +308,7 @@ const start = async () => {
     assert.deepEqual(
       await page.locator("#community-events a.snapshot").evaluateAll(links =>
         links.map(link => [link.getAttribute("href"), Boolean(link.querySelector("img"))])),
-      [[jccCalendar, true], [calendar, true]],
+      [[jccCalendar, true], [calendar, true], [tldr, true]],
     );
     if (showAgent) {
       for (const [action, reason, message] of [
