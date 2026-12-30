@@ -740,7 +740,8 @@ header#top {
   margin: clamp(42px, 6vw, 92px) auto;
   text-align: center;
 }
-.shul-guide h2 { font-size: clamp(36px, 4vw, 68px); line-height: 1.06; }
+.shul-guide h1, .institutions h2 { font-size: clamp(36px, 4vw, 68px); line-height: 1.06; text-shadow: none; }
+.shul-guide h1 em { white-space: normal; font-size: inherit; }
 .shul-guide em, .shul-tradition { color: var(--copper); }
 .shul-guide p { margin: .8em 0 0; }
 .shul-path {
@@ -800,4 +801,29 @@ header#top {
   .shul-copy { align-items: start; gap: 3px; }
   .shul-chabad { display: block; padding: 20px 0; }
   .shul-chabad p { margin-top: 14px; }
+}
+
+.institutions {
+  width: var(--wrap);
+  margin: 0 auto clamp(52px, 7vw, 108px);
+}
+.institutions h2, .institutions > p { text-align: center; }
+.institutions h2 em, .institution-grid .arrow { color: var(--copper); }
+.institutions > p { max-width: 61ch; margin: 1em auto 0; text-wrap: balance; }
+.institution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 4vw, 72px) 5vw;
+  margin-top: clamp(32px, 4vw, 62px);
+}
+.institution-grid article:nth-child(even) figure { transform: rotate(1.3deg); }
+.institution-grid article:nth-child(3) img { object-position: center 85%; }
+.institution-grid article:last-child img { object-position: center top; }
+.institution-grid h3 { font: 500 clamp(27px, 2.7vw, 46px)/1.1 var(--serif); letter-spacing: -.035em; }
+.institution-grid h3 a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
+.institution-grid .arrow { width: .6em; height: .6em; }
+.institution-grid p { margin: .75em 0 0; }
+@media (max-width: 760px) {
+  .institutions h2, .institutions > p { text-align: left; text-wrap: initial; }
+  .institution-grid { grid-template-columns: 1fr; }
 }

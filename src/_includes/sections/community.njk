@@ -1,5 +1,5 @@
 <section class="shul-guide" id="shuls">
-  <h2>What’s your <em>observance level?</em></h2>
+  <h1>What’s your <em>observance level?</em></h1>
   {% macro congregation(id,tradition) %}
     {% for place in atlas.places %}{% if place.id == id %}
       <a class="shul-stop" href="{{ place.url }}">
@@ -23,16 +23,31 @@
     <p>Wherever you fall on the line, you’re welcome at Chabad. Friday nights at the university start with services and Shabbat dinner.</p>
   </div>
 </section>
-<section class="feature-intro">
-  <div><h1>Jewish life <em>in Syracuse</em></h1>
-    <p>Bring a toddler to a Friday night service. Sit down across a chessboard at the JCC on Sunday. If you’re coming for the first time, here’s where to start.</p>
-    <div class="pair"><a href="#shuls" class="link">Find a shul {{ arrow() }}</a><a href="#kosher" class="link">Keeping kosher {{ arrow() }}</a><a href="#explore" class="link">Map {{ arrow() }}</a></div>
+<section class="institutions" aria-labelledby="institutions">
+  <h2 id="institutions">Jewish <em>Institutions</em></h2>
+  <p>The JCC, Hebrew Day School and preschool are all in the same building at 5655 Thompson Road in DeWitt.</p>
+  <div class="institution-grid">
+    <article>
+      <figure class="school-print">{{ picture('swimmers','half') }}</figure>
+      <h3><a href="https://jccsyr.org/">The JCC {{ arrow() }}</a></h3>
+      <p>In the summer, there’s day camp and an outdoor pool. During the school year, kids can take the bus to the JCC for after-school activities. Adults can head over for a film screening, an author talk or a Sunday chess game.</p>
+    </article>
+    <article>
+      <figure class="school-print">{{ picture('classroom','half') }}</figure>
+      <h3><a href="https://www.shds.org/">Hebrew Day School {{ arrow() }}</a></h3>
+      <p>Children in grades K–6 study Hebrew and Jewish traditions alongside English, math and science. For 2026–27, tuition is $14,750 for the first child and $13,750 for each additional child.</p>
+    </article>
+    <article>
+      <figure class="school-print">{{ picture('childhood','half') }}</figure>
+      <h3><a href="https://jccsyr.org/children-and-teens/early-childhood/">Preschool &amp; Daycare {{ arrow() }}</a></h3>
+      <p>The JCC offers care from six weeks through pre-K. Families can enroll for two to five days a week, with care available from 7 a.m. to 6 p.m.</p>
+    </article>
+    <article>
+      <figure class="school-print">{{ picture('grandmother','half') }}</figure>
+      <h3><a href="https://menorahparkofcny.com/">Menorah Park {{ arrow() }}</a></h3>
+      <p>Want to bring your parents with you? Menorah Park’s 36-acre Jewish senior living campus offers independent living, assisted living, skilled nursing and short-term rehabilitation.</p>
+    </article>
   </div>
-  <figure>{{ picture('challah','half',true) }}</figure>
-</section>
-<section class="photo-pair">
-  <a href="jcc.html"><figure>{{ picture('swimmers','half') }}</figure><h2>The JCC {{ arrow() }}</h2><p>At 5655 Thompson Road in DeWitt, you’ll find infant care, preschool, summer camp and a pool. Come back in the evening for a film screening or an author talk.</p></a>
-  <a href="jewish-education.html"><figure>{{ picture('hebrew','half') }}</figure><h2>Hebrew day school {{ arrow() }}</h2><p>In the same building, children learn to read in English and Hebrew. Every Purim they write notes to go with the gifts they deliver to seniors at Menorah Park.</p></a>
 </section>
 {% set mapHeading = 'Jewish Syracuse on the map' %}
 {% include "sections/home-map.njk" %}
