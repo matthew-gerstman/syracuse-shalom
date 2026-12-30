@@ -6,8 +6,6 @@ on:
   push:
     branches: ["main", "release/**"]
   pull_request:
-  schedule:
-    - cron: "17 10 * * 1"
   workflow_dispatch:
 
 # Least privilege: read the repo, write Pages, and mint the OIDC token
@@ -44,9 +42,6 @@ jobs:
 
       - name: Assert the palette has a single source
         run: python3 tools/check_palette.py
-
-      - name: Refresh public calendar
-        run: python3 tools/refresh_events.py
 
       - name: Restore compiled photo sizes
         uses: actions/cache@v4

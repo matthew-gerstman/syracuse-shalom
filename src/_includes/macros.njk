@@ -65,3 +65,10 @@
     {% endfor %}
   </div>
 {% endmacro %}
+
+{% macro snapshot(url,key,label) %}
+  <a class="snapshot" href="{{ url }}">
+    {{ picture(key,'snapshot') }}
+    <span>{{ label }}</span>
+  </a>
+{% endmacro %}

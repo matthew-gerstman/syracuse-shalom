@@ -20,7 +20,7 @@ The agent profile and contact buttons are currently off. To restore them, set `s
 - Edit the navigation and professional contact details in `src/_data/site.json`. Confirm these details, advertising requirements and listing permissions with HUNT before launch.
 - Page introductions live in `src/_content/sections.json`. Articles and area profiles live in `src/_content/guides.js` and `src/_content/areas.js`. The main pages are in `src/_includes/sections/`. Check any school assignment directly with the district.
 - The shared layout is `src/page.njk`. The templates in `src/_includes/sections` include the dated sale prices, school rankings and construction milestones. Recheck these periodically, along with the aquarium opening, public programs and links.
-- Run `python3 tools/refresh_events.py` to update public Jewish Federation events for the current and following month. The workflow also runs this before builds and on Mondays. Failed downloads leave the bundled calendar available. Past dates disappear in New York time. TLDR Syracuse links to its weekly roundup. No third-party newsletter copy is republished.
+- Community Events links directly to the Syracuse JCC and Jewish Federation calendars.
 - The itinerary runs locally. Copying a link includes the entries in its URL fragment. Anyone receiving the link can read them.
 
 ## Illustrated map

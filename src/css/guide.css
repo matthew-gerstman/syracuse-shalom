@@ -787,7 +787,7 @@ header#top {
   margin-block: 30px;
   padding: 20px 4%;
   text-align: left;
-  border-block: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 .shul-chabad .shul-stop { flex: 1; flex-direction: row; padding: 0; }
 .shul-chabad .shul-copy { align-items: start; }
@@ -865,3 +865,7 @@ header#top {
   .pickup-days strong { align-self: end; }
   .pickup-days span { align-self: start; }
 }
+
+#community-events { text-align: center; padding-block: clamp(32px, 4vw, 64px); }
+#community-events em { color: var(--copper); }
+#community-events .snapshots { margin-inline: auto; }

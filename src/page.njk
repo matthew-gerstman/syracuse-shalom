@@ -7,7 +7,7 @@ pagination:
 permalink: "{{ item.id }}.html"
 ---
 
-{% from 'macros.njk' import arrow, picture, propertyPhoto, cards, more with context -%}
+{% from 'macros.njk' import arrow, picture, snapshot, propertyPhoto, cards, more with context -%}
 {% set id = item.id %}{% set title = item.title+' · '+site.name %}{% set canonical = site.origin+'/'+id+'.html' %}
 {% set primary = id in ['index','community','things-to-do','neighborhoods','schools','map','school-map','map-builder'] %}
 {% set mapped = mapPresets[id] or id=='map-builder' %}

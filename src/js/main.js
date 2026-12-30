@@ -28,24 +28,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-for (const section of all(".calendar")) {
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "America/New_York",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-  let shown = 0;
-  for (const link of all("[data-date]", section)) {
-    if (link.dataset.date >= today && shown < Number(section.dataset.limit)) {
-      link.hidden = false;
-      shown++;
-    }
-  }
-  if (!shown)
-    one(".note", section).textContent =
-      "Open the Federation calendar for current dates, registration and meeting times.";
-}
 function link(label, url) {
   const a = document.createElement("a");
   a.className = "link";

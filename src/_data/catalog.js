@@ -42,6 +42,5 @@ module.exports = () => {
     homes,
     places,
     byId,
-    events: read("events"),
   };
 };

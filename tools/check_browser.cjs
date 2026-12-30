@@ -4,8 +4,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright-core");
 const { validate } = require("../src/js/property");
-const { showAgent, familyEmail, tldr, jccCalendar } = require("../src/_data/site.json");
-const dates = require("../src/_content/events.json");
+const { showAgent, familyEmail, tldr, jccCalendar, calendar } = require("../src/_data/site.json");
 const base = pathToFileURL(path.resolve("_site") + "/");
 async function checkFlights(browser, page) {
   const data = require("../src/_data/flights.json");
@@ -306,12 +305,10 @@ const start = async () => {
     }
 
     await go("community.html");
-    const today = new Intl.DateTimeFormat("sv-SE", {
-      timeZone: "America/New_York",
-    }).format(new Date());
-    assert.equal(
-      await page.locator(".event:visible").count(),
-      Math.min(3, dates.filter((e) => e.date >= today).length),
+    assert.deepEqual(
+      await page.locator("#community-events a.snapshot").evaluateAll(links =>
+        links.map(link => [link.getAttribute("href"), Boolean(link.querySelector("img"))])),
+      [[jccCalendar, true], [calendar, true]],
     );
     if (showAgent) {
       for (const [action, reason, message] of [
