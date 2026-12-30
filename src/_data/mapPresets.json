@@ -52,7 +52,7 @@
     "center": "eruv",
     "zoom": "medium",
     "eruv": true,
-    "controls": true
+    "controls": false
   },
   "schools": {
     "title": "Schools",
