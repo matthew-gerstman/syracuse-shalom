@@ -69,6 +69,7 @@ header#top {
   letter-spacing: 0.025em;
 }
 .letter,
+.why,
 .change,
 .photo-pair,
 .why,
@@ -83,6 +84,7 @@ header#top {
   width: var(--wrap);
 }
 .letter,
+.why,
 .change,
 .photo-pair,
 .feature-intro,
@@ -339,13 +341,6 @@ header#top {
   margin-top: 1.4em;
   gap: 5px 1.6em;
 }
-.why {
-  padding-bottom: 20px;
-  border-top: 1px solid var(--rule);
-}
-.why p:not(.overline) {
-  max-width: none;
-}
 .season-story,
 .price-story,
 .tinted {
@@ -508,6 +503,7 @@ header#top {
 }
 @media (max-width: 740px) {
   .letter,
+  .why,
   .change,
   .photo-pair,
   .feature-intro,
