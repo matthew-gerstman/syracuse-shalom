@@ -1,3 +1,4 @@
+const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 
 module.exports = function (config) {
@@ -5,6 +6,13 @@ module.exports = function (config) {
     config.addPassthroughCopy({
       ["src/" + path]: path === "public" ? "." : path,
     });
+  // Keep cached scripts and styles in sync with the markup after a deploy.
+  config.addFilter("assetUrl", path => {
+    const version = createHash("sha256")
+      .update(fs.readFileSync("src/" + path))
+      .digest("hex").slice(0, 12);
+    return path + "?v=" + version;
+  });
   config.addFilter("mapDrawing", require("./src/js/illustrated-drawings.js"));
   config.addWatchTarget("tools/tokens.json");
   config.addWatchTarget("src/_content");

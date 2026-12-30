@@ -67,21 +67,21 @@ permalink: "{{ item.id }}.html"
       })();
     </script>
     <link rel="stylesheet" href="css/tokens.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/guide.css">
-    <script defer src="js/main.js"></script>
+    <link rel="stylesheet" href="{{ 'css/styles.css' | assetUrl }}">
+    <link rel="stylesheet" href="{{ 'css/guide.css' | assetUrl }}">
+    <script defer src="{{ 'js/main.js' | assetUrl }}"></script>
     {% if mapped %}
-      <link rel="stylesheet" href="css/illustrated-map.css">
-      <script defer src="js/illustrated-drawings.js"></script>
-      <script defer src="js/illustrated-map.js"></script>
+      <link rel="stylesheet" href="{{ 'css/illustrated-map.css' | assetUrl }}">
+      <script defer src="{{ 'js/illustrated-drawings.js' | assetUrl }}"></script>
+      <script defer src="{{ 'js/illustrated-map.js' | assetUrl }}"></script>
       {% if id=='map-builder' %}
-        <link rel="stylesheet" href="css/map-builder.css">
-        <script defer src="js/map-builder.js"></script>
+        <link rel="stylesheet" href="{{ 'css/map-builder.css' | assetUrl }}">
+        <script defer src="{{ 'js/map-builder.js' | assetUrl }}"></script>
       {% endif %}
     {% endif %}
     {% if id=="micron" %}
-      <link rel="stylesheet" href="css/flights.css">
-      <script defer src="js/flights.js?v=2"></script>
+      <link rel="stylesheet" href="{{ 'css/flights.css' | assetUrl }}">
+      <script defer src="{{ 'js/flights.js' | assetUrl }}"></script>
     {% endif %}
   </head>
   <body>
