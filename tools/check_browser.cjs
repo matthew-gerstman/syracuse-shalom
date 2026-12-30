@@ -233,7 +233,6 @@ const start = async () => {
       await prints.evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
       [
         "things-to-do.html", tldr, jccCalendar,
-        "micron.html", "micron.html#flights",
       ],
     );
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -496,7 +495,7 @@ const start = async () => {
       );
       assert(!metrics.overflow, "Home overflows at " + width);
     }
-    await page.click('#investment a[href="micron.html#flights"]');
+    await page.click('footer a[href="micron.html#flights"]');
     const sliders = page.locator(".comparison input");
     assert.equal(await sliders.count(), 3);
     for (const slider of await sliders.all()) {
