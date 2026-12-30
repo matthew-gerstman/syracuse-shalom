@@ -807,9 +807,8 @@ header#top {
   width: var(--wrap);
   margin: 0 auto clamp(52px, 7vw, 108px);
 }
-.institutions h2, .institutions > p { text-align: center; }
+.institutions h2 { text-align: center; }
 .institutions h2 em, .institution-grid .arrow { color: var(--copper); }
-.institutions > p { max-width: 61ch; margin: 1em auto 0; text-wrap: balance; }
 .institution-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -823,6 +822,6 @@ header#top {
 .institution-grid .arrow { width: .6em; height: .6em; }
 .institution-grid p { margin: .75em 0 0; }
 @media (max-width: 760px) {
-  .institutions h2, .institutions > p { text-align: left; text-wrap: initial; }
+  .institutions h2 { text-align: left; }
   .institution-grid { grid-template-columns: 1fr; }
 }
