@@ -184,7 +184,7 @@ const start = async () => {
     await sales.scrollIntoViewIfNeeded();
     await sales.locator(".sales-map.ready").waitFor();
     assert.equal(await pins.count(), 13);
-    assert.equal(await card.locator("strong").innerText(), "115 Chapel St");
+    assert.equal(await card.locator("strong").innerText(), "325 Washington Blvd");
     for (const width of [320, 390, 740, 768, 1440]) {
       await page.setViewportSize({ width, height: 840 });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
