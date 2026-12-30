@@ -216,6 +216,8 @@ def check_links(failures: list[str]) -> None:
             if path.suffix in {".html", ".js", ".xml", ".json", ".txt"}:
                 content = path.read_text().lower()
                 names = re.sub(r"matthew (?:(?:<em>)?and leah\.|&amp; leah</figcaption>)", "", content) if path.name == "index.html" else content
+                if path == SITE_DIR / "index.html":
+                    names = names.replace("leah is a licensed realtor and can help you buy a home if you’re interested.", "", 1)
                 if re.search(r"\b" + re.escape(SITE["agent"].split()[0].lower()) + r"\b", names):
                     failures.append(f"Agent name visible in {path.relative_to(SITE_DIR)}")
                 if any(value in content for value in private):

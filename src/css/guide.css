@@ -351,8 +351,10 @@ header#top {
 #cost h2 {
   font-size: clamp(36px, 4vw, 74px);
 }
-#cost em {
+#cost p a {
   color: var(--honey);
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
 #cost p {
   font-size: var(--reading);
