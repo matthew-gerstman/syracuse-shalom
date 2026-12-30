@@ -9,7 +9,7 @@ permalink: "{{ item.id }}.html"
 
 {% from 'macros.njk' import arrow, picture, snapshot, propertyPhoto, cards, more with context -%}
 {% set id = item.id %}{% set title = item.title+' · '+site.name %}{% set canonical = site.origin+'/'+id+'.html' %}
-{% set primary = id in ['index','community','things-to-do','schools','map-builder'] %}
+{% set primary = id in ['index','community','things-to-do','schools','micron','map-builder'] %}
 {% set mapped = mapPresets[id] or id=='map-builder' %}
 {% set photoKey = item.photo|localPhoto if item.property else item.photo %}
 {% set preview = images[photoKey or 'round-lake'].standard|fallback %}
@@ -80,6 +80,8 @@ permalink: "{{ item.id }}.html"
       {% endif %}
     {% endif %}
     {% if id=="micron" %}
+      <link rel="stylesheet" href="{{ 'css/growth.css' | assetUrl }}">
+      <script defer src="{{ 'js/growth.js' | assetUrl }}"></script>
       <link rel="stylesheet" href="{{ 'css/flights.css' | assetUrl }}">
       <script defer src="{{ 'js/flights.js' | assetUrl }}"></script>
     {% endif %}
@@ -138,7 +140,7 @@ permalink: "{{ item.id }}.html"
       <section>
         <h3>Moving here</h3>
         <a href="index.html#about">About us</a>
-        <a href="micron.html">Why Syracuse now?</a>
+        <a href="micron.html">What’s happening in Syracuse</a>
       </section>
       </div>
       <div class="bottom"><a href="https://dos.ny.gov/fair-housing-notice">Equal housing opportunity</a><a href="credits.html">Photography &amp; sources</a><a href="#top">Back to top ↑</a></div>

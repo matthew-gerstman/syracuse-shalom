@@ -445,5 +445,27 @@
     "https://www.redfin.com/NY/Fayetteville/115-Woodberry-Ln-13066/home/72903230",
     "CNYIS via Redfin",
     "permission"
+  ],
+  "wing": [
+    "Airplane wing above the clouds at sunset",
+    "https://unsplash.com/photos/airplane-wing-over-clouds-during-sunset-2eUvys77PDc",
+    "Fujiphilm"
+  ],
+  "cranes": [
+    "Construction cranes silhouetted at sunset",
+    "https://unsplash.com/photos/silhouette-of-construction-site-at-sunset-with-sunset-MyavOUQ0hNw",
+    "Wenzy Wong"
+  ],
+  "clay-2024": [
+    "Clay, New York, on October 19, 2024 before construction",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18TVN_20241019_0_L2A",
+    "Copernicus Sentinel-2",
+    "copernicus"
+  ],
+  "clay-2026": [
+    "Clay, New York, on October 19, 2026 with the Micron construction site visible near the center",
+    "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_18TVN_20261019_0_L2A",
+    "Copernicus Sentinel-2",
+    "copernicus"
   ]
 }

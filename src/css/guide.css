@@ -284,7 +284,6 @@ header#top {
   letter-spacing: -0.035em;
   margin-top: 0.75em;
 }
-.flight-link,
 .eruv-link,
 .family-email {
   color: var(--copper);
@@ -296,8 +295,7 @@ header#top {
 .directory-spread figure + .link {
   margin-top: 1.4em;
 }
-.overline,
-.journal small {
+.overline {
   font-size: clamp(11px, 0.9vw, 15px);
   font-weight: 600;
   text-transform: uppercase;
@@ -538,6 +536,10 @@ header#top {
 .change {
   row-gap: clamp(20px, 2.5vw, 42px);
 }
+.change .snapshots {
+  grid-column: 1 / -1;
+  margin-inline: auto;
+}
 .change figure {
   grid-column: 1 / -1;
   aspect-ratio: 3.3;
@@ -545,13 +547,6 @@ header#top {
 .change figure img {
   object-position: 50% 39%;
 }
-.journal > a,
-.journal > section {
-  display: block;
-  padding-block: clamp(18px, 1.8vw, 36px);
-  border-top: 1px solid var(--rule);
-}
-.journal h3,
 .photo-pair h2 {
   display: flex;
   justify-content: space-between;
@@ -559,25 +554,13 @@ header#top {
   gap: 12px;
   font-size: clamp(25px, 2.5vw, 45px);
 }
-.journal small {
-  display: block;
-  margin-bottom: 0.7em;
-}
-.journal .arrow,
 .photo-pair .arrow {
   width: 0.7em;
   height: 0.7em;
   flex: none;
 }
-.journal a:hover h3,
 .photo-pair a:hover h2 {
   color: var(--copper);
-}
-.journal p:not(.overline) {
-  margin-top: 0.65em;
-}
-.journal .pair {
-  margin-top: 0.6em;
 }
 .photo-pair h2 {
   margin-top: 0.75em;

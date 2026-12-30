@@ -175,7 +175,7 @@ const start = async () => {
       "Things to do",
       "Housing",
       "Climate Haven",
-      "Active investment",
+      "Get in Early",
       ...(familyEmail ? ["Come over for Shabbat dinner"] : []),
     ]);
     const sales = page.locator(".sales");
@@ -496,7 +496,16 @@ const start = async () => {
       );
       assert(!metrics.overflow, "Home overflows at " + width);
     }
-    await page.click('a.flight-link');
+    await page.click('#investment a[href="micron.html#flights"]');
+    const sliders = page.locator(".comparison input");
+    assert.equal(await sliders.count(), 3);
+    for (const slider of await sliders.all()) {
+      await slider.press("End");
+      assert.equal(await slider.evaluate(el => el.parentElement.style.getPropertyValue("--split")), "100%");
+      await slider.press("Home");
+      assert.equal(await slider.evaluate(el => el.parentElement.style.getPropertyValue("--split")), "0%");
+    }
+    await page.locator("#flights").scrollIntoViewIfNeeded();
     await checkFlights(browser, page);
     await page.emulateMedia({ colorScheme: "light" });
     assert.equal(

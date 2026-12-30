@@ -1,0 +1,94 @@
+{# Concept illustrations share a horizon and street so the two halves align. #}
+{% macro scene(place, future) %}
+  {% set city = place == 'I-81' %}
+  <svg viewBox="0 0 600 360" aria-hidden="true">
+    <rect width="600" height="360" fill="#add8d9"/>
+    <circle cx="431" cy="85" r="47" fill="#ffe1a1"/>
+    <path fill="#f7f3e4" d="M52 97q10-21 37-16a31 31 0 0 1 60 4q20-4 30 12zM330 57q15-17 28-10q23-35 47 2q20-5 24 8z"/>
+    <path fill="#719587" d="M0 154Q140 95 290 150T600 129V240H0Z"/>
+    {% if city %}
+      {% for x,y in [[0,81],[56,106],[127,63],[201,117],[244,88],[318,129],[378,114],[490,93],[552,120]] %}
+        <g transform="translate({{ x }} {{ y }})">
+          <rect width="74" height="165" fill="{{ '#668283' if loop.index % 2 else '#507178' }}"/>
+          <path stroke="#a8c4b7" stroke-width="7" stroke-dasharray="8 7" d="M8 16h60M8 31h60M8 46h60M8 61h60M8 76h60M8 91h60"/>
+        </g>
+      {% endfor %}
+    {% endif %}
+    <path fill="#e5cdac" d="M0 216H600V360H0Z"/>
+    {% if future or city %}
+      {% for x,h,color in [[-8,98,'#9f5643'],[96,123,'#c37752'],[200,89,'#dda75e'],[304,103,'#b56244'],[408,128,'#994b3a'],[512,94,'#d3955b']] %}
+        <g transform="translate({{ x }} 229)">
+          <rect y="-{{ h }}" width="104" height="{{ h }}" fill="{{ color }}"/>
+          <path stroke="#523c35" stroke-width="6" d="M0 -{{ h }}h104"/>
+          <path stroke="#f2dbad" stroke-width="17" stroke-dasharray="14 10" d="M9 -{{ h - 18 }}h90M9 -{{ h - 43 }}h90"/>
+          <path stroke="#3f5956" stroke-width="14" stroke-dasharray="10 14" d="M11 -{{ h - 18 }}h86M11 -{{ h - 43 }}h86"/>
+          <path fill="#274b4a" d="M6 0v-33h92v33z"/>
+          <path stroke="#f6c779" stroke-width="2" d="M29 0v-30M51 0v-30M74 0v-30"/>
+          <path fill="{{ '#efb456' if loop.index % 2 else '#397265' }}" d="M6-40h92l5 14H1z"/>
+        </g>
+      {% endfor %}
+      {% if city %}
+      <path stroke="#666a69" stroke-width="81" d="M0 299H600"/>
+      <path stroke="#fff2c8" stroke-width="3" stroke-dasharray="32 22" d="M0 298H600"/>
+      {% endif %}
+      {% if future %}
+        {% if city %}
+        <path fill="#709481" d="M0 251h600v25H0z"/>
+        <path stroke="#fff7e4" stroke-width="12" stroke-dasharray="7 6" d="M260 257v88M274 257v88M288 257v88M302 257v88M316 257v88M330 257v88"/>
+        {% else %}
+          <path fill="#8fa963" d="M0 270h600v90H0z"/>
+          <path fill="#f3deba" d="M0 360q300-190 600 0h-111q-190-115-380 0z"/>
+          <ellipse cx="299" cy="292" rx="84" ry="22" fill="#b78e6a"/>
+          <ellipse cx="299" cy="285" rx="84" ry="22" fill="#f7d7ae"/>
+          <ellipse cx="299" cy="285" rx="75" ry="16" fill="#82bdc4"/>
+          <path d="M262 286q0-84 37 0q37-84 37 0M299 286v-62" stroke="#edfaff" stroke-width="5" fill="none"/>
+          {% for x in [80,454,548] %}
+            <g transform="translate({{ x }} 307)">
+              <path stroke="#654535" stroke-width="5" d="M0 0v-88m-27 70v20m54-20v20"/>
+              <path fill="#fff3d3" d="M-51-58L0-89l51 31z"/>
+              <path fill="#d76a44" d="M-24-58L0-89l24 31z"/>
+              <path stroke="#92462b" stroke-width="8" d="M-34-20h68"/>
+            </g>
+          {% endfor %}
+        {% endif %}
+        {% for x in ([38,157,390,558] if city else [12,145,367,498]) %}
+          <g transform="translate({{ x }} 246)">
+            <path stroke="#483a31" stroke-width="6" d="M0 0v-72"/>
+            <path fill="{{ '#cb6c38' if loop.index % 2 else '#487455' }}" d="M-13-38a24 24 0 0 1-15-42a30 30 0 0 1 59 0a24 24 0 0 1-15 42z"/>
+            <circle cy="-89" cx="-8" r="23" fill="{{ '#eeac50' if loop.index % 2 else '#90a860' }}"/>
+          </g>
+        {% endfor %}
+        {% for x in [79,101,227,436,467] %}
+          <g transform="translate({{ x }} 244)" stroke="#233d3b" stroke-width="4">
+            <path d="M-6 0l6-15L6 0" fill="none"/>
+            <path stroke="{{ '#ba512f' if loop.index % 2 else '#356275' }}" stroke-width="11" d="M0-12v-16"/>
+            <circle cy="-32" r="3"/>
+          </g>
+        {% endfor %}
+        {% if city %}
+        <path fill="#bc5232" d="M57 323v-16l24-4 20-18h46l20 17 22 6v15z"/>
+        <path fill="#ffe3be" d="M92 302l12-13h16v13zm34 0v-13h19l14 13z"/>
+        <g fill="#253e40"><circle cx="86" cy="323" r="10"/><circle cx="162" cy="323" r="10"/></g>
+        {% endif %}
+      {% else %}
+        <path stroke="#273743" opacity=".4" stroke-width="63" d="M0 255h600"/>
+        {% for x in [46,260,474] %}
+          <path transform="translate({{ x }} 0)" fill="#767772" d="M-34 144H88v32l-38 23v118H9V199l-43-23z"/>
+        {% endfor %}
+        <path stroke="#374952" stroke-width="44" d="M0 137h600"/>
+        <path stroke="#a2a39b" stroke-width="24" d="M0 113h600"/>
+        <path stroke="#d4cfc0" stroke-width="5" d="M0 101h600"/>
+      {% endif %}
+    {% else %}
+      <path fill="#b8a689" d="M0 217V129h600v88z"/>
+      <path stroke="#746553" stroke-width="9" d="M0 129h600"/>
+      <path fill="#967360" d="M163 217V101h274v116z"/>
+      <path fill="#354747" d="M222 217v-55h156v55z"/>
+      <path stroke="#bbac96" stroke-width="4" d="M260 217v-55m40 55v-55m40 55v-55"/>
+      <text x="300" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="25" fill="#f8e8cd">ShoppingTown</text>
+      <path fill="#777b7a" d="M0 234h600v126H0z"/>
+      <path stroke="#dbc39a" stroke-width="3" d="M104 259L0 354M183 259l-66 95M261 259l-24 95M339 259l24 95M417 259l66 95M496 259l104 95"/>
+      <path stroke="#3e4947" stroke-width="6" d="M82 258V83m-24 0h48M518 258V83m-24 0h48"/>
+    {% endif %}
+  </svg>
+{% endmacro %}
