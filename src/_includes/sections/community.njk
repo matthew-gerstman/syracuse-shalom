@@ -9,14 +9,33 @@
   <a href="jcc.html"><figure>{{ picture('swimmers','half') }}</figure><h2>The JCC {{ arrow() }}</h2><p>At 5655 Thompson Road in DeWitt, you’ll find infant care, preschool, summer camp and a pool. Come back in the evening for a film screening or an author talk.</p></a>
   <a href="jewish-education.html"><figure>{{ picture('hebrew','half') }}</figure><h2>Hebrew day school {{ arrow() }}</h2><p>In the same building, children learn to read in English and Hebrew. Every Purim they write notes to go with the gifts they deliver to seniors at Menorah Park.</p></a>
 </section>
-<section class="directory-spread" id="shuls">
-  <div><p class="overline">Friday night through Saturday</p><h2>Find a <em>shul</em></h2><p>Temple Concord and Temple Adath Yeshurun share an address. Each has its own services and traditions. Contact the congregation about your first visit, especially if you’d like to stay for a meal.</p>
-    <div class="pair">{{ more('shabbat','Planning for Shabbat') }} {{ more('first-month','Meeting people') }}</div></div>
-  <div class="journal">{% for p in atlas.places %}{% if p.layer=='jewish' and p.id not in ['jcc','hillel'] %}
-    <a href="{{ p.url }}">
-      <small>{{ p.address }}</small><h3>{{ p.title }} {{ arrow() }}</h3><p>{{ p.detail }}</p>
-    </a>
-  {% endif %}{% endfor %}</div>
+<section class="shul-guide" id="shuls">
+  <h2>What’s your <em>observance level?</em></h2>
+  <p>Here’s how we’d place Syracuse’s four shuls, from more liberal to more traditional.</p>
+  {% macro congregation(id,tradition) %}
+    {% for place in atlas.places %}{% if place.id == id %}
+      <a class="shul-stop" href="{{ place.url }}">
+        <span class="shul-icon">{{ id | mapDrawing | safe }}</span>
+        <span class="shul-copy">
+          <span class="shul-tradition">{{ tradition }}</span>
+          <strong>{{ place.title }} {{ arrow() }}</strong>
+          <span>{{ place.address }}</span>
+        </span>
+      </a>
+    {% endif %}{% endfor %}
+  {% endmacro %}
+  <div class="shul-path">
+    {{ congregation('concord','Reform') }}
+    {{ congregation('cbscs','Conservative') }}
+    {{ congregation('adath','Traditional Conservative') }}
+    {{ congregation('shaarei','Orthodox') }}
+  </div>
+  <p class="shul-campus">Temple Concord meets on Temple Adath Yeshurun’s campus at 450 Kimber Road.</p>
+  <div class="shul-chabad">
+    {{ congregation('chabad','Chabad · Hasidic') }}
+    <p>Wherever you fall on the line, you’re welcome at Chabad. Friday nights at the university start with services and Shabbat dinner.</p>
+  </div>
+  <div class="pair">{{ more('shabbat','Planning for Shabbat') }} {{ more('first-month','Meeting people') }}</div>
 </section>
 {% set mapHeading = 'Jewish Syracuse on the map' %}
 {% include "sections/home-map.njk" %}

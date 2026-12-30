@@ -75,5 +75,6 @@ Object.assign(DRAWINGS, {
 });
 const drawing = (id) =>
   `<svg class="drawing" viewBox="-5 -5 74 74" aria-hidden="true"><g class="halo">${DRAWINGS[id] || DRAWINGS.landmark}</g><g>${DRAWINGS[id] || DRAWINGS.landmark}</g></svg>`;
-window.mapDrawing = drawing;
+if (typeof window === "undefined") module.exports = drawing;
+else window.mapDrawing = drawing;
 })();

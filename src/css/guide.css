@@ -734,3 +734,73 @@ header#top {
   .district-gallery td a { font-size: 15px; }
   .district-logo { padding: 2px; }
 }
+
+.shul-guide {
+  width: var(--wrap);
+  margin: clamp(42px, 6vw, 92px) auto;
+  text-align: center;
+}
+.shul-guide h2 { font-size: clamp(36px, 4vw, 68px); line-height: 1.06; }
+.shul-guide em, .shul-tradition { color: var(--copper); }
+.shul-guide p { margin: .8em 0 0; }
+.shul-path {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  position: relative;
+  margin: 38px 0 26px;
+}
+.shul-path::before {
+  content: "";
+  position: absolute;
+  top: 43px;
+  left: 12.5%;
+  right: 12.5%;
+  border-top: 2px dashed var(--copper);
+  opacity: .55;
+}
+.shul-stop, .shul-copy { display: flex; flex-direction: column; align-items: center; }
+.shul-stop { gap: 14px; padding-inline: 8px; color: inherit; text-decoration: none; }
+.shul-icon {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 86px;
+  height: 86px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.shul-icon svg { transition: transform .22s ease; }
+.shul-copy { gap: 7px; font-size: 14px; line-height: 1.4; }
+.shul-tradition { font-weight: 700; }
+.shul-copy strong { font: 500 clamp(21px, 1.85vw, 32px)/1.1 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+.shul-copy .arrow { display: inline-block; width: .64em; height: .64em; }
+.shul-stop:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: .16em; }
+@media (prefers-reduced-motion: no-preference) {
+  .shul-stop:is(:hover,:focus-visible) .shul-icon svg { transform: rotate(-7deg) scale(1.12); }
+}
+.shul-campus { font-style: italic; font-size: 16px; }
+.shul-chabad {
+  display: flex;
+  gap: 5%;
+  align-items: center;
+  margin-block: 30px;
+  padding: 20px 4%;
+  text-align: left;
+  border-block: 1px solid var(--rule);
+}
+.shul-chabad .shul-stop { flex: 1; flex-direction: row; padding: 0; }
+.shul-chabad .shul-copy { align-items: start; }
+.shul-chabad p { flex: 1; margin: 0; }
+.shul-guide .pair { justify-content: center; }
+@media (max-width: 880px) {
+  .shul-guide { text-align: left; }
+  .shul-path { grid-template-columns: 1fr; gap: 22px; margin: 28px 0; }
+  .shul-path::before { inset: 44px auto 44px 34px; border-top: 0; border-left: 2px dashed var(--copper); }
+  .shul-icon { width: 70px; height: 70px; padding: 6px; }
+  .shul-stop { flex-direction: row; padding: 0; }
+  .shul-copy { align-items: start; gap: 3px; }
+  .shul-chabad { display: block; padding: 20px 0; }
+  .shul-chabad p { margin-top: 14px; }
+  .shul-guide .pair { justify-content: start; flex-wrap: wrap; }
+}

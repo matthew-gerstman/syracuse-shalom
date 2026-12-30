@@ -55,7 +55,7 @@ add(
   43.034,
   -76.094,
   kimber,
-  "Reform. Ask about Simchat Shabbat for young children.",
+  "Reform. Temple Concord meets on the Temple Adath Yeshurun campus. Ask about Simchat Shabbat for young children.",
   "https://templeconcord.org/",
   "shul synagogue",
 );
@@ -66,7 +66,7 @@ add(
   43.034,
   -76.094,
   kimber,
-  "Conservative. Shares a campus with Temple Concord.",
+  "Conservative. Temple Concord also meets on Adath’s campus.",
   "https://www.adath.org/",
   "shul synagogue TAY",
 );
