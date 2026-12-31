@@ -28,7 +28,7 @@ permalink: "{{ item.id }}.html"
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ tokens.site.paper }}">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ tokens.dark.paper }}">
-    <title>{{ title|escape }}</title>
+    <title>{{ site.name|escape }}{% if id != 'index' %} - {{ (site.nav[id] or item.title)|escape }}{% endif %}</title>
     <meta name="description" content="{{ item.intro|escape }}">
     <link rel="canonical" href="{{ canonical }}">
     {% if item.hidden %}<meta name="robots" content="noindex">{% endif %}

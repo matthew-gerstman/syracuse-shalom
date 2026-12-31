@@ -156,7 +156,16 @@ def check_metadata(failures: list[str]) -> None:
             failures.append(f"{page}.html has an empty <title>")
             continue
         titles[page] = title.group(1)
-        if not titles[page].endswith(" · Jewish Syracuse") or "Shalom Syracuse" in html:
+        browser_title = unescape(titles[page])
+        prefix = SITE["name"] + " - "
+        if page == "index":
+            if browser_title != SITE["name"]:
+                failures.append("Homepage title should be the site name")
+        elif not browser_title.startswith(prefix) or not browser_title[len(prefix):].strip():
+            failures.append(f"{page}.html should have a branded page title")
+        elif page in SITE["nav"] and browser_title != prefix + SITE["nav"][page]:
+            failures.append(f"{page}.html title should match its navigation label")
+        if "Shalom Syracuse" in html:
             failures.append(f"{page}.html has inconsistent branding")
         image = re.search(r'property="og:image" content="([^"]*)"', html)
         if image:
