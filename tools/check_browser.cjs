@@ -166,7 +166,7 @@ const start = async () => {
     assert.deepEqual(await page.locator("main h2").allTextContents(), [
       "Hi we’re Matthew and Leah.",
       "Jewish Infrastructure",
-      "Things to do",
+      "It's not boring",
       "Housing",
       "Climate Haven",
       "Get in Early",
@@ -223,12 +223,8 @@ const start = async () => {
     );
     assert(!fs.existsSync(path.join("_site", "events.html")));
     const prints = page.locator(".snapshots .snapshot");
-    assert.deepEqual(
-      await prints.evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
-      [
-        "things-to-do.html", tldr, jccCalendar,
-      ],
-    );
+    assert.equal(await page.getAttribute("#things-to-do .link", "href"), "things-to-do.html");
+    const homeCalendars = await prints.evaluateAll(links => links.map(a => a.getAttribute("href")));
     await page.emulateMedia({ reducedMotion: "reduce" });
     assert(await prints.evaluateAll((links) => links.every((link) =>
       getComputedStyle(link).transform === "none" &&
@@ -418,6 +414,7 @@ const start = async () => {
     await page.locator("#community-events").scrollIntoViewIfNeeded();
     const calendars = await page.locator("#community-events .snapshot").evaluateAll(links =>
       links.map(link => link.getAttribute("href")));
+    assert.deepEqual(homeCalendars, calendars);
     assert.deepEqual(calendars, [
       tldr, "https://event.downtownsyracuse.com/events", "https://events.onondagacountyparks.com/events/",
       jccCalendar, calendar, "https://cuse.com/calendar",

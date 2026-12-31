@@ -36,14 +36,11 @@
 <section class="season-story" id="things-to-do">
   <figure>{{ picture('autumn','half') }}</figure>
   <div>
-    <h2>Things <em>to do</em></h2>
+    <h2>It's <em>not boring</em></h2>
     <p>Syracuse surprises you. There are five places within a 30 minute drive to buy a Nintendo 64. There are bars, record stores, and giant bookstores. There are theaters where you can catch a play or musical. There’s a science museum and a brand-new aquarium. There are tons of nature trails. The mall has a theme park inside of it.</p>
-    <div class="snapshots">
-      {{ snapshot('things-to-do.html','controllers','Things to do') }}
-      {{ snapshot(site.tldr,'tldr-syracuse','This week’s events') }}
-      {{ snapshot(site.jccCalendar,'swimmers','JCC calendar') }}
-    </div>
+    {{ more('things-to-do', 'Things to do') }}
   </div>
+  {% include "sections/event-links.njk" %}
 </section>
 {% include "sections/december-sales.njk" %}
 <section class="season-story" id="climate">
@@ -54,11 +51,6 @@
     <p>When we were thinking about where to raise a family, we were also thinking about what would be safest from climate change over a 30-year period.</p>
     <p>We wanted to be inland, away from hurricanes, with fresh water close by. The city gets its drinking water primarily from Skaneateles Lake, one of the Finger Lakes.</p>
     <p>When Miami is underwater, Syracuse will be thriving.</p>
-    <details class="home-sources">
-      <summary>Water and climate sources</summary>
-      <a href="https://www.syr.gov/Departments/Water/Water-FAQs">City water supply</a>
-      <a href="https://www.syr.gov/Departments/NBD/Planning-and-Sustainability/Planning-Initiatives/Climate-Vulnerability-Interactive-Maps">Heat and flood maps</a>
-    </details>
   </div>
 </section>
 <section class="change" id="investment">
@@ -74,12 +66,10 @@
 </section>
 {% if site.familyEmail %}
 <section class="season-story" id="shabbat-dinner">
-  <figure>{{ picture('friday','half') }}</figure>
+  <figure>{{ picture('shabbat-dinner','half') }}</figure>
   <div>
     <h2>Come over for <em>Shabbat dinner</em></h2>
-    <p>If you’re coming to Syracuse and don’t know anyone here yet, send us a note. Tell us a little about yourselves and when you’ll be in town.</p>
-    <p>We’d love to meet you.</p>
-    <p><a class="family-email" href="{{ familyContact | escape }}">{{ site.familyEmail | escape }}</a></p>
+    <p>If you're interested in visiting Syracuse, we'd love to host you for a shabbat dinner. Please send us an email at <a class="family-email" href="{{ familyContact | escape }}">{{ site.familyEmail | escape }}</a>.</p>
   </div>
 </section>
 {% endif %}

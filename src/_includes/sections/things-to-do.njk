@@ -164,12 +164,5 @@
 
 <section class="band calendar outings-events" id="community-events">
   <h2>What’s <em>happening</em></h2>
-  <div class="snapshots">
-    {{ snapshot(site.tldr, 'tldr-syracuse', 'TLDR Syracuse') }}
-    {{ snapshot('https://event.downtownsyracuse.com/events', 'hanover', 'Downtown Syracuse') }}
-    {{ snapshot('https://events.onondagacountyparks.com/events/', 'woods', 'County parks') }}
-    {{ snapshot(site.jccCalendar, 'jcc-entrance', 'JCC calendar') }}
-    {{ snapshot(site.calendar, 'challah', 'Jewish Federation') }}
-    {{ snapshot('https://cuse.com/calendar', 'su-sports', 'SU sports') }}
-  </div>
+  {% include "sections/event-links.njk" %}
 </section>

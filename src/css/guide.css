@@ -200,6 +200,20 @@ header#top {
   width: min(96%, 500px);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+#things-to-do { row-gap: clamp(28px, 3vw, 52px); }
+#things-to-do .link,
+#investment .link { margin-top: 1em; }
+#things-to-do .event-links {
+  grid-column: 1 / -1;
+  margin: 0 auto 10px;
+}
+@media (min-width: 1001px) {
+  #community-events .event-links,
+  #things-to-do .event-links {
+    width: min(96%, 1020px);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
 .snapshot {
   display: flex;
   flex-direction: column;
@@ -247,23 +261,6 @@ header#top {
   .family-print, .snapshot {
     background: #223832;
   }
-}
-.home-sources {
-  margin-top: 1.3em;
-  color: var(--sage);
-  font-size: var(--small);
-}
-.home-sources summary {
-  padding: 10px 0;
-  width: fit-content;
-  cursor: pointer;
-}
-.home-sources a {
-  display: inline-block;
-  margin-right: 1.4em;
-  padding: 10px 0;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 .letter > div {
   max-width: 630px;
@@ -523,6 +520,9 @@ header#top {
 }
 .change {
   align-items: center;
+}
+#shabbat-dinner figure img {
+  object-position: center 82%;
 }
 .change figure img {
   object-position: 50% 39%;

@@ -363,10 +363,3 @@
     display: none;
   }
 }
-
-@media (min-width: 1001px) {
-  #community-events.outings-events .snapshots {
-    width: min(96%, 1020px);
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
