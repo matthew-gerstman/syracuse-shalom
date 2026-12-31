@@ -9,6 +9,12 @@
     "https://unsplash.com/photos/aerial-view-of-city-buildings-at-sunrise-Q1-MqRPhnRw",
     "Evan Strock"
   ],
+  "su-sports": [
+    "The field and scoreboard inside Syracuse University’s JMA Wireless Dome",
+    "https://commons.wikimedia.org/wiki/File:JMA_Wireless_Dome_Interior.jpg",
+    "MattCC716",
+    "2.0"
+  ],
   "campus": [
     "The red stone tower of Crouse College at Syracuse University",
     "https://unsplash.com/photos/a-large-red-building-with-a-steeple-on-top-of-it-Hr91j7P41ec",
@@ -38,6 +44,21 @@
     "A walk toward Crouse College",
     "https://unsplash.com/photos/a-very-tall-building-with-a-steeple-and-a-clock-tower-reDVcZYt1lI",
     "Mujtaba Naqib"
+  ],
+  "rigatoni": [
+    "Rigatoni with grated cheese and bread",
+    "https://unsplash.com/photos/rigatoni-pasta-bowl-with-cheese-6bNrTgwtOnM",
+    "Muhammed Fardeen Finos"
+  ],
+  "pho": [
+    "A bowl of phở with fresh herbs",
+    "https://unsplash.com/photos/brown-chopsticks-on-white-bowl-L1ZhjK-R6uc",
+    "Sharon Chen"
+  ],
+  "red-wine": [
+    "Red wine being poured at the table",
+    "https://unsplash.com/photos/clear-wine-glass-with-red-wine-dR8t0L8YXsI",
+    "Alev Takil"
   ],
   "hanover": [
     "Sidewalk tables in Syracuse",
@@ -90,6 +111,21 @@
     "A row of vintage arcade cabinets",
     "https://unsplash.com/photos/vintage-arcade-cabinets-in-dark-room-SwMvGB_5nk4",
     "Branden Skeli"
+  ],
+  "nintendo-64": [
+    "A Nintendo 64 with two controllers and a World Cup 98 cartridge",
+    "https://unsplash.com/photos/black-and-gray-game-controller-P8ERfhQ_mq4",
+    "Pat Moin"
+  ],
+  "action-figures": [
+    "Shelves packed with collectible action figures",
+    "https://unsplash.com/photos/a-large-collection-of-assorted-action-figures-and-toys-Tlg4g66hJ18",
+    "waa towaw"
+  ],
+  "trading-cards": [
+    "A pile of Pokémon trading cards",
+    "https://unsplash.com/photos/a-pile-of-pokemon-trading-cards-sitting-on-top-of-each-other-H5PJ3z4WqCc",
+    "Giorgio Trovato"
   ],
   "controllers": [
     "Retro game controllers",
@@ -285,6 +321,12 @@
     "https://unsplash.com/photos/person-using-laptop-computer-Hcfwew744z4",
     "Christin Hume"
   ],
+  "most-armory": [
+    "The MOST in the former New York State Armory in downtown Syracuse",
+    "https://commons.wikimedia.org/wiki/File:Museum_of_Science_and_Technology_(New_York_State_Armory),_Jefferson_Street_and_Franklin_Street,_Syracuse,_NY_(54415524782).jpg",
+    "Warren LeMay",
+    "2.0"
+  ],
   "aquarium": [
     "A school of fish circling overhead",
     "https://unsplash.com/photos/school-of-silver-fish-in-aquarium-6Zw5hHB5hzA",
@@ -467,5 +509,124 @@
     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_18TVN_20261019_0_L2A",
     "Copernicus Sentinel-2",
     "copernicus"
+  ],
+  "green-lake-beach": [
+    "The swimming beach at Green Lakes State Park",
+    "https://commons.wikimedia.org/wiki/File:The_beach_at_Green_Lake,_in_Green_Lake_State_Park,_New_York_State_(71639).jpg",
+    "PotatoCow25",
+    "4.0"
+  ],
+  "chittenango-falls": [
+    "Chittenango Falls tumbling over the ledges of the gorge",
+    "https://commons.wikimedia.org/wiki/File:Chittenango_Falls_(49282777153).jpg",
+    "John Brighenti",
+    "by-2.0"
+  ],
+  "state-fair": [
+    "Food stands at the New York State Fair in Syracuse",
+    "https://commons.wikimedia.org/wiki/File:Nysfair2008.jpg",
+    "Joe Shlabotnik",
+    "by-2.0"
+  ],
+  "fair-concert": [
+    "Midland playing at the New York State Fair",
+    "https://commons.wikimedia.org/wiki/File:Midland_in_concert_-_NYS_Fair.jpg",
+    "Elstad Ranch",
+    "by-2.0"
+  ],
+  "fair-barn": [
+    "Cows resting in the dairy barn at the New York State Fair",
+    "https://commons.wikimedia.org/wiki/File:Great_New_York_State_Fair_-_Syracuse,_New_York_-_September_2,_2017_(36478471814).jpg",
+    "Doug Kerr",
+    "2.0"
+  ],
+  "clinton-rink": [
+    "The ice rink in Clinton Square at dusk",
+    "https://commons.wikimedia.org/wiki/File:Clinton_Square_skating_rink,_Syracuse,_New_York.jpg",
+    "Kenneth C. Zirkel",
+    "4.0"
+  ],
+  "zoo-elephants": [
+    "The elephant herd at the Rosamond Gifford Zoo",
+    "https://commons.wikimedia.org/wiki/File:Rosamond_Gifford_Zoo_Elephants.jpg",
+    "APHGAWGPF",
+    "cc0"
+  ],
+  "wonderworks": [
+    "The WonderWorks ropes course above the atrium at Destiny USA in Syracuse",
+    "https://www.wonderworksonline.com/destiny/press/",
+    "WonderWorks Syracuse",
+    "press"
+  ],
+  "get-air": [
+    "Trampolines behind the purple and green entrance to Get Air at Destiny USA",
+    "https://www.destinyusa.com/press-release/get-air-trampoline-park-is-now-open-at-destiny-usa/",
+    "Destiny USA",
+    "press"
+  ],
+  "destiny-usa": [
+    "The glass entrance to Destiny USA in Syracuse",
+    "https://commons.wikimedia.org/wiki/File:Destiny_of_the_USA_(14647939567).jpg",
+    "Michael Scialdone",
+    "by-2.0"
+  ],
+  "syracuse-mets": [
+    "A Syracuse Mets game at NBT Bank Stadium",
+    "https://commons.wikimedia.org/wiki/File:Baseball_Game_with_Syracuse_Mets_-_Syracuse_-_New_York_-_USA.jpg",
+    "Adam Jones",
+    "by-2.0"
+  ],
+  "lakeview-amphitheater": [
+    "Phish playing at the Lakeview amphitheater at dusk",
+    "https://commons.wikimedia.org/wiki/File:Phish_amphitheatre.jpg",
+    "Shannon McGee",
+    "2.0"
+  ],
+  "westcott-theater": [
+    "Universal Transit performing at the Westcott Theater in Syracuse",
+    "https://commons.wikimedia.org/wiki/File:Universal_Transit_-_The_Westcott_Theater,_524_Westcott,_St._Syracuse,_New_York_-_2015-03-11_21.57.02_(by_cp_thornton).jpg",
+    "cp_thornton",
+    "by-2.0"
+  ],
+  "ballet": [
+    "Ballet dancers in white under blue stage lights",
+    "https://unsplash.com/photos/ballet-dancers-in-white-tutus-perform-on-stage-j83sD8KmkpE",
+    "Kazuo ota"
+  ],
+  "landmark-theatre": [
+    "The Landmark Theatre marquee on a snowy day in Syracuse",
+    "https://commons.wikimedia.org/wiki/File:LoewsStateTheatre_16december2007.jpg",
+    "Doncram",
+    "4.0"
+  ],
+  "apple-picking": [
+    "A child reaches from a wagon to pick an apple in an orchard",
+    "https://unsplash.com/photos/family-picking-apples-from-a-tree-in-an-orchard-0VIqR7HmDZw",
+    "Land O’Lakes, Inc."
+  ],
+  "apple-orchard": [
+    "Rows of apple trees heavy with ripe fruit",
+    "https://unsplash.com/photos/rows-of-apple-trees-heavy-with-ripe-fruit-9kfN3-4BaL4",
+    "Hasti Jahanara"
+  ],
+  "red-apples": [
+    "Red apples on a branch",
+    "https://unsplash.com/photos/a-row-of-trees-filled-with-lots-of-red-apples-xSVNkIwwxIA",
+    "Santiago Franco"
+  ],
+  "cross-country": [
+    "A skier on a snow-covered forest trail",
+    "https://unsplash.com/photos/a-person-cross-country-skiing-through-a-snowy-forest-DV36lrqxhGE",
+    "simon"
+  ],
+  "go-kart": [
+    "A go-kart rounding a bend on an indoor track",
+    "https://unsplash.com/photos/a-person-riding-a-go-kart-in-a-building-DXjct4EpETM",
+    "Samuel Regan-Asante"
+  ],
+  "vinyl": [
+    "Albums in a record store",
+    "https://unsplash.com/photos/vinyl-records-in-music-store-crates-IgdczJtbNnQ",
+    "Ivett M"
   ]
 }

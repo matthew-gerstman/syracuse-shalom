@@ -25,6 +25,10 @@ async function check() {
   const used = new Set(
     [...expected.keys()].map(name => name.replace(/-[a-f0-9]{16}-.+$/, "")),
   );
+  // Social previews can use a photo that doesn't also appear in a srcset.
+  for (const [, key] of html.matchAll(/property="og:image" content="[^"]+\/photos\/([a-z0-9-]+)-[a-f0-9]{16}-/g)) {
+    used.add(key);
+  }
   const credits = await fs.readFile("_site/credits.html", "utf8");
   const listed = [...credits.matchAll(/data-photo-credit="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(listed.sort(), [...used].sort(), "Photo credits must match published photos");

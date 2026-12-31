@@ -615,7 +615,7 @@ else:
   <p class="lede">Find things to do at <a href="{SITE['origin']}/things-to-do.html">{DOMAIN}/things-to-do.html</a>.
   Check nonstop flights and choose a few stops for your weekend.</p>
   <div class="contact">
-    <div><div class="lbl">NONSTOP FLIGHTS</div><div class="val"><a href="{SITE['origin']}/micron.html#flights">Explore destinations</a></div></div>
+    <div><div class="lbl">NONSTOP FLIGHTS</div><div class="val"><a href="{SITE['origin']}/travel.html#flights">Explore destinations</a></div></div>
     <div><div class="lbl">HOMES</div><div class="val"><a href="{SITE['origin']}/index.html#cost">Housing costs</a></div></div>
   </div>
 """

@@ -1,0 +1,88 @@
+<section class="flight-guide" id="flights">
+  <h1>{{ item.title }}</h1>
+  <p class="airport-news">Syracuse airport is adding more direct flights every year. Right now, you can fly nonstop to {{ flights | flightCityCount }} cities.</p>
+  <noscript>Enable JavaScript to explore the flight map.</noscript>
+  <div class="panel">
+    <div class="regions" role="group" aria-label="Filter by region" hidden>
+      <button aria-pressed="true" aria-label="All routes">All<span class="long"> routes</span></button>
+      {% for region, cities in flights %}
+        <button aria-pressed="false" data-cities="{{ cities | jsonAttr | escape }}">{{ region | escape }}</button>
+      {% endfor %}
+    </div>
+    <div id="visual" hidden>
+      <div class="airspace" role="group" aria-label="Nonstop destinations from Syracuse Hancock International Airport. Choose a city to see airports and airlines.">
+        <picture>
+          <source data-economy media="(prefers-reduced-data: reduce)" srcset="maps/syracuse-960.webp">
+          <img class="geo" alt="" src="maps/syracuse-1720.webp"
+               srcset="maps/syracuse-960.webp 960w, maps/syracuse-1720.webp 1720w, maps/syracuse.webp 3150w"
+               sizes="(max-width: 660px) 115vw, (max-width: 1200px) 110vw, 1300px"
+               fetchpriority="high">
+        </picture>
+        <img class="geo" hidden alt="" src="maps/florida.webp" loading="lazy">
+        <div class="shade"></div>
+        <svg class="lines" aria-hidden="true"></svg>
+        <svg class="compass" viewBox="0 0 48 66" aria-hidden="true" fill="none" stroke="currentColor"><path d="M21 11V3l6 8V3" stroke-width="1.5"/><circle cx="24" cy="40" r="17" opacity=".6"/><path d="M24 16l4 20 18 4-18 4-4 19-4-19-18-4 18-4Z"/><path d="M24 16v24l-4-4Zm22 24H24l4-4ZM24 63V40l4 4ZM2 40h22l-4 4Z" fill="currentColor"/></svg>
+        <div class="labels"></div>
+      </div>
+      <section class="ticket" aria-label="Route details">
+        <div class="to">
+          <div class="flight">SYR <svg width="52" height="15" viewBox="0 0 52 15" aria-hidden="true"><path d="M0 8H31" stroke="currentColor" stroke-dasharray="2 3"/><path d="M32 3h2l3 3h5l-4-6h2l6 6h3q5 1.5 0 3h-3l-6 6h-2l4-6h-5l-3 3h-2l2-4.5Z" fill="currentColor"/></svg> Nonstop to</div>
+          <h2 id="destination" aria-live="polite" aria-atomic="true"></h2>
+          <div class="browse">
+            <button class="step" aria-label="Previous destination"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+            <button class="step" aria-label="Next destination"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="rows"></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="flight-guide ground" id="ground" aria-labelledby="ground-title">
+  <h2 id="ground-title">By Train &amp; Bus</h2>
+  <div class="panel">
+    <div class="regions" role="group" aria-label="Filter by transportation" hidden>
+      <button data-mode="all" aria-pressed="true">All routes</button>
+      <button data-mode="train" aria-pressed="false">Amtrak</button>
+      <button data-mode="bus" aria-pressed="false">Bus</button>
+    </div>
+    <div class="terrain">
+      <div class="viewport" tabindex="0" aria-label="Scrollable train and bus map">
+        <div class="network">
+          <svg viewBox="545 48 390 187" aria-hidden="true">
+            <image href="maps/syracuse.webp" x="-275" y="-290" width="1500" height="1260"/>
+            {% for mode in ['train','bus'] %}
+              <g data-mode="{{ mode }}">
+                {% for name, city in groundRoutes %}
+                  {% if city[mode] %}<path data-name="{{ name | escape }}" d="{{ city[mode].path }}"
+                    data-time="{{ city[mode].minutes }}" data-operators="{{ city[mode].operators | join(', ') | escape }}"/>{% endif %}
+                {% endfor %}
+              </g>
+            {% endfor %}
+            <g class="chosen"></g>
+          </svg>
+          <span class="station hub-label" data-point="[799.71,135.23]">Syracuse</span>
+          {% for name, city in groundRoutes %}
+            <button class="station" data-point="{{ city.point | jsonAttr | escape }}" aria-label="{{ name | escape }}" hidden><span>{{ name | escape }}</span></button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="magnify" hidden>
+        <button aria-label="Zoom in">+</button>
+        <button aria-label="Zoom out">−</button>
+      </div>
+    </div>
+    <div class="ticket" hidden>
+      <div class="to">
+        <label class="flight" for="ground-city">Syracuse to</label>
+        <select id="ground-city">
+          {% for name, city in groundRoutes %}
+            <option{% if name == "New York City" %} selected{% endif %}>{{ name | escape }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="rows" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+</section>

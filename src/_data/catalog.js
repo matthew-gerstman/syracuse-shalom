@@ -7,10 +7,8 @@ const { validate } = require("../js/property.js");
 module.exports = () => {
   const homes = read("homes");
   validate(homes, new Set(Object.keys(require("./photos.json"))));
-  const sections = require("../_content/guides.js");
   const pages = [
     ...read("sections"),
-    ...sections.filter(page => page.parent !== "things-to-do"),
     ...homes.map((h) => ({
       id: "home-" + h.id,
       title: h.address,
@@ -26,7 +24,6 @@ module.exports = () => {
     throw Error("Duplicate page id");
   return {
     pages,
-    outings: sections.filter(page => page.parent === "things-to-do"),
     homes,
     byId,
   };

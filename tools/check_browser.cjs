@@ -5,56 +5,23 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright-core");
 const { familyEmail, tldr, jccCalendar, calendar } = require("../src/_data/site.json");
 const base = pathToFileURL(path.resolve("_site") + "/");
-async function checkFlights(browser, page) {
+async function checkFlights(page) {
   const data = require("../src/_data/flights.json");
-  const codes = Object.values(data).flatMap((cities) =>
-    cities.flatMap((city) => city.airports.map((airport) => airport.code)),
-  );
-  const schedules = page.locator(".rows a");
-  const scheduleURL = (code) => {
-    // The bare DFW code opens a metro-wide search on Google Flights.
-    const airport =
-      code === "DFW" ? "Dallas Fort Worth International Airport (DFW)" : code;
-    return `https://www.google.com/travel/flights?q=Nonstop+flights+from+SYR+to+${encodeURIComponent(airport)}&hl=en&gl=US`;
-  };
-  assert.equal(await page.locator(".flight-guide .credits").count(), 0);
-  assert.deepEqual(
-    await schedules.evaluateAll((links) => links.map((link) => link.href)),
-    ["JFK", "LGA"].map(scheduleURL),
-  );
-  assert.deepEqual(
-    await page.locator(".routes strong").allTextContents(),
-    codes,
-  );
-  assert.equal(new Set(codes).size, codes.length);
-  assert.equal(await page.locator(".airspace .count").count(), 0);
-  assert.deepEqual(await page.locator(".rows strong").allTextContents(), [
-    "JFK",
-    "LGA",
-  ]);
+  const cities = Object.values(data).flat();
+  assert.equal(await page.locator("#flights a, #flights input, #mode, #directory").count(), 0);
+  assert((await page.innerText(".airport-news")).includes(`${cities.length} cities`));
+  assert(await page.isVisible(".airspace"));
+  assert.deepEqual(await page.locator("#flights .rows strong").allTextContents(), ["JFK", "LGA"]);
   await page.locator(".airspace .city[data-city=MCO]").click();
   assert.equal(await page.innerText("#destination"), "Orlando");
   assert.equal(await page.locator(".airspace .count").count(), 0);
   await page.locator(".city[data-city=PIE]").click();
-  assert.equal(await page.innerText(".rows strong"), "PIE");
+  assert.equal(await page.innerText("#flights .rows strong"), "PIE");
   await page.locator(".city[data-city=TPA]").click();
-  assert.equal(await page.innerText(".rows strong"), "TPA");
-  await page.click("#mode");
-  assert.equal(
-    await page.innerText("#found"),
-    `${data.Florida.flatMap((c) => c.airports).length} airports`,
-  );
-  const search = page.locator(".find input");
-  await search.fill("allegiant");
-  const visible = page.locator(".result:visible");
-  assert((await visible.count()) > 0);
-  for (const row of await visible.allTextContents())
-    assert(row.includes("Allegiant"));
-  await page.keyboard.press("Escape");
-  assert(await page.isVisible(".airspace"));
+  assert.equal(await page.innerText("#flights .rows strong"), "TPA");
   await page.setViewportSize({ width: 1220, height: 950 });
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-  await page.locator(".regions button").first().click();
+  await page.locator("#flights .regions button").first().click();
   await page.locator(".city[data-city=DEN]").press("Enter");
   assert.equal(await page.innerText("#destination"), "Denver");
   assert(
@@ -62,26 +29,53 @@ async function checkFlights(browser, page) {
       .locator(".city[data-city=DEN]")
       .evaluate((el) => el === document.activeElement),
   );
-  await page.click("#mode");
-  await search.fill("iad");
-  assert.equal(await visible.count(), 1);
-  await visible.click();
-  assert.equal(await page.innerText("#destination"), "Washington, DC");
-  assert.equal(await schedules.count(), 2);
-  assert.equal(
-    await page.locator(".rows a:focus").getAttribute("data-code"),
-    "IAD",
-  );
-  const plain = await browser.newPage({ javaScriptEnabled: false });
-  try {
-    await plain.goto(new URL("micron.html#flights", base).href);
-    const fallback = plain.locator(".routes a:visible");
-    assert.deepEqual(
-      await fallback.evaluateAll((links) => links.map((link) => link.href)),
-      codes.map(scheduleURL),
-    );
-  } finally {
-    await plain.close();
+  // Every destination, including multi-airport cities, is reachable on the map.
+  for (const [i, group] of Object.values(data).entries()) {
+    await page.locator("#flights .regions button").nth(i + 1).click();
+    for (const { city, airports } of group) {
+      await page.locator(`.city[data-city="${airports[0].code}"]`).press("Enter");
+      assert.equal(await page.innerText("#destination"), city);
+      assert.deepEqual(await page.locator("#flights .rows strong").allTextContents(),
+        airports.map(a => a.code));
+      assert.deepEqual(await page.locator("#flights .rows small").allTextContents(),
+        airports.map(a => a.airlines + (a.seasonal ? " · Seasonal" : "")));
+    }
+  }
+  await page.getByRole("button", { name: "Next destination" }).click();
+  assert.equal(await page.innerText("#destination"), data.Florida[0].city);
+}
+
+async function checkGround(page) {
+  const root = page.locator("#ground");
+  const city = root.locator("select");
+  const routes = require("../src/_data/groundRoutes.json");
+  assert.equal(await city.inputValue(), "New York City");
+  assert.deepEqual(await root.locator(".rows strong").allTextContents(), ["5h 39m", "4h 30m"]);
+  for (const [name, dest] of Object.entries(routes)) {
+    for (const mode of ["train", "bus"]) {
+      if (!dest[mode]) continue;
+      const [x, y] = dest[mode].path.split(" ").pop().split(",").map(Number);
+      assert(Math.hypot(x - dest.point[0], y - dest.point[1]) < 4, name);
+    }
+  }
+  for (const width of [390, 1220]) {
+    await page.setViewportSize({width, height: 900});
+    for (const mode of ["train", "bus", "all"]) {
+      await root.locator("button[data-mode=" + mode + "]").click();
+      const available = Object.keys(routes).filter(name => mode === "all" || routes[name][mode]);
+      assert.deepEqual(await root.locator("option:enabled").allTextContents(), available);
+      assert.equal(await root.locator(".station[aria-pressed=true]").count(), 1);
+    }
+    await city.selectOption("Chicago");
+    assert.equal(await root.locator(".rows strong").innerText(), "13h 7m");
+    await root.locator("button[data-mode=bus]").click();
+    assert.equal(await city.inputValue(), "New York City");
+    await root.locator('button[aria-label="Binghamton"]').click();
+    assert.equal(await city.inputValue(), "Binghamton");
+    await root.locator('button[aria-label="Zoom in"]').click();
+    await root.locator('button[aria-label="Zoom out"]').click();
+    await root.locator("button[data-mode=all]").click();
+    await city.selectOption("New York City");
   }
 }
 
@@ -353,7 +347,11 @@ const start = async () => {
         if (typeof center === "string") assert.ok(centerIds.has(center), `Unknown center: ${center}`);
       }
     }
-    const countFor = key => drawn.filter(p => presets[key].layers.includes(p.layer)).length;
+    const countFor = key => {
+      const preset = presets[key];
+      return drawn.filter(p => !preset.exclude?.includes(p.id) &&
+        (preset.layers.includes(p.layer) || preset.include?.includes(p.id))).length;
+    };
     assert.equal(await page.locator(".imap-place").count(), countFor("index"));
     assert.equal(await page.locator(".imap-place svg").count(), countFor("index"));
     const spot = page.locator(".imap-place").first();
@@ -369,15 +367,33 @@ const start = async () => {
     await page.mouse.up();
     await page.waitForFunction((old) => document.querySelector(".imap-place").style.transform !== old, keyed);
     assert(!(await page.isVisible(".imap-info")));
-    await go("things-to-do.html#explore");
-    const outings = require("../src/_data/catalog.js")().outings;
-    for (const guide of outings) {
-      assert.equal(await page.locator("#" + guide.id + " h2").textContent(), guide.title);
-      assert(!fs.existsSync(new URL(guide.id + ".html", base)));
-    }
+    await go("things-to-do.html");
+    assert.deepEqual(await page.locator("main h2").allTextContents(), [
+      "Lakes, trails and waterfalls", "The State Fair and fall in Syracuse",
+      "Skates and skis", "Family attractions", "Destiny USA", "Nerd paradise",
+      "Downtown Syracuse", "Touring shows", "Community events",
+    ]);
+    const downtownNames = ["Three Lives", "Salt City Market", "Pastabilities", "Kitty Hoynes", "Noble Cellar", "The Whiskey Coop"];
+    assert.deepEqual(await page.locator("#date-night h3").evaluateAll(headings =>
+      headings.map(h => h.textContent.trim())), downtownNames);
+    assert.equal(await page.locator("#date-night a").count(), downtownNames.length);
+    assert.equal(await page.locator("#shows .outing-card a img").count(), 4);
+    assert.equal(await page.getAttribute("#shows > p a", "href"), "https://www.syracusestage.org/");
+    assert.equal(await page.locator('#community-events a[href="https://cuse.com/calendar"] img').count(), 1);
+    const storeLogos = page.locator('.destiny-stores a[href^="https://www.destinyusa.com/tenants/"] img[alt]');
+    assert.equal(await storeLogos.count(), 12);
+    await page.locator(".destiny-stores").scrollIntoViewIfNeeded();
+    await storeLogos.evaluateAll(images => Promise.all(images.map(img => img.decode())));
+    const wonderWorks = page.locator('#destiny .outing-card:first-child img[src*="photos/wonderworks-"]');
+    await wonderWorks.scrollIntoViewIfNeeded();
+    await wonderWorks.evaluate(img => img.decode());
+    await page.locator("#community-events").scrollIntoViewIfNeeded();
+    const calendars = await page.locator("#community-events .snapshot").evaluateAll(links =>
+      links.map(link => link.getAttribute("href")));
+    assert.deepEqual(calendars, [tldr, jccCalendar, "https://cuse.com/calendar"]);
+    assert.equal(await page.locator('.imap, .outing-picker, script[src*="illustrated-map"]').count(), 0);
+    await go("index.html#explore");
     await page.waitForSelector(".imap-stage.ready");
-    assert.equal(await page.locator(".imap-place").count(), countFor("things-to-do"));
-    assert.equal(await page.locator(".imap-town.eruv").count(), 0);
     await page.locator('.imap-place[aria-label="Megaton Games"]').focus();
     await page.keyboard.press("Enter");
     assert.match(await text(".imap-info"), /2533 James Street/);
@@ -495,17 +511,24 @@ const start = async () => {
       );
       assert(!metrics.overflow, "Home overflows at " + width);
     }
-    await page.click('footer a[href="micron.html#flights"]');
-    const sliders = page.locator(".comparison input");
-    assert.equal(await sliders.count(), 3);
-    for (const slider of await sliders.all()) {
-      await slider.press("End");
-      assert.equal(await slider.evaluate(el => el.parentElement.style.getPropertyValue("--split")), "100%");
-      await slider.press("Home");
-      assert.equal(await slider.evaluate(el => el.parentElement.style.getPropertyValue("--split")), "0%");
-    }
+    await page.click('footer a[href="economic-development.html"]');
+    assert.equal(await text("h1"), "Economic Development");
+    assert.equal(await page.locator("#flights, script[src*='flights.js']").count(), 0);
+    const headlines = await page.locator("main article").evaluateAll(articles =>
+      articles.map(article => ({
+        date: article.querySelector("time").dateTime,
+        headline: article.querySelector("h2").textContent,
+        url: article.querySelector("a").href,
+      })),
+    );
+    const stories = require("../src/_data/developments.json");
+    assert.deepEqual(headlines, stories
+      .map(({ date, headline, url }) => ({ date, headline, url })));
+    await page.click('footer a[href="travel.html#flights"]');
+    assert.equal(await text("h1"), "Travel");
     await page.locator("#flights").scrollIntoViewIfNeeded();
-    await checkFlights(browser, page);
+    await checkFlights(page);
+    await checkGround(page);
     await page.emulateMedia({ colorScheme: "light" });
     assert.equal(
       await page.evaluate(
@@ -513,6 +536,10 @@ const start = async () => {
       ),
       "light",
     );
+    await go("micron.html");
+    await page.waitForURL("**/economic-development.html");
+    await go("micron.html#flights");
+    await page.waitForURL("**/travel.html#flights");
     await checkResponsiveImages(browser);
     assert.deepEqual(errors, []);
     console.log(

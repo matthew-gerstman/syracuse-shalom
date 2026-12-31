@@ -9,7 +9,7 @@
       <li data-photo-credit="{{ key }}">
         {% if p[1] %}
           <a href="{{ p[1]|escape }}">{{ p[0]|escape }} · {{ p[2]|escape }}</a>
-          {% if p[3] == "copernicus" %}<a href="https://dataspace.copernicus.eu/terms-and-conditions">Copernicus terms</a>{% elif p[3] == "logo" %}Newsletter logo{% elif p[3] == "permission" %}Used with permission{% elif p[3] %}<a href="https://creativecommons.org/licenses/by-sa/{{ p[3] }}/">CC BY-SA {{ p[3] }}</a>{% else %}<a href="https://unsplash.com/license">Unsplash License</a>{% endif %}
+          {% if p[3] == "press" %}Press photo{% elif p[3] == "copernicus" %}<a href="https://dataspace.copernicus.eu/terms-and-conditions">Copernicus terms</a>{% elif p[3] == "logo" %}Newsletter logo{% elif p[3] == "permission" %}Used with permission{% elif p[3] == "by-2.0" %}<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>{% elif p[3] == "cc0" %}<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>{% elif p[3] %}<a href="https://creativecommons.org/licenses/by-sa/{{ p[3] }}/">CC BY-SA {{ p[3] }}</a>{% else %}<a href="https://unsplash.com/license">Unsplash License</a>{% endif %}
         {% else %}
           {{ p[0]|escape }} · {{ p[2]|escape }}
         {% endif %}
@@ -17,6 +17,8 @@
     {% endfor %}
   </ul>
 <p>Typefaces · <a href="fonts/fraunces-OFL.txt">Fraunces</a> and <a href="fonts/dm-sans-OFL.txt">DM Sans</a>. Illustrated map data from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census Bureau</a>, City of Syracuse and <a href="https://www.usgs.gov/the-national-map-data-delivery">USGS</a>.</p>
+  <h2>Travel maps</h2>
+  <p>Map relief and boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Flight destinations from <a href="https://syrairport.org/destinations/">Syracuse Hancock International Airport</a>. Train and bus times show the fastest direct trips from the Walsh Regional Transportation Center in January 2027, using schedules from <a href="https://www.amtrak.com/train-schedules-timetables">Amtrak</a>, <a href="https://www.viarail.ca/en/plan/train-schedules/new-york-niagara-falls-toronto">VIA Rail</a>, <a href="https://www.transit.land/feeds/f-9-flixbus">FlixBus and Greyhound</a>, and <a href="https://trailways.com/">Trailways</a>. Route lines show representative paths. Stops and travel times vary by departure.</p>
   <h2 id="map">The homepage map</h2>
   <p>Streets, water and town borders come from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census Bureau</a>. Neighborhood borders come from the <a href="https://data.syr.gov/">City of Syracuse</a>, as published June 4, 2026. The City of Syracuse makes no representation, warranty or guarantee relating to the data or analyses derived from these data. Parks come from the <a href="https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview">USGS Protected Areas Database</a>, and the hills from <a href="https://www.usgs.gov/3d-elevation-program">USGS elevation data</a>.</p>
   <p>The eruv is traced along streets from the <a href="https://www.stocsyracuse.org/eruv">Syracuse Eruv Committee’s map</a>. It is approximate. Check the committee’s page for the current line and its status before Shabbat.</p>

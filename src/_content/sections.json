@@ -30,16 +30,28 @@
   {
     "id": "things-to-do",
     "title": "Things to do in Syracuse",
-    "photo": "autumn",
-    "label": "The weekend guide",
-    "intro": "Make plans for a rainy afternoon, a night downtown or the first warm day when everyone wants to be outside."
+    "photo": "round-lake-autumn",
+    "label": "Things to do",
+    "intro": "See the lakes and waterfalls around Syracuse, the New York State Fair, apple picking in LaFayette, Destiny USA, retro shops and downtown theaters."
+  },
+  {
+    "id": "economic-development",
+    "title": "Economic Development",
+    "photo": "sunrise",
+    "intro": "Syracuse and Central New York headlines on housing, construction, business openings and Micron’s chip plants."
+  },
+  {
+    "id": "travel",
+    "title": "Travel",
+    "photo": "wing",
+    "intro": "Explore nonstop flights and direct Amtrak and bus routes from Syracuse, with scheduled travel times and operators."
   },
   {
     "id": "micron",
-    "title": "What’s Happening in Syracuse",
-    "label": "Get in Early",
+    "title": "Micron coverage has moved",
     "photo": "sunrise",
-    "intro": "See the Micron site from space, explore the plans for I-81 and ShoppingTown, and find out what’s opening in Syracuse."
+    "intro": "Find Micron news in Economic Development and nonstop flights in Travel.",
+    "hidden": true
   },
   {
     "id": "credits",

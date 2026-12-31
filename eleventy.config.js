@@ -2,6 +2,8 @@ const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 
 module.exports = function (config) {
+  config.addPassthroughCopy({ "design/destiny-logos/*.png": "destiny-logos" });
+  config.addGlobalData("destinyStores", require("./design/destiny-logos/sources.json"));
   for (const path of ["public", "css", "js"])
     config.addPassthroughCopy({
       ["src/" + path]: path === "public" ? "." : path,
@@ -26,6 +28,18 @@ module.exports = function (config) {
       currency: "USD",
       maximumFractionDigits: 0,
     }),
+  );
+  const newsDate = new Intl.DateTimeFormat("en-US", {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  });
+  const newsMonth = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  config.addFilter("newsDate", (date) =>
+    (date.length === 7 ? newsMonth : newsDate).format(new Date(date)),
   );
   config.addFilter("dated", (d) =>
     new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {
@@ -68,6 +82,7 @@ module.exports = function (config) {
   config.addFilter("localPhoto", (ref) =>
     ref.startsWith("photo:") ? ref.slice(6) : "",
   );
+  config.addFilter("flightCityCount", (flights) => Object.values(flights).flat().length);
   config.addFilter("jsonAttr", JSON.stringify);
   config.addFilter("uris", encodeURIComponent);
   config.addFilter("children", (pages, parent) =>

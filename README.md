@@ -16,7 +16,7 @@ There is no MLS sync or private data store. Live searches open Realtor.com.
 - Set `familyEmail` in `src/_data/site.json` to a public address to display the Shabbat dinner invitation in the introduction. When blank, the introduction links to the Shabbat guide. This is independent of the agent profile.
 - Edit the navigation and professional contact details in `src/_data/site.json`. Confirm these details, advertising requirements and listing permissions with HUNT before launch.
 - Page introductions live in `src/_content/sections.json`. Articles and area profiles live in `src/_content/guides.js` and `src/_content/areas.js`. The main pages are in `src/_includes/sections/`. Check any school assignment directly with the district.
-- The shared layout is `src/page.njk`. The templates in `src/_includes/sections` include the dated sale prices, school rankings and construction milestones. Recheck these periodically, along with the aquarium opening, public programs and links.
+- The shared layout is `src/page.njk`. The templates in `src/_includes/sections` include the dated sale prices, school rankings. Recheck these periodically, along with the aquarium opening, public programs and links.
 - Community Events links directly to the Syracuse JCC and Jewish Federation calendars.
 - The itinerary runs locally. Copying a link includes the entries in its URL fragment. Anyone receiving the link can read them.
 
@@ -34,11 +34,19 @@ The homepage sales map shares the main map’s street data. Edit `src/_data/dece
 
 The district map on the Schools page uses this same template and renderer. It replaces the neighborhood boundaries with district boundaries and adds the selected district’s schools. Rebuild `src/_data/schoolMap.json` with `python3 tools/build_school_map.py` (pyshp and shapely).
 
-## Nonstop flights
+## Economic Development
 
-Update the airline names and seasonal flags in `src/_data/flights.json` after checking [SYR’s destination directory](https://syrairport.org/destinations/). Group nearby airports by city. The first airport sets the marker and each airport gets its own schedule link. Keep the four regions in order because their map views are set in `src/js/flights.js`.
+Add headlines to `src/_data/developments.json` with the source’s publication date (`YYYY-MM-DD` or `YYYY-MM`), headline, source name and direct URL. Arrange entries newest first, moving any stories you want to keep outside the featured section below the first four entries. The first story leads the page, the next three appear beside it on desktop, and the rest follow in file order. The lead uses the Syracuse skyline photo set in `src/_content/sections.json`.
+
+## Travel
+
+The nonstop flight map lives at `travel.html#flights`. The old `micron.html` page redirects there for the print guide’s flight link and to `economic-development.html` for other visits.
+
+Update the airline names and seasonal flags in `src/_data/flights.json` after checking [SYR’s destination directory](https://syrairport.org/destinations/). Group nearby airports by city. The first airport sets the marker. Each city counts once in the introduction, including seasonal destinations. Keep the four regions in order because their map views are set in `src/js/flights.js`.
 
 The map uses [Natural Earth](https://www.naturalearthdata.com/) relief and boundaries and [OurAirports](https://ourairports.com/data/) coordinates. To position a new city, project its longitude and latitude with `+proj=lcc +lat_0=38 +lat_1=33 +lat_2=45 +lon_0=-91 +datum=WGS84 +units=km`. Store `[500 + x / 4, 300 - y / 4]` as its point. Check its label in the overview and regional view on both phone and desktop.
+
+The train and bus map at `travel.html#ground` uses `src/_data/groundRoutes.json`. To refresh it, set `MONTH` to the first day of the desired month in `tools/build_ground_map.py`, move the three cached ZIPs out of `.cache/ground/` and run `python3 tools/build_ground_map.py` with pyproj and Shapely installed. Check service dates, the Maple Leaf continuation, coach shapes and stop codes against the latest feeds. Update the month in `src/_includes/sections/credits.njk` and the browser test times as needed. The map uses the shortest scheduled time by mode from Walsh and a representative alignment for each destination.
 
 ## Adding or replacing a photograph
 

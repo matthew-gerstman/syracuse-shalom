@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Apple",
+    "file": "apple.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/2015/07/Apple_WEB.png",
+    "store": "https://www.destinyusa.com/tenants/apple/"
+  },
+  {
+    "name": "IKEA",
+    "file": "ikea.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/sites/7/2025/07/Logo-300-x-300-7.png",
+    "store": "https://www.destinyusa.com/tenants/ikea/"
+  },
+  {
+    "name": "Macy’s",
+    "file": "macys.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/2016/09/macys.png",
+    "store": "https://www.destinyusa.com/tenants/macys/"
+  },
+  {
+    "name": "Barnes & Noble",
+    "file": "barnes-noble.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/2016/09/BarnesNoble_2022_WEB.png",
+    "store": "https://www.destinyusa.com/tenants/barnes-noble/"
+  },
+  {
+    "name": "Dick’s Sporting Goods",
+    "file": "dicks-sporting-goods.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/2015/07/dickssportinggoods.png",
+    "store": "https://www.destinyusa.com/tenants/dicks-sporting-goods/"
+  },
+  {
+    "name": "Pottery Barn",
+    "file": "pottery-barn.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/2016/09/potterybarn.png",
+    "store": "https://www.destinyusa.com/tenants/pottery-barn/"
+  },
+  {
+    "name": "lululemon athletica",
+    "file": "lululemon.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/2016/09/lululemon-1.png",
+    "store": "https://www.destinyusa.com/tenants/lululemon-athletica/"
+  },
+  {
+    "name": "Anthropologie",
+    "file": "anthropologie.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/sites/7/2020/10/anthro-logo-300.png",
+    "store": "https://www.destinyusa.com/tenants/anthropologie/"
+  },
+  {
+    "name": "LEGO",
+    "file": "lego.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/sites/7/2019/08/lego-300.png",
+    "store": "https://www.destinyusa.com/tenants/lego/"
+  },
+  {
+    "name": "Ulta",
+    "file": "ulta.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/sites/7/2015/10/ulta.png",
+    "store": "https://www.destinyusa.com/tenants/ulta/"
+  },
+  {
+    "name": "H&M",
+    "file": "hm.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/2015/10/HM_WEB-1.png",
+    "store": "https://www.destinyusa.com/tenants/hm/"
+  },
+  {
+    "name": "TJ Maxx",
+    "file": "tj-maxx.png",
+    "source": "https://www.destinyusa.com/wp-content/uploads/2016/09/tjmaxx.png",
+    "store": "https://www.destinyusa.com/tenants/tj-maxx/"
+  }
+]

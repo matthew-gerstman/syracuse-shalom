@@ -91,24 +91,5 @@
     "iconSize": 1,
     "include": [],
     "districtPicker": false
-  },
-  "things-to-do": {
-    "title": "Things to do",
-    "boundaries": "none",
-    "layers": [
-      "nature",
-      "weekend",
-      "retro"
-    ],
-    "center": "downtown",
-    "zoom": "wide",
-    "eruv": false,
-    "controls": true,
-    "filters": [
-      "nature",
-      "weekend",
-      "retro",
-      "transit"
-    ]
   }
 }

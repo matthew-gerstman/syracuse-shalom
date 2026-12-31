@@ -14,7 +14,10 @@
   "jccCalendar": "https://jccsyr.org/smartguide?departments=Community+Programming",
   "nav": {
     "community": "Jewish life",
-    "schools": "Schools"
+    "schools": "Schools",
+    "things-to-do": "Things to do",
+    "economic-development": "Economic Development",
+    "travel": "Travel"
   },
   "search": "https://www.realtor.com/realestateandhomes-search/Onondaga-County_NY",
   "familyEmail": "jewishsyracuse@gmail.com"

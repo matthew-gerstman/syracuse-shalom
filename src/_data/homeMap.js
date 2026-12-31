@@ -1,6 +1,8 @@
 // The illustrated map places, keyed by drawing. Reuse atlas details where available.
 const { places } = require("./atlas.js");
 
+const { stops, shared } = require("../_content/outingPlaces.js");
+
 const names = {
   airport: "SYR Airport", station: "Amtrak & buses",
   jcc: "JCC", shds: "Hebrew Day School", early: "JCC preschool", concord: "Temple Concord",
@@ -33,7 +35,7 @@ const layers = {
   synagogues: "Synagogues & Chabad", education: "Jewish education", jewish: "JCC & Hillel",
   grocery: "Groceries", school: "Public schools",
   health: "Hospitals", nature: "Parks & trails", weekend: "Attractions",
-  retro: "Retro shops & books", transit: "Travel",
+  retro: "Retro shops & books", transit: "Travel", destinations: "More things to do",
 };
 function category({id, layer}) {
   if (layer === "jewish" && !["jcc","hillel"].includes(id)) return "synagogues";
@@ -42,10 +44,11 @@ function category({id, layer}) {
   return layer;
 }
 const listed = [...places, ...shops.map(p => ({...p, layer:"retro"}))].map(p => ({
-  ...p, layer: category(p), name: names[p.id] || p.name || p.title,
+  ...p, also: shared[p.id], layer: category(p), name: names[p.id] || p.name || p.title,
 }));
 const centers = {
   syracuse: ["Syracuse",43.044,-76.15], downtown: ["Downtown",43.048,-76.151],
   east: ["East Side",43.042,-76.1], eruv: ["Eruv",43.035,-76.096],
+  outings: ["City to Green Lakes",43.052,-76.075],
 };
-module.exports = { places: listed, layers, centers };
+module.exports = { places: [...listed, ...stops], layers, centers };

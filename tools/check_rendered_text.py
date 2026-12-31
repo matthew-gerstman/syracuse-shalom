@@ -21,6 +21,8 @@ PAGES = [
     "schools",
     "things-to-do",
     "community",
+    "economic-development",
+    "travel",
     "micron",
 ]
 

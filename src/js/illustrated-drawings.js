@@ -92,6 +92,13 @@ const DRAWINGS = {
   landmark: `<path class="g" d="M3 58V17Q32-6 61 17v41z"/><path class="d" d="M10 58V23q22-14 44 0v35z"/><path class="r" d="M10 58V23q8-6 20-7-2 26-12 34v8zM54 58V23q-8-6-20-7 2 26 12 34v8z"/><path class="n" d="M8 52h48v7H8z"/><path class="g x" d="M32 27l2.500 5.500 6 .7-4.500 4 1.300 6L32 40l-5.300 3.200 1.300-6-4.500-4 6-.7z"/>`,
 };
 Object.assign(DRAWINGS, {
+  apple: `<path class="r" d="M32 19C3 4 1 36 15 55Q21 63 32 58Q44 63 49 55C63 36 61 4 32 19Z"/><path class="l" d="M32 17Q33 0 52 4Q48 17 32 17Z"/><path class="k fat" d="M32 21Q30 8 23 5"/>`,
+  basketball: `<circle class="r" cx="32" cy="32" r="28"/><path class="k" d="M4 32h56M32 4v56M12 12Q38 32 12 52M52 12Q26 32 52 52"/>`,
+  dining: `<circle class="w" cx="32" cy="32" r="22"/><circle class="g" cx="32" cy="32" r="15"/><path class="k fat" d="M5 10v46M0 10v14h10V10M59 10v46"/><path class="t" d="M59 10q-10 8-7 25h7z"/>`,
+  cocktail: `<path class="w" d="M4 13h56L32 42z"/><path class="r" d="M13 22h38L32 42z"/><path class="k fat" d="M32 42v15M19 58h26M42 26L54 3"/><circle class="l" cx="43" cy="23" r="6"/>`,
+  music: `<path class="b" d="M17 14L55 4v40q0 12-15 10c-10-3-3-18 9-15V17l-26 7v26q0 12-15 10c-10-3-3-18 9-15Z"/>`,
+  waterfall: `<path class="l" d="M3 12h58v39H3z"/><path class="s" d="M16 12h28q-5 25 10 37H9q11-14 7-37z"/><path class="w" d="M4 56q-5-14 12-11 8-12 17 0 13-9 17 1 14-4 10 10z"/><path class="k" d="M24 18v16m9-12v15"/>`,
+  rink: `<path class="b" d="M9 6h22q0 24 20 26 12 1 9 13H7z"/><path class="k fat" d="M16 45v10m30-10v10M6 56h46q8 0 9-6"/><path class="w" d="M20 15h11v4H20zm4 9h11v4H24z"/>`,
   airport:`<path class="b" d="M27 22V9q5-14 10 0v13l24 16v6l-24-7v14l8 6v4l-13-3-13 3v-4l8-6V37L3 44v-6z"/>`,
   station:`<path class="k fat" d="M22 46L10 62m32-16 12 16M13 58h38"/><rect class="t" x="10" y="4" width="44" height="48" rx="10"/><rect class="c" x="15" y="13" width="34" height="18" rx="3"/><path class="k" d="M32 13v18"/><circle class="g" cx="21" cy="41" r="4"/><circle class="g" cx="43" cy="41" r="4"/>`,
 });

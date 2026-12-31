@@ -1,4 +1,3 @@
-// The server-rendered schedule links are also the data source for the map.
 (() => {
   "use strict";
   const root = document.querySelector(".flight-guide");
@@ -7,56 +6,33 @@
     $$ = (s) => [...root.querySelectorAll(s)];
   const map = $(".airspace"),
     labels = $(".labels"),
-    lines = $(".lines"),
-    input = $("input");
-  const mode = $("#mode"),
-    listLabel = mode.innerHTML;
+    lines = $(".lines");
   const compact = matchMedia("(max-width:660px)");
   const reducedMotion = matchMedia("(prefers-reduced-motion:reduce)");
   const regions = [[]],
     cities = {},
     short = {},
-    links = {},
+    airports = {},
     coords = { SYR: [800.81, 134.08] };
-  const routes = [];
-  const clean = (text) =>
-    text
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[^a-z0-9]/g, "");
-  // Cities with multiple airports use the first airport as their map marker.
-  for (const section of $$(".region")) {
+  // Group nearby airports under a single marker for each city.
+  for (const button of $$(".regions [data-cities]")) {
     const regionCodes = [];
-    for (const destination of section.querySelectorAll(".destination")) {
-      const anchors = [...destination.querySelectorAll("a")];
-      const id = anchors[0].dataset.code;
-      const { city, label, point } = destination.dataset;
-      coords[id] = JSON.parse(point);
-      cities[id] = city;
-      short[id] = label;
-      links[id] = anchors;
+    for (const destination of JSON.parse(button.dataset.cities)) {
+      const id = destination.airports[0].code;
+      coords[id] = destination.point;
+      cities[id] = destination.city;
+      short[id] = destination.label;
+      airports[id] = destination.airports;
       regionCodes.push(id);
-      for (const anchor of anchors) {
-        const { code } = anchor.dataset;
-        const fields = [
-          code,
-          city,
-          anchor.querySelector(".airport-name").textContent,
-          anchor.querySelector("small").textContent,
-        ];
-        if (city === "New York City") fields.push("NYC");
-        routes.push({ code, id, anchor, fields: fields.map(clean) });
-      }
     }
     regions.push(regionCodes);
     regions[0].push(...regionCodes);
   }
   const florida = (c) => regions[4].includes(c);
-  const floridaCount = routes.filter(({ id }) => florida(id)).length;
+  const floridaCount = regions[4].length;
   const regionOf = (c) => regions.findIndex((r, i) => i > 0 && r.includes(c));
   let region = 0,
     selected = regions[0][0],
-    list = false,
     frame = 0,
     paths = {};
   const shown = () => regions[region];
@@ -64,7 +40,19 @@
   function renderTicket() {
     $("#destination").textContent = cities[selected];
     $(".rows").replaceChildren(
-      ...links[selected].map((anchor) => anchor.cloneNode(true)),
+      ...airports[selected].map((airport) => {
+        const row = document.createElement("div");
+        const code = document.createElement("strong");
+        code.textContent = airport.code;
+        const info = document.createElement("span");
+        info.className = "airline";
+        info.textContent = airport.name;
+        const airlines = document.createElement("small");
+        airlines.textContent = airport.airlines + (airport.seasonal ? " · Seasonal" : "");
+        info.append(airlines);
+        row.append(code, info);
+        return row;
+      }),
     );
   }
   function element(tag, cls, x, y, text) {
@@ -96,8 +84,8 @@
     b.setAttribute(
       "aria-label",
       cluster
-        ? "Show all Florida airports"
-        : cities[c] + " · " + links[c].map((a) => a.dataset.code).join(" and "),
+        ? "Show all Florida cities"
+        : cities[c] + " · " + airports[c].map((a) => a.code).join(" and "),
     );
     if (!cluster && !duplicatePin)
       b.setAttribute("aria-pressed", selected === c);
@@ -127,7 +115,7 @@
     return p;
   }
   function draw(animate = false, focus = false) {
-    if (list || !map.clientWidth) return;
+    if (!map.clientWidth) return;
     cancelAnimationFrame(frame);
     paths = {};
     labels.replaceChildren();
@@ -422,89 +410,12 @@
       (shown().includes(selected) && !(region === 0 && florida(selected))
         ? selected
         : shown()[0]);
-    input.value = "";
     renderTicket();
-    if (!list && !reducedMotion.matches && map.animate)
+    if (!reducedMotion.matches && map.animate)
       map.animate([{ opacity: 0.7 }, { opacity: 1 }], { duration: 300 });
-    if (list) filterRoutes();
-    else draw(true, focus);
+    draw(true, focus);
   }
 
-  // Replace the static links only once the map is ready. Each result opens
-  // the city and focuses the schedule for the specific airport selected.
-  function enableDirectory() {
-    for (const route of routes) {
-      const { anchor, code, id } = route;
-      const row = document.createElement("button");
-      row.className = "result";
-      row.append(
-        anchor.querySelector("strong").cloneNode(true),
-        anchor.querySelector(".airline").cloneNode(true),
-      );
-      row.insertAdjacentHTML(
-        "beforeend",
-        '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>',
-      );
-      row.onclick = () => {
-        selected = id;
-        if (
-          !region &&
-          (florida(id) || compact.matches || ["MYR", "CLT"].includes(id))
-        )
-          changeRegion(regionOf(id), id);
-        toggle(false);
-        $('.rows [data-code="' + code + '"]').focus();
-      };
-      route.row = row;
-    }
-    $(".routes").replaceChildren(...routes.map((r) => r.row));
-    for (const control of [mode, $(".regions"), $(".find"), $("#found")])
-      control.hidden = false;
-  }
-  function filterRoutes() {
-    const q = clean(input.value);
-    const exact = routes.find(
-      (r) => shown().includes(r.id) && clean(r.code) === q,
-    );
-    let count = 0;
-    for (const route of routes) {
-      const match = exact
-        ? route === exact
-        : shown().includes(route.id) &&
-          route.fields.some((field) => field.includes(q));
-      route.row.hidden = !match;
-      if (match) count++;
-    }
-    $("#found").textContent = count
-      ? count + " airport" + (count === 1 ? "" : "s")
-      : "Try a different city, airline or region.";
-    $(".routes").scrollTop = 0;
-  }
-  function toggle(open) {
-    list = open;
-    mode.innerHTML = open
-      ? '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4 7 2l6 2 5-2v14l-5 2-6-2-5 2ZM7 2v14M13 4v14"/></svg><span>Map<span> view</span></span>'
-      : listLabel;
-    mode.setAttribute("aria-expanded", open);
-    $("#directory").hidden = !list;
-    $("#visual").hidden = list;
-    if (open) {
-      input.value = "";
-      filterRoutes();
-      input.focus({ preventScroll: true });
-    } else {
-      renderTicket();
-      draw(true);
-    }
-  }
-  mode.onclick = () => toggle(!list);
-  input.oninput = filterRoutes;
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && list) {
-      toggle(false);
-      mode.focus();
-    }
-  });
   $$(".regions button").forEach((b, i) => (b.onclick = () => changeRegion(i)));
   $$(".step").forEach(
     (b, i) =>
@@ -520,9 +431,7 @@
   $("#visual").hidden = false;
   renderTicket();
   draw();
-  enableDirectory();
-  $("#directory").hidden = true;
-  root.classList.add("enhanced");
+  $(".regions").hidden = false;
   new ResizeObserver(() => draw()).observe(map);
   document.fonts.ready.then(() => draw());
 })();

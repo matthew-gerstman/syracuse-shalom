@@ -1,2 +1,0 @@
-{% include "sections/guide-parts.njk" %}
-<section class="band"><h2>Keep exploring</h2><div class="choices">{% for other in catalog.pages|children(item.parent) %}{% if other.id!=id %}<a href="{{ other.id }}.html">{{ other.title }}</a>{% endif %}{% endfor %}<a href="{{ item.parent }}.html">{{ parent.title }} {{ arrow() }}</a></div></section>

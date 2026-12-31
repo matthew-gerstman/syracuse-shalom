@@ -495,7 +495,7 @@ let level, hood = null, open = null, dirty = true, saved = [];
 
 function makePlace(p) {
   const [mx, my] = p.point || map.project(p.lat, p.lng);
-  const el = make(`<button type="button" class="imap-place" aria-label="${safe(p.title)}"><span class="art">${window.mapDrawing(p.id, p.layer)}</span><span class="name">${safe(p.name)}</span></button>`);
+  const el = make(`<button type="button" class="imap-place" aria-label="${safe(p.title)}"><span class="art">${window.mapDrawing(p.icon || p.id, p.layer)}</span><span class="name">${safe(p.name)}</span></button>`);
   if (p.point) el.classList.add("campus");
   stage.append(el);
   return { ...p, el, mx, my, region: map.regionAt(mx, my) };
@@ -768,8 +768,9 @@ function show(p, kept) {
   info.classList.toggle("kept", !!kept);
   if (!p) return;
   if (kept) p.el.classList.add("open");
+  const directions = `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.point ? p.address : p.address + ", NY")}">Directions</a>`;
   info.innerHTML = `<strong>${safe(p.title)}</strong><p>${safe(p.detail)}</p><address>${safe(p.address)}</address>` +
-    (kept ? `<p class="goto"><a href="${safe(p.url)}">Details</a><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.point ? p.address : p.address + ", NY")}">Directions</a></p>` : "");
+    (kept ? `<p class="goto"><a href="${safe(p.url)}">Details</a>${directions}</p>` : "");
   if (small()) return;
   const [x, y] = at(p), w = info.offsetWidth, h = info.offsetHeight;
   const gap = p.box.w / 2 + 22;

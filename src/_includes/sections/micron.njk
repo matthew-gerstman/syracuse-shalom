@@ -1,98 +1,11 @@
-{% from "growth-scenes.njk" import scene %}
-{% macro compare(place, before, after) %}
-  <div class="comparison">
-    {% for label in [before, after] %}
-      <div class="view">
-        {% if place == 'Clay' %}
-          {{ picture('clay-2024' if loop.first else 'clay-2026','half',true) }}
-        {% else %}
-          {{ scene(place, loop.last) }}
-        {% endif %}
-        <span>{{ label }}</span>
-      </div>
-    {% endfor %}
-    <input hidden type="range" min="0" max="100" value="40" aria-label="{{ place }} · Slide to compare {{ before }} and {{ after }}">
+{# Older print guides link directly to micron.html#flights. #}
+<script>
+  location.replace(location.hash === "#flights" ? "travel.html#flights" : "economic-development.html");
+</script>
+<section class="band">
+  <h1>{{ item.title }}</h1>
+  <div class="pair">
+    {{ more('economic-development', 'Economic Development') }}
+    <a class="link" id="flights" href="travel.html#flights">Nonstop flights {{ arrow() }}</a>
   </div>
-{% endmacro %}
-
-<div class="growth">
-  <section class="growth-pair">
-    <div>
-      <h1>What’s Happening in <em>Syracuse</em></h1>
-      <p>Drag the slider to see Clay, just north of Syracuse, on the same October day two years apart. That clearing is where Micron is building its first New York chip factory.</p>
-      <p>Micron makes the memory your phone and computer use while they’re running. The <a href="https://investors.micron.com/news/press-release/2022/Micron-Announces-Historic-Investment-of-up-to-100-Billion-to-Build-Megafab-in-Central-New-York-10-04-2022/default.aspx">full plan for Clay</a> calls for up to four factories, an investment of up to $100 billion over more than 20 years and about 9,000 jobs at Micron.</p>
-    </div>
-    <figure>
-      {{ compare('Clay', 'October 2024', 'October 2026') }}
-      <figcaption>October 19, two years apart. Contains modified <a href="https://dataspace.copernicus.eu/">Copernicus Sentinel data</a> (2024, 2026).</figcaption>
-    </figure>
-  </section>
-
-  <ol class="milestones">
-    <li><a href="https://investors.micron.com/news/press-release/2026/Micron-Celebrates-Official-Groundbreaking-at-New-York-Megafab-Site-01-16-2026/default.aspx">January 2026</a>Micron broke ground in Clay.</li>
-    <li><a href="https://investors.micron.com/news/press-release/2026/Micron-Accelerates-U-S--Investments-Pours-First-Concrete-at-New-York-Fab/default.aspx">July 2026</a>Crews poured the first concrete for the factory.</li>
-    <li><a href="https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx">December 2026</a>Micron announced a separate $25 billion packaging plant in Marcy, an hour east.</li>
-    <li><a href="https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=6">2030 target</a>Micron expects to start making its first silicon wafers in Clay.</li>
-  </ol>
-
-  <section class="growth-pair">
-    <div>
-      <h2>Who else is <em>hiring?</em></h2>
-      <p>For couples looking for two jobs, it helps to know what’s already here. <a href="https://careers.upstate.edu/jobs/search">Upstate</a> runs a medical university and a hospital. <a href="https://www.lockheedmartinjobs.com/">Lockheed Martin</a> builds radar systems in Liverpool. And you can look for work at <a href="https://careers.micron.com/">Micron</a> well before the first chips come off the line.</p>
-    </div>
-    <div>
-      <p>In DeWitt, <a href="https://www.governor.ny.gov/news/governor-hochul-and-ttm-technologies-mark-official-opening-130-million-high-tech-manufacturing">TTM Technologies</a> opened a $130 million circuit board factory in June. It expects to add 400 jobs.</p>
-      <p>If you’re bringing your own business, take a look at <a href="https://www.governor.ny.gov/news/governor-hochul-announces-official-opening-32-million-90000-square-foot-inspyre-innovation-hub">INSPYRE</a>. Downtown Syracuse has 90,000 square feet of space for startups, including labs and workshops for building prototypes.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>A highway and <em>an empty mall</em></h2>
-    <p>These are the two places we’re most curious to see in five years. Slide across each illustration to see the idea behind the plans.</p>
-    <div class="growth-pair plans">
-      <article>
-        {{ compare('I-81', 'Viaduct', 'Planned boulevard') }}
-        <h3>I-81 · Downtown</h3>
-        <p>For decades, an elevated highway has separated downtown from University Hill. Crews have started <a href="https://centralcurrent.org/photo-gallery-how-workers-are-dismantling-an-elevated-highway-above-downtown-syracuse/">taking down the ramps</a>. The <a href="https://www.governor.ny.gov/news/governor-hochul-and-senator-schumer-announce-major-milestone-225-billion-i-81-viaduct-project">$2.25 billion project</a> will bring traffic down to street level, with new crossings, sidewalks and bike paths.</p>
-      </article>
-      <article>
-        {{ compare('ShoppingTown', 'Closed mall', 'Proposed neighborhood') }}
-        <h3>ShoppingTown · DeWitt</h3>
-        <p>Imagine walking from your apartment to dinner on the site of the old mall. In November, the county <a href="https://onondaga.gov/communications/2026/11/12/county-executive-mcmahon-announces-continuum-partners-as-preferred-developer-for-shoppingtown-mall/">picked a preferred developer</a> for the 65 acres. The $400 million proposal would put homes, shops and public spaces within walking distance of one another.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="growth-pair">
-    <div>
-      <h2>Class of <em>2044</em></h2>
-      <p>A baby born in 2026 will be finishing high school around 2044. That’s how far ahead we think when we look at what’s being built here.</p>
-      <p><a href="https://www.fmschools.org/fayetteville-manlius-voters-approve-f-m-foundations-capital-project/">Fayetteville-Manlius</a> voters approved $59.2 million in December for improvements including classroom air conditioning and safer pickup areas. At <a href="https://www.jamesvilledewitt.org/board-of-education/board-meetings/minutes-of-october-5-2026-board-of-education-meeting/">Jamesville-DeWitt</a>, the $34.5 million project includes preschool playgrounds, baseball fields and tennis courts.</p>
-      <p>High schoolers can already spend five weeks living at <a href="https://www.sunyocc.edu/news/summer-semiconductor-program-prepares-students-college-and-careers">Onondaga Community College</a>, working with robots in a lab and earning eight college credits over the summer.</p>
-    </div>
-    <figure>{{ picture('robotics','half') }}</figure>
-  </section>
-
-  <section>
-    <h2>What opened in <em>2026</em></h2>
-    <p>Downtown alone saw <a href="https://downtownsyracuse.com/sites/default/files/2025-26%20Annual%20Report.pdf#page=9">25 businesses open</a> in its last reporting year, a net gain of eight. Here are a few changes we’ve noticed around town.</p>
-    <div class="openings">
-      {% for month,photo,name,link,detail in [
-        ['May','popcorn','Regal at Destiny USA','https://www.destinyusa.com/press-release/destiny-usa-announces-newly-remodeled-regal-cinemas-now-open/','Pick any movie. Every auditorium now has recliners.'],
-        ['June','play','The MOST','https://centerstateceo.com/our-network/network-news/most-debuts-renovated-dino-zone-presented-mt-bank','The science museum’s renovated Dino Zone has a climbing wall and a place to dig for fossils.'],
-        ['July','cocktails','The Mizpah','https://www.tldrsyracuse.com/p/the-mizpah-wine-bar-syracuse-opens','You can order a glass of wine under the stained glass of the former First Baptist Church.'],
-        ['August','boat','Onondaga Lake Park','https://onondaga.gov/communications/2026/08/24/county-executive-mcmahon-unveils-modernized-expanded-onondaga-lake-park-marina/','The marina reopened after a nearly $10 million expansion.'],
-        ['November','brick','The Post Apartments','https://www.vipstructures.com/the-post-apartments-ribbon-cutting/','The space where the Post-Standard used to print and ship newspapers now holds 72 apartments.'],
-        ['December','aquarium','Harborview Aquarium','https://centralcurrent.org/with-thousands-of-animals-in-600000-gallons-of-water-crouse-health-harborview-aquarium-opens-to-the-public/','The six-year-old who helped name the new aquarium got to cut the ribbon at the Inner Harbor.']
-      ] %}
-        <a href="{{ link }}">
-          {{ picture(photo,'story') }}
-          <small>{{ month }}</small>
-          <h3>{{ name }} {{ arrow() }}</h3>
-          <p>{{ detail }}</p>
-        </a>
-      {% endfor %}
-    </div>
-  </section>
-</div>
-{% include "sections/flights.njk" %}
+</section>

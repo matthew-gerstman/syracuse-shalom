@@ -1,0 +1,25 @@
+{% macro story(report, lead=false) %}
+  <article>
+    <a href="{{ report.url | escape }}">
+      <div class="dateline">
+        <time datetime="{{ report.date }}">{{ report.date | newsDate }}</time>
+        <span>{{ report.source | escape }}</span>
+      </div>
+      <h2>{{ report.headline | escape }}</h2>
+      {% if lead %}{{ picture(item.photo, 'half', true) }}{% endif %}
+    </a>
+  </article>
+{% endmacro %}
+
+<div class="newspaper">
+  <h1>{{ item.title }}</h1>
+  <div class="front-page">
+    {{ story(developments[0], true) }}
+    <div class="top-stories">
+      {% for report in developments.slice(1, 4) %}{{ story(report) }}{% endfor %}
+    </div>
+  </div>
+  <div class="more-stories">
+    {% for report in developments.slice(4) %}{{ story(report) }}{% endfor %}
+  </div>
+</div>

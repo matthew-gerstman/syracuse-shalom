@@ -40,6 +40,8 @@ PAGES = [
     "schools",
     "things-to-do",
     "community",
+    "economic-development",
+    "travel",
     "micron",
 ]
 
@@ -208,7 +210,7 @@ def check_no_junk_pages(failures: list[str]) -> None:
 
 
 def check_links(failures: list[str]) -> None:
-    hidden = {"map-builder"}
+    hidden = {"map-builder", "micron"}
     if not SITE["showAgent"]:
         private = [SITE[key].lower() for key in ("agent", "email", "profile", "listings", "office", "broker")]
         # First names appear in the founders’ introduction. Keep brokerage details private.

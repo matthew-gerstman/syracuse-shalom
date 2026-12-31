@@ -9,7 +9,7 @@ permalink: "{{ item.id }}.html"
 
 {% from 'macros.njk' import arrow, picture, snapshot, propertyPhoto, cards, more with context -%}
 {% set id = item.id %}{% set title = item.title+' · '+site.name %}{% set canonical = site.origin+'/'+id+'.html' %}
-{% set primary = id in ['index','community','things-to-do','schools','micron','map-builder'] %}
+{% set primary = site.nav[id] or id in ['index','micron','map-builder'] %}
 {% set mapped = mapPresets[id] or id=='map-builder' %}
 {% set photoKey = item.photo|localPhoto if item.property else item.photo %}
 {% set preview = images[photoKey or 'round-lake'].standard|fallback %}
@@ -69,6 +69,9 @@ permalink: "{{ item.id }}.html"
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="{{ 'css/styles.css' | assetUrl }}">
     <link rel="stylesheet" href="{{ 'css/guide.css' | assetUrl }}">
+    {% if id=='things-to-do' %}
+      <link rel="stylesheet" href="{{ 'css/outings.css' | assetUrl }}">
+    {% endif %}
     <script defer src="{{ 'js/main.js' | assetUrl }}"></script>
     {% if mapped %}
       <link rel="stylesheet" href="{{ 'css/illustrated-map.css' | assetUrl }}">
@@ -79,11 +82,13 @@ permalink: "{{ item.id }}.html"
         <script defer src="{{ 'js/map-builder.js' | assetUrl }}"></script>
       {% endif %}
     {% endif %}
-    {% if id=="micron" %}
-      <link rel="stylesheet" href="{{ 'css/growth.css' | assetUrl }}">
-      <script defer src="{{ 'js/growth.js' | assetUrl }}"></script>
+    {% if id=="economic-development" %}
+      <link rel="stylesheet" href="{{ 'css/development.css' | assetUrl }}">
+    {% elif id=="travel" %}
       <link rel="stylesheet" href="{{ 'css/flights.css' | assetUrl }}">
       <script defer src="{{ 'js/flights.js' | assetUrl }}"></script>
+      <link rel="stylesheet" href="{{ 'css/ground.css' | assetUrl }}">
+      <script defer src="{{ 'js/ground.js' | assetUrl }}"></script>
     {% endif %}
   </head>
   <body>
@@ -122,8 +127,6 @@ permalink: "{{ item.id }}.html"
       {% endif %}
       {% if item.kind %}
         {% include "sections/"+item.kind+".njk" %}
-      {% elif item.parent %}
-        {% include "sections/article.njk" %}
       {% else %}
         {% include "sections/"+id+".njk" %}
       {% endif %}
@@ -132,12 +135,12 @@ permalink: "{{ item.id }}.html"
       <section><h3>Explore</h3>{% for key,name in site.nav %}<a href="{{ key }}.html">{{ name }}</a>{% endfor %}</section>
       <section>
         <h3>Make plans</h3>
-        <a href="index.html#explore">Interactive map</a><a href="{{ site.tldr }}">Events</a><a href="micron.html#flights">Nonstop flights</a>
+        <a href="index.html#explore">Interactive map</a><a href="{{ site.tldr }}">Events</a><a href="travel.html#flights">Nonstop flights</a>
       </section>
       <section>
         <h3>Moving here</h3>
         <a href="index.html#about">About us</a>
-        <a href="micron.html">What’s happening in Syracuse</a>
+        <a href="index.html#cost">Housing</a>
       </section>
       </div>
       <div class="bottom"><a href="https://dos.ny.gov/fair-housing-notice">Equal housing opportunity</a><a href="credits.html">Photography &amp; sources</a><a href="#top">Back to top ↑</a></div>

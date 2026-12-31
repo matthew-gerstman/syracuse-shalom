@@ -357,7 +357,7 @@ add(
   "https://landmarktheatre.org/",
 );
 add("transit", "airport", "Syracuse Hancock International Airport", 43.11118, -76.10632,
-  "1000 Col. Eileen Collins Blvd, Syracuse", "Nonstop flights from Syracuse.", "micron.html#flights");
+  "1000 Col. Eileen Collins Blvd, Syracuse", "Nonstop flights from Syracuse.", "travel.html#flights");
 add("transit", "station", "Regional Transportation Center", 43.0767, -76.1691,
   "1 Walsh Circle, Syracuse", "Amtrak and intercity buses.", "https://www.amtrak.com/stations/syr");
 const areas = [

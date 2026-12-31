@@ -9,3 +9,6 @@ __pycache__/
 
 # Compiled responsive photos
 .cache/images/
+
+# Transit feeds downloaded by tools/build_ground_map.py
+.cache/ground/
