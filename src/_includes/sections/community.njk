@@ -1,5 +1,5 @@
 <section class="shul-guide" id="shuls" aria-label="Synagogues and Chabad in Syracuse">
-  <h1>What’s your <em>observance level?</em></h1>
+  <h1>A shul <em>for everyone</em></h1>
   {% macro congregation(id,tradition) %}
     {% for place in atlas.places %}{% if place.id == id %}
       <a class="shul-stop" href="{{ place.url }}" itemscope
@@ -22,7 +22,6 @@
   </div>
   <div class="shul-chabad">
     {{ congregation('chabad','Chabad · Hasidic') }}
-    <p>Wherever you fall on the line, you’re welcome at Chabad. Friday nights at the university start with services and Shabbat dinner.</p>
   </div>
 </section>
 <section class="institutions" aria-labelledby="institutions">

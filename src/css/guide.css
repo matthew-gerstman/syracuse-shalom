@@ -890,16 +890,15 @@ header#top {
 }
 .shul-chabad {
   display: flex;
-  gap: 5%;
+  justify-content: center;
   align-items: center;
   margin-block: 30px;
   padding: 20px 4%;
   text-align: left;
   border-bottom: 1px solid var(--rule);
 }
-.shul-chabad .shul-stop { flex: 1; flex-direction: row; padding: 0; }
+.shul-chabad .shul-stop { flex-direction: row; padding: 0; }
 .shul-chabad .shul-copy { align-items: start; }
-.shul-chabad p { flex: 1; margin: 0; }
 @media (max-width: 880px) {
   .shul-guide { text-align: left; }
   .shul-path { grid-template-columns: 1fr; gap: 22px; margin: 28px 0; }
@@ -908,7 +907,6 @@ header#top {
   .shul-stop { flex-direction: row; padding: 0; }
   .shul-copy { align-items: start; gap: 3px; }
   .shul-chabad { display: block; padding: 20px 0; }
-  .shul-chabad p { margin-top: 14px; }
 }
 
 .institutions {
