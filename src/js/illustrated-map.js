@@ -620,7 +620,7 @@ function hideNames() {
 }
 function layout() {
   stage.classList.toggle("no-names", hideNames());
-  const k = v.k;
+  const k = scale(level);
   const s = (config.iconSize || 1) * (small() ? [26, 32, 44][level] : clamp(v.W / 30, 40, 60) * [0.85, 1, 1.2][level]);
   const w = hideNames() ? s : Math.max(s, 82);
   stage.classList.toggle("close", level === 2);
@@ -689,7 +689,12 @@ function arrange() {
   } else saved[level] = layout();
   [...places, ...labels].forEach((q, i) => (q.box = saved[level][i]));
   for (const l of labels) l.el.hidden = !!l.box.hidden;
-  stage.querySelectorAll("[data-z]").forEach((b) => (b.disabled = level + +b.dataset.z < 0 || level + +b.dataset.z > 2));
+  updateZoomButtons();
+}
+function updateZoomButtons() {
+  stage.querySelectorAll("[data-z]").forEach(b => {
+    b.disabled = +b.dataset.z < 0 ? v.k <= scale(0) : v.k >= scale(2);
+  });
 }
 // Keep the middle of the view among the places.
 function hold() {
@@ -704,7 +709,11 @@ function hold() {
     return clamp(at, f[n] + half, f[n + 2] - half);
   });
 }
-const at = (q) => [v.sx(0) + q.box.x, v.sy(0) + q.box.y];
+// Project cached marker layouts at the exact pinch scale between presets.
+const at = (q) => {
+  const ratio = v.k / scale(level);
+  return [v.sx(0) + q.box.x * ratio, v.sy(0) + q.box.y * ratio];
+};
 function paint() {
   dirty = false;
   paintGround(g, v, map, mapStyle);
@@ -849,7 +858,7 @@ if (back) back.onclick = () => {
 function selectDistrict(name) {
   if (selected?.region.name === name) return;
   const from = level == null ? null : {x:v.x, y:v.y, k:v.k};
-  if (from && !selected && name) overview = {center:[v.x,v.y], zoom:levels[level]};
+  if (from && !selected && name) overview = {center:[v.x,v.y], zoom:levels[level], k:v.k};
   if (!name && overview) {
     previous = overview;
     overview = null;
@@ -925,14 +934,49 @@ if (showEruv) $(".imap-town.eruv button").onclick = () => {
 
 // Dragging can begin anywhere, including on a drawing. A drag is never a click.
 let drag = null, dragged = false, hoverAfter = 0;
-stage.addEventListener("pointerdown", (e) => {
-  dragged = false;
-  if (e.button || e.target.closest(".imap-zoom,.imap-info,.imap-district")) return;
-  stopFlight();
+const contacts = new Map();
+let pinch;
+function pair() {
+  const [a,b] = contacts.values();
+  const rect = stage.getBoundingClientRect();
+  return {
+    x: (a.clientX + b.clientX)/2 - rect.left,
+    y: (a.clientY + b.clientY)/2 - rect.top,
+    distance: Math.max(1, Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY)),
+  };
+}
+function startDrag(e) {
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, cx: v.x, cy: v.y };
+}
+stage.addEventListener("pointerdown", (e) => {
+  if (!contacts.size) dragged = false;
+  if (e.button || contacts.size >= 2 || e.target.closest(".imap-zoom,.imap-info,.imap-district")) return;
+  stopFlight();
+  contacts.set(e.pointerId, e);
+  if (contacts.size === 1) return startDrag(e);
+  for (const id of contacts.keys()) stage.setPointerCapture(id);
+  const mid = pair();
+  pinch = {x:v.wx(mid.x), y:v.wy(mid.y), k:v.k, distance:mid.distance};
+  dragged = true;
+  stage.classList.add("drag");
+  show(null);
+  setHood(null);
 });
 stage.addEventListener("dragstart", (e) => e.preventDefault());
 stage.addEventListener("pointermove", (e) => {
+  if (contacts.has(e.pointerId)) contacts.set(e.pointerId, e);
+  if (pinch) {
+    const mid = pair();
+    v.k = clamp(pinch.k * mid.distance / pinch.distance, scale(0), scale(2));
+    v.x = pinch.x - (mid.x - v.W/2) / v.k;
+    v.y = pinch.y + (mid.y - v.H/2) / v.k;
+    const next = v.k >= scale(2) ? 2 : v.k >= scale(1) ? 1 : 0;
+    if (next !== level) { level = next; arrange(); }
+    else updateZoomButtons();
+    hold();
+    wake();
+    return;
+  }
   if (drag?.id === e.pointerId) {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!dragged && Math.hypot(dx, dy) < 5) return;
@@ -953,14 +997,20 @@ stage.addEventListener("pointermove", (e) => {
   const r = stage.getBoundingClientRect();
   setHood(map.regionAt(v.wx(e.clientX - r.left), v.wy(e.clientY - r.top)) || null);
 });
-const release = () => {
+const release = (e) => {
+  if (!contacts.delete(e.pointerId)) return;
+  pinch = null;
+  if (contacts.size) return startDrag(contacts.values().next().value);
   if (dragged) hoverAfter = performance.now() + 180;
   drag = null;
   stage.classList.remove("drag");
 };
 stage.addEventListener("pointerup", release);
 stage.addEventListener("pointercancel", release);
-stage.addEventListener("pointerleave", () => setHood(null));
+stage.addEventListener("pointerleave", e => {
+  if (!stage.hasPointerCapture(e.pointerId)) release(e);
+  setHood(null);
+});
 stage.addEventListener("click", (e) => {
   if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
 }, true);
@@ -989,8 +1039,7 @@ stage.addEventListener("keydown", (e) => {
   wake();
 });
 stage.querySelectorAll("[data-z]").forEach((b) => (b.onclick = () => {
-  const next = clamp(level + +b.dataset.z, 0, 2);
-  if (next === level) return;
+  const next = +b.dataset.z > 0 ? (v.k < scale(1) ? 1 : 2) : (v.k > scale(1) ? 1 : 0);
   stopFlight();
   level = next;
   show(null);
@@ -1017,7 +1066,7 @@ function resize() {
   if (previous) {
     [v.x,v.y] = previous.center;
     level = levels.indexOf(previous.zoom);
-    v.k = scale(level);
+    v.k = previous.k ?? scale(level);
     previous = null;
   }
   hold();
