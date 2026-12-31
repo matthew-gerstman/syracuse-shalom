@@ -19,11 +19,16 @@ module.exports = () => {
       property: h,
     })),
   ];
+  for (const page of pages) {
+    page.path = page.id === "index" ? "/" : "/" + page.id + ".html";
+    page.description ??= page.intro;
+  }
   const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
   if (pages.length !== Object.keys(byId).length)
     throw Error("Duplicate page id");
   return {
     pages,
+    publicPages: pages.filter(page => !page.hidden),
     homes,
     byId,
   };

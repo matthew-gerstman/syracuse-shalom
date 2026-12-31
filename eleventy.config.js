@@ -84,6 +84,7 @@ module.exports = function (config) {
   );
   config.addFilter("flightCityCount", (flights) => Object.values(flights).flat().length);
   config.addFilter("jsonAttr", JSON.stringify);
+  config.addFilter("structuredData", require("./tools/structured-data.cjs"));
   config.addFilter("uris", encodeURIComponent);
   config.addFilter("children", (pages, parent) =>
     pages.filter((p) => p.parent === parent && !p.property),

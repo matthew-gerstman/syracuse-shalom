@@ -161,12 +161,14 @@ const start = async () => {
     const text = (s) => page.innerText(s);
     await go("index.html");
     assert.equal(await text("header .brand"), "Jewish Syracuse");
+    assert.equal(await page.locator("header .brand").evaluate(a => a.href), new URL("index.html", base).href);
+    assert.equal(await page.locator(".mobile-contact").evaluate(a => a.href), new URL("index.html#about", base).href);
     assert(await page.isVisible("#about + #explore + #why h2"));
     assert.equal(await text("#about h2"), "Hi we’re Matthew and Leah.");
     assert.deepEqual(await page.locator("main h2").allTextContents(), [
       "Hi we’re Matthew and Leah.",
       "Jewish Infrastructure",
-      "It's not boring",
+      "You won't be bored",
       "Housing",
       "Climate Haven",
       "Get in Early",

@@ -1,0 +1,16 @@
+---
+permalink: llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }}
+
+> A family’s first-hand guide to moving to Syracuse, New York, and raising Jewish children in Central New York.
+
+## Guides
+
+{% for item in catalog.publicPages %}{% if not item.property %}- [{{ item.title }}]({{ site.origin }}{{ item.path }}): {{ item.description }}
+{% endif %}{% endfor %}
+## Topics
+
+{% for item in catalog.publicPages %}{% for anchor, name in item.topics %}- [{{ name }}]({{ site.origin }}{{ item.path }}#{{ anchor }})
+{% endfor %}{% endfor %}

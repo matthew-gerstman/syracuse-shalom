@@ -76,6 +76,11 @@ CANONICAL = re.compile(r'<link rel="canonical" href="([^"]*)"')
 TWITTER_URL = re.compile(r"twitter:url", re.I)
 
 ORIGIN = "https://jewishsyracuse.com"
+HIDDEN = {"map-builder", "micron"}
+
+
+def canonical_url(page: str) -> str:
+    return ORIGIN + ("/" if page == "index" else f"/{page}.html")
 
 # The social and metadata tags production carries on every page. This list is
 # what shipped at 29f6a87; it is the set that has to survive.
@@ -143,7 +148,7 @@ def check_no_inline_styles(failures: list[str]) -> None:
 
 
 def check_metadata(failures: list[str]) -> None:
-    """The sitemap, canonical and social metadata all use flat URLs."""
+    """The canonical, structured data and social metadata agree on one URL."""
     titles: dict[str, str] = {}
     for page in PAGES:
         path = SITE_DIR / f"{page}.html"
@@ -180,8 +185,7 @@ def check_metadata(failures: list[str]) -> None:
         if TEMPLATE_LEFTOVER.search(html):
             failures.append(f"{page}.html ships unrendered template syntax")
 
-        # Each page's own path, with the .html that production uses.
-        expected_url = f"{ORIGIN}/{page}.html"
+        expected_url = canonical_url(page)
         canonical = CANONICAL.search(html)
         if not canonical:
             failures.append(f"{page}.html has no canonical")
@@ -218,8 +222,53 @@ def check_no_junk_pages(failures: list[str]) -> None:
             failures.append(f"junk page emitted at {junk}")
 
 
+def check_discovery(failures: list[str]) -> None:
+    expected = [canonical_url(p) for p in PAGES if p not in HIDDEN]
+    try:
+        locations = ET.parse(SITE_DIR / "sitemap.xml").findall(".//{*}loc")
+        if sorted(node.text or "" for node in locations) != sorted(expected):
+            failures.append("The sitemap must include every public page exactly once.")
+    except (OSError, ET.ParseError) as error:
+        failures.append(f"Invalid sitemap: {error}")
+
+    guides = []
+    for page in SITE_DIR.glob("*.html"):
+        html = page.read_text()
+        hidden = page.stem in HIDDEN
+        if ('name="robots" content="noindex"' in html) != hidden:
+            failures.append(f"Unexpected indexing policy in {page.name}")
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        if len(blocks) != (0 if hidden else 1):
+            failures.append(f"Unexpected structured data count in {page.name}")
+            continue
+        if hidden:
+            continue
+        url = canonical_url(page.stem)
+        try:
+            data = json.loads(blocks[0])
+            if data["url"] != url or data["isPartOf"]["url"] != canonical_url("index"):
+                failures.append(f"Incorrect structured data URL in {page.name}")
+            # The reading guide excludes individual property listings.
+            if not page.stem.startswith("home-"):
+                guides.append(url)
+                for topic in data.get("hasPart", []):
+                    base, _, anchor = topic["url"].partition("#")
+                    if base != url or not anchor or f'id="{anchor}"' not in html:
+                        failures.append(f"Invalid section link in {page.name}: {topic['url']}")
+                    guides.append(topic["url"])
+        except (ValueError, KeyError, TypeError) as error:
+            failures.append(f"Invalid structured data in {page.name}: {error}")
+
+    try:
+        guide = (SITE_DIR / "llms.txt").read_text()
+        links = re.findall(r"\]\(([^)]+)\)", guide)
+        if not guide.startswith("# " + SITE["name"] + "\n") or sorted(links) != sorted(guides):
+            failures.append("llms.txt must link to every public guide and topic exactly once.")
+    except OSError as error:
+        failures.append(f"Cannot read llms.txt: {error}")
+
+
 def check_links(failures: list[str]) -> None:
-    hidden = {"map-builder", "micron"}
     if not SITE["showAgent"]:
         private = [SITE[key].lower() for key in ("agent", "email", "profile", "listings", "office", "broker")]
         # First names appear in the founders’ introduction. Keep brokerage details private.
@@ -233,13 +282,6 @@ def check_links(failures: list[str]) -> None:
                     failures.append(f"Agent name visible in {path.relative_to(SITE_DIR)}")
                 if any(value in content for value in private):
                     failures.append(f"Agent information visible in {path.relative_to(SITE_DIR)}")
-    expected = [f"{ORIGIN}/{p}.html" for p in PAGES if p not in hidden]
-    try:
-        locations = ET.parse(SITE_DIR / "sitemap.xml").findall(".//{*}loc")
-        if sorted(node.text or "" for node in locations) != sorted(expected):
-            failures.append("The sitemap must include every public page exactly once.")
-    except (OSError, ET.ParseError) as error:
-        failures.append(f"Invalid sitemap: {error}")
     for page in SITE_DIR.glob("*.html"):
         raw = page.read_text()
         if "&lt;svg" in raw or raw.count("<h1") != 1 or "[Agent Name]" in raw:
@@ -251,7 +293,9 @@ def check_links(failures: list[str]) -> None:
             target = urlsplit(unescape(href))
             if target.scheme in ("https", "mailto", "tel"):
                 continue
-            path = SITE_DIR / (target.path or page.name)
+            if target.path == "index.html":
+                failures.append(f"Use ./ for the homepage in {page.name}: {href}")
+            path = SITE_DIR / ("index.html" if target.path == "./" else target.path or page.name)
             if target.scheme or target.netloc or not href or not path.is_file():
                 failures.append(f"Broken local link in {page.name}: {href}")
             elif target.fragment and "=" not in target.fragment and path.suffix == ".html":
@@ -270,6 +314,7 @@ def main() -> int:
     check_links(failures)
     check_no_inline_styles(failures)
     check_metadata(failures)
+    check_discovery(failures)
     check_no_junk_pages(failures)
 
     if failures:

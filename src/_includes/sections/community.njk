@@ -1,13 +1,15 @@
-<section class="shul-guide" id="shuls">
+<section class="shul-guide" id="shuls" aria-label="Synagogues and Chabad in Syracuse">
   <h1>What’s your <em>observance level?</em></h1>
   {% macro congregation(id,tradition) %}
     {% for place in atlas.places %}{% if place.id == id %}
-      <a class="shul-stop" href="{{ place.url }}">
+      <a class="shul-stop" href="{{ place.url }}" itemscope
+         itemtype="https://schema.org/{{ 'Organization' if id == 'chabad' else 'Synagogue' }}"
+         itemid="{{ place.url }}">
         <span class="shul-icon">{{ id | mapDrawing | safe }}</span>
         <span class="shul-copy">
           <span class="shul-tradition">{{ tradition }}</span>
-          <strong>{{ place.title }} {{ arrow() }}</strong>
-          <span>{{ place.address }}</span>
+          <strong itemprop="name">{{ place.title }} {{ arrow() }}</strong>
+          <span itemprop="address">{{ place.address }}</span>
         </span>
       </a>
     {% endif %}{% endfor %}

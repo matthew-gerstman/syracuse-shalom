@@ -4,5 +4,5 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for item in catalog.pages %}{% if not item.hidden %}<url><loc>{{ site.origin }}/{{ item.id }}.html</loc></url>
-{% endif %}{% endfor %}</urlset>
+{% for item in catalog.publicPages %}<url><loc>{{ site.origin }}{{ item.path | escape }}</loc></url>
+{% endfor %}</urlset>

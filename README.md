@@ -20,6 +20,12 @@ There is no MLS sync or private data store. Live searches open Realtor.com.
 - Community Events links directly to the Syracuse JCC and Jewish Federation calendars.
 - The itinerary runs locally. Copying a link includes the entries in its URL fragment. Anyone receiving the link can read them.
 
+## Search and discovery
+
+Eleventy builds `sitemap.xml`, `llms.txt` and each page’s structured data from the catalog. The homepage uses `https://jewishsyracuse.com/` throughout. The `index.html` file still works for old links and local previews. Edit `src/public/robots.txt` for crawler permissions.
+
+In `src/_content/sections.json`, set `description` to override the default `intro` for search and sharing without changing visible text. The optional `topics` object maps existing HTML IDs to short descriptions for direct links in `llms.txt` and structured data. Hidden pages carry `noindex` and stay out of both discovery files. Property pages appear in the sitemap only. Run `npm run check` to verify the URLs and anchors.
+
 ## Illustrated map
 
 The homepage, Schools, Jewish Life and Things to Do share one illustrated map. Each page has its own settings in `src/_data/mapPresets.json`, keyed by page ID.

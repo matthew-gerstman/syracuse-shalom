@@ -1,6 +1,12 @@
 "use strict";
 const one = (s, root = document) => root.querySelector(s);
 const all = (s, root = document) => [...root.querySelectorAll(s)];
+// Local file previews don't have a server to resolve the directory index.
+if (location.protocol === "file:") {
+  for (const link of all('a[href="./"], a[href^="./#"]')) {
+    link.href = "index.html" + link.hash;
+  }
+}
 const menu = one(".menu"),
   nav = one("nav");
 function toggleMenu(open) {

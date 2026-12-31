@@ -8,7 +8,7 @@ permalink: "{{ item.id }}.html"
 ---
 
 {% from 'macros.njk' import arrow, picture, snapshot, propertyPhoto, cards, more with context -%}
-{% set id = item.id %}{% set title = item.title+' · '+site.name %}{% set canonical = site.origin+'/'+id+'.html' %}
+{% set id = item.id %}{% set title = item.title+' · '+site.name %}{% set canonical = site.origin + item.path %}
 {% set primary = site.nav[id] or id in ['index','micron','map-builder'] %}
 {% set mapped = mapPresets[id] or id=='map-builder' %}
 {% set photoKey = item.photo|localPhoto if item.property else item.photo %}
@@ -29,26 +29,24 @@ permalink: "{{ item.id }}.html"
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ tokens.site.paper }}">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ tokens.dark.paper }}">
     <title>{{ site.name|escape }}{% if id != 'index' %} - {{ (site.nav[id] or item.title)|escape }}{% endif %}</title>
-    <meta name="description" content="{{ item.intro|escape }}">
+    <meta name="description" content="{{ item.description|escape }}">
     <link rel="canonical" href="{{ canonical }}">
-    {% if item.hidden %}<meta name="robots" content="noindex">{% endif %}
+    <meta name="robots" content="{{ 'noindex' if item.hidden else 'max-image-preview:large' }}">
     <meta property="og:site_name" content="{{ site.name }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ title|escape }}">
     <meta property="og:url" content="{{ canonical }}">
-    <meta property="og:description" content="{{ item.intro|escape }}">
+    <meta property="og:description" content="{{ item.description|escape }}">
     <meta property="og:image" content="{{ social }}">
     <meta property="og:image:width" content="{{ 1200 if id=='index' else preview.width }}">
     <meta property="og:image:height" content="{{ 630 if id=='index' else preview.height }}">
     <meta property="og:image:alt" content="{{ 'Jewish Syracuse at Round Lake, Green Lakes State Park' if id=='index' else photos[photoKey or 'round-lake'][0]|escape }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ title|escape }}">
-    <meta name="twitter:description" content="{{ item.intro|escape }}">
+    <meta name="twitter:description" content="{{ item.description|escape }}">
     <meta name="twitter:image" content="{{ social }}">
-    {% if id=="index" %}
-      <script type="application/ld+json">
-        {"@context":"https://schema.org","@type":"WebSite","name":"{{ site.name }}","url":"{{ site.origin }}/"}
-      </script>
+    {% if not item.hidden %}
+      <script type="application/ld+json">{{ item | structuredData(site, social) | safe }}</script>
     {% endif %}
     <link rel="icon" href="mark.svg">
     <link rel="preload"
@@ -102,7 +100,7 @@ permalink: "{{ item.id }}.html"
     <header id="top">
       {% include "brand.njk" %}
       <nav aria-label="Main" id="navigation">{% for key,name in site.nav %}<a href="{{ key }}.html"{% if key==id %} aria-current="page"{% elif key==item.parent %} aria-current="location"{% endif %}>{{ name }}</a>{% endfor %}
-        <a class="mobile-contact" href="index.html#about">About us</a>
+        <a class="mobile-contact" href="./#about">About us</a>
       </nav>
       <button class="menu"
               aria-label="Menu"
@@ -141,12 +139,12 @@ permalink: "{{ item.id }}.html"
       <section><h3>Explore</h3>{% for key,name in site.nav %}<a href="{{ key }}.html">{{ name }}</a>{% endfor %}</section>
       <section>
         <h3>Make plans</h3>
-        <a href="index.html#explore">Interactive map</a><a href="{{ site.tldr }}">Events</a><a href="travel.html#flights">Nonstop flights</a>
+        <a href="./#explore">Interactive map</a><a href="{{ site.tldr }}">Events</a><a href="travel.html#flights">Nonstop flights</a>
       </section>
       <section>
         <h3>Moving here</h3>
-        <a href="index.html#about">About us</a>
-        <a href="index.html#cost">Housing</a>
+        <a href="./#about">About us</a>
+        <a href="./#cost">Housing</a>
       </section>
       </div>
       <div class="bottom"><a href="https://dos.ny.gov/fair-housing-notice">Equal housing opportunity</a><a href="credits.html">Photography &amp; sources</a><a href="#top">Back to top ↑</a></div>

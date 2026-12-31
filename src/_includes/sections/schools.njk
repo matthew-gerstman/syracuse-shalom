@@ -17,8 +17,8 @@
     </thead>
     <tbody>
       {% for d in schools.gallery %}
-        <tr>
-          <th scope="row"><a href="{{ d.url }}"><img class="district-logo" src="districts/{{ d.logo }}.webp" width="56" height="56" alt="">{{ d.name }}</a></th>
+        <tr itemscope itemtype="https://schema.org/SchoolDistrict">
+          <th scope="row" itemprop="name"><a href="{{ d.url }}" itemprop="url"><img class="district-logo" src="districts/{{ d.logo }}.webp" width="56" height="56" alt="">{{ d.name }}</a></th>
           <td><a href="https://www.niche.com/k12/d/{{ d.nicheSlug or (d.name | lower | replace(' ', '-') + '-central-school-district-ny') }}/" aria-label="{{ d.name }} Niche grade {{ d.grade }}">{{ d.grade }} {{ arrow() }}</a></td>
           <td data-score="{{ d.highSchool }}">
             <a href="https://www.greatschools.org/new-york/{{ d.schoolPath }}/" aria-label="{{ d.name }} GreatSchools {% if d.highSchool %}high school {{ d.highSchool }} out of 10{% else %}ratings by school{% endif %}">{{ d.highSchool or 'By school' }} {{ arrow() }}</a>

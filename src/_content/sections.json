@@ -9,8 +9,13 @@
   {
     "id": "index",
     "title": "Raising a family in Syracuse, New York",
-    "intro": "We’re Matthew and Leah. Here’s why we chose Syracuse to raise a Jewish family, from the day school in DeWitt to the trails at Green Lakes.",
-    "photo": "round-lake"
+    "intro": "Moving to Syracuse, NY? A local family shares what it’s like to raise Jewish children here, from housing costs and schools to synagogues and the eruv.",
+    "photo": "round-lake",
+    "topics": {
+      "about": "Our move from New York City to Syracuse",
+      "why": "Jewish community and the Syracuse eruv",
+      "cost": "Housing costs and recent home sales"
+    }
   },
   {
     "id": "schools",
@@ -18,33 +23,53 @@
     "title": "Schools in Syracuse",
     "photo": "childhood",
     "label": "A parent’s guide",
-    "intro": "Start with Syracuse Hebrew Day School, compare J-D, F-M and West Genesee by grade, and find preschool and after-school care."
+    "intro": "Compare public school districts near Syracuse, NY, including Jamesville-DeWitt and Fayetteville-Manlius. Find Syracuse Hebrew Day School tuition and JCC preschool options.",
+    "topics": {
+      "districts": "Syracuse area public school districts",
+      "schools": "Syracuse Hebrew Day School tuition",
+      "preschool": "JCC preschool and daycare"
+    }
   },
   {
     "id": "community",
     "title": "Jewish life in Syracuse",
     "photo": "friday",
     "label": "Meet people",
-    "intro": "The first thing you join might be a congregation. It might also be a Sunday chess game at the JCC. Here’s where to meet people on your first visit."
+    "intro": "Explore Jewish life in Syracuse, NY. Find synagogues and Chabad, kosher groceries and takeout, JCC programs, Jewish schools and community events.",
+    "topics": {
+      "shuls": "Syracuse synagogues and Chabad",
+      "institutions": "JCC, Jewish education and senior living",
+      "kosher": "Kosher groceries, takeout and restaurants",
+      "community-events": "Jewish community calendars"
+    }
   },
   {
     "id": "things-to-do",
     "title": "Things to do in Syracuse",
     "photo": "round-lake-autumn",
     "label": "Things to do",
-    "intro": "See the lakes and waterfalls around Syracuse, the New York State Fair, apple picking in LaFayette, Destiny USA, retro shops and downtown theaters."
+    "intro": "Find things to do with kids in Syracuse, NY, from Green Lakes State Park and the science museum to apple picking, the zoo and Destiny USA.",
+    "topics": {
+      "outdoors": "Parks and trails near Syracuse",
+      "family-days": "Things to do with kids",
+      "shows": "Live music and theater"
+    }
   },
   {
     "id": "economic-development",
     "title": "Economic Development",
     "photo": "sunrise",
-    "intro": "Syracuse and Central New York headlines on housing, construction, business openings and Micron’s chip plants."
+    "intro": "Follow economic development in Syracuse and Central New York, including Micron’s chip plants, housing, construction and local business openings."
   },
   {
     "id": "travel",
     "title": "Travel",
     "photo": "wing",
-    "intro": "Explore nonstop flights and direct Amtrak and bus routes from Syracuse, with scheduled travel times and operators."
+    "intro": "Explore nonstop flights from Syracuse Hancock International Airport (SYR) and compare direct Amtrak and bus routes from Syracuse, NY, by travel time.",
+    "topics": {
+      "flights": "Nonstop flights from Syracuse",
+      "ground": "Direct train and bus routes"
+    }
   },
   {
     "id": "micron",
@@ -58,6 +83,7 @@
     "title": "Photography and sources",
     "label": "About this guide",
     "photo": "boat",
-    "intro": "Local landscapes appear alongside illustrative photography. The people pictured aren’t presented as residents, customers or students. Interior photographs outside individual listings are for inspiration."
+    "intro": "Local landscapes appear alongside illustrative photography. The people pictured aren’t presented as residents, customers or students. Interior photographs outside individual listings are for inspiration.",
+    "description": "Find the sources for Jewish Syracuse’s school comparisons, housing data, travel routes and eruv map, plus photo credits and licenses."
   }
 ]
