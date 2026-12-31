@@ -344,7 +344,7 @@ const start = async () => {
     assert.deepEqual(
       await page.locator("#community-events a.snapshot").evaluateAll(links =>
         links.map(link => [link.getAttribute("href"), Boolean(link.querySelector("img"))])),
-      [[jccCalendar, true], [calendar, true], [tldr, true]],
+      homeCalendars.map(url => [url, true]),
     );
     await go("index.html#explore");
     await page.waitForSelector(".imap-stage.ready");
