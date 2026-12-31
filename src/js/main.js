@@ -23,12 +23,25 @@ document.addEventListener("keydown", (e) => {
 
 for (const table of all(".district-scroll table")) {
   const scroll = table.parentElement;
-  function updateFade() {
-    const remaining = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight;
-    scroll.style.setProperty("--fade", Math.min(36, Math.max(0, remaining)) + "px");
+  const switchColumn = one(".district-switch", scroll.parentElement);
+  function updateScrollHints() {
+    const below = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight;
+    const overflow = scroll.scrollWidth - scroll.clientWidth;
+    const right = overflow - scroll.scrollLeft;
+    scroll.style.setProperty("--fade-bottom", Math.min(36, Math.max(0, below)) + "px");
+    scroll.style.setProperty("--fade-right", Math.min(28, Math.max(0, right)) + "px");
+    switchColumn.toggleAttribute("hidden", overflow <= 0);
+    const label = right > scroll.scrollLeft ? "Graduation rates →" : "← Niche grades";
+    if (switchColumn.textContent !== label) switchColumn.textContent = label;
   }
-  scroll.addEventListener("scroll", updateFade, { passive: true });
-  new ResizeObserver(updateFade).observe(scroll);
+  switchColumn.onclick = () => {
+    const end = scroll.scrollWidth - scroll.clientWidth;
+    scroll.scrollLeft = scroll.scrollLeft < end / 2 ? end : 0;
+  };
+  scroll.addEventListener("scroll", updateScrollHints, { passive: true });
+  const resize = new ResizeObserver(updateScrollHints);
+  resize.observe(scroll);
+  resize.observe(table);
   const body = table.tBodies[0];
   const rows = [...body.rows];
   const headers = [...table.tHead.rows[0].cells];

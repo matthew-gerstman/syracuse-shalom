@@ -593,11 +593,21 @@
     "https://unsplash.com/photos/ballet-dancers-in-white-tutus-perform-on-stage-j83sD8KmkpE",
     "Kazuo ota"
   ],
+  "stage-curtain": [
+    "Rows of red seats facing a closed theater curtain",
+    "https://unsplash.com/photos/an-empty-theater-with-red-curtains-and-seats-25OeoEKoNP8",
+    "richard_he"
+  ],
   "landmark-theatre": [
     "The Landmark Theatre marquee on a snowy day in Syracuse",
     "https://commons.wikimedia.org/wiki/File:LoewsStateTheatre_16december2007.jpg",
     "Doncram",
     "4.0"
+  ],
+  "pumpkin-patch": [
+    "Orange pumpkins in a field in autumn",
+    "https://unsplash.com/photos/many-bright-orange-pumpkins-in-a-field-HgTsHxOBP2w",
+    "Spencer DeMera"
   ],
   "apple-picking": [
     "A child reaches from a wagon to pick an apple in an orchard",
@@ -628,5 +638,53 @@
     "Albums in a record store",
     "https://unsplash.com/photos/vinyl-records-in-music-store-crates-IgdczJtbNnQ",
     "Ivett M"
+  ],
+  "butternut-creek": [
+    "Butternut Creek near Jamesville",
+    "https://commons.wikimedia.org/wiki/File:Butternut_creek.jpg",
+    "Shannon1",
+    "4.0"
+  ],
+  "clark-reservation": [
+    "Glacier Lake from the overlook at Clark Reservation",
+    "https://commons.wikimedia.org/wiki/File:Glacial2j.jpg",
+    "Fo2matt",
+    "public-domain"
+  ],
+  "beaver-lake": [
+    "The snow-covered Woodland Trail at Beaver Lake Nature Center",
+    "https://commons.wikimedia.org/wiki/File:BeaverLakeNatureCenterWoodlandTrail.jpg",
+    "DanielPenfield",
+    "4.0"
+  ],
+  "labrador-hollow": [
+    "An aerial view of Labrador Hollow looking north over the pond",
+    "https://commons.wikimedia.org/wiki/File:Labrador_Hollow_aerial_view.jpg",
+    "Will Merriam",
+    "by-4.0"
+  ],
+  "maple-sugaring": [
+    "Sap boiling at Beaver Lake Nature Center’s sugar shack",
+    "https://commons.wikimedia.org/wiki/File:BeaverLakeNatureCenterSugarShack.jpg",
+    "DanielPenfield",
+    "4.0"
+  ],
+  "spring-market": [
+    "Bouquets of tulips at a flower market",
+    "https://commons.wikimedia.org/wiki/File:Tulips_at_an_Amsterdam_flower_market_%28Unsplash%29.jpg",
+    "Alice Achterhof",
+    "cc0"
+  ],
+  "oneida-lake": [
+    "Oneida Lake from Williams Park in Cicero",
+    "https://commons.wikimedia.org/wiki/File:Cicerowilliamspark.jpg",
+    "Joegrimes",
+    "public-domain"
+  ],
+  "orchard-concert": [
+    "Rainbow Kitten Surprise performing at Beak & Skiff in 2025",
+    "https://commons.wikimedia.org/wiki/File:Rainbow_Kitten_Surprise_%28Beak_%26_Skiff%2C_2025%29.jpg",
+    "Eddie891",
+    "by-4.0"
   ]
 }

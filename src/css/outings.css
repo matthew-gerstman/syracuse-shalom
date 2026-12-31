@@ -55,29 +55,12 @@
   padding-block: var(--space);
 }
 
-.outings-section h2 em {
+.outings-section em {
   color: var(--copper);
-}
-
-.outings-section p {
-  font-size: var(--reading);
-  line-height: 1.56;
-  max-width: 70ch;
-  margin-top: .85em;
-}
-
-.outings-section p a {
-  color: var(--copper);
-  text-decoration: underline;
-  text-underline-offset: .2em;
 }
 
 .outings-band {
   background: var(--faint);
-}
-
-.outings-band + .outings-band .outings-section {
-  padding-top: 0;
 }
 
 .outing-grid {
@@ -106,28 +89,33 @@
   aspect-ratio: 1.82;
 }
 
-.outing-card h3 {
+.outing-card :is(h3, h4) {
+  margin: 0;
+  font: 500 clamp(24px, 2.1vw, 36px)/1.1 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: pretty;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
   margin-top: .52em;
-  font-size: clamp(24px, 2.1vw, 36px);
-  line-height: 1.1;
 }
 
 .outing-card .arrow {
+  flex: none;
   width: .74em;
   height: .74em;
   color: var(--copper);
 }
 
 .outing-card p {
-  margin-top: .5em;
+  margin: .45em 0 0;
   max-width: 54ch;
+  font-size: var(--reading);
+  line-height: 1.45;
 }
 
-.outing-card a:is(:hover, :focus-visible) h3 {
+.outing-card a:is(:hover, :focus-visible) :is(h3, h4) {
   color: var(--copper);
 }
 
@@ -141,16 +129,95 @@
   }
 }
 
-#autumn .outing-card:last-child img {
-  object-position: 50% 40%;
-}
-
 #climate .outing-card:last-child img {
   object-position: 50% 64%;
 }
 
+.outings-section h2 sup {
+  color: var(--copper);
+  font-size: .55em;
+  line-height: 0;
+}
+
+.downtown-note {
+  margin: .75rem 0 0;
+  font-size: var(--small);
+}
+
 #pastabilities img {
   object-position: 50% 72%;
+}
+
+.outing-feature {
+  margin-top: clamp(36px, 4vw, 64px);
+}
+
+.outing-feature > h3,
+.destiny-intro h3 {
+  font-size: clamp(30px, 3vw, 52px);
+}
+
+.outing-feature .outing-grid {
+  margin-top: clamp(18px, 1.6vw, 30px);
+}
+
+.outing-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#shows {
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(28px, 3vw, 48px);
+}
+
+#shows .outing-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(14px, 1.4vw, 22px);
+}
+
+.outing-four h3,
+.outing-card h4 {
+  font-size: clamp(21px, 1.75vw, 30px);
+}
+
+#shows h4 {
+  font-size: clamp(20px, 1.55vw, 26px);
+}
+
+#shows p,
+.outing-four p {
+  font-size: clamp(15px, 1.1vw, 18px);
+}
+
+.outing-seasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 3vw, 52px) clamp(24px, 3vw, 52px);
+  margin-top: clamp(24px, 2.5vw, 44px);
+}
+
+.outing-seasons h3 {
+  font-size: clamp(26px, 2.4vw, 40px);
+}
+
+.outing-seasons .outing-grid {
+  margin-top: 16px;
+  column-gap: clamp(14px, 1.3vw, 22px);
+}
+
+.outing-seasons figure {
+  aspect-ratio: 1.55;
+}
+
+.outing-seasons h4 {
+  font-size: clamp(19px, 1.55vw, 26px);
+  text-wrap: balance;
+}
+
+@media (max-width: 1000px) {
+  .outing-seasons {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 #landmark img {
@@ -158,20 +225,22 @@
 }
 
 .destiny-intro {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
 .destiny-intro .link {
-  margin-top: 1em;
+  font-size: var(--small);
 }
 
 .destiny-stores {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: clamp(5px, .6vw, 10px);
+  margin-top: clamp(20px, 2vw, 36px);
 }
 
 .destiny-stores a {
@@ -179,7 +248,7 @@
   place-items: center;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1.72;
+  aspect-ratio: 1.45;
   border-radius: 5px;
   background: white;
 }
@@ -204,51 +273,100 @@
 .destiny-stores img[src$="/anthropologie.png"],
 .destiny-stores img[src$="/dicks-sporting-goods.png"] { width: 94%; }
 
-@media (max-width: 540px), (min-width: 701px) and (max-width: 1024px) {
+@media (max-width: 1100px) {
   .destiny-stores {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
-.outing-grid + p {
-  margin-top: 1.45em;
+@media (min-width: 701px) and (max-width: 1100px) {
+  #shows .outing-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  #shows .outing-card {
+    grid-column: span 2;
+  }
+
+  #shows .outing-card:nth-child(-n+2) {
+    grid-column: span 3;
+  }
+
+  #shows .outing-card:nth-child(-n+2) figure {
+    aspect-ratio: 2.3;
+  }
 }
 
-.outings-events {
-  padding-top: 0;
-  text-align: center;
-}
-
-@media (min-width: 701px) and (max-width: 900px) {
+@media (max-width: 900px) {
   .outing-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px clamp(14px, 3vw, 24px);
   }
 
-  .outing-grid:not(.outing-pair) .outing-card:first-child:nth-last-child(odd) {
+  .outing-grid > .outing-card:first-child:nth-last-child(3) {
     grid-column: 1 / -1;
   }
 
-  .outing-grid:not(.outing-pair) .outing-card:first-child:nth-last-child(odd) figure {
+  .outing-grid > .outing-card:first-child:nth-last-child(3) figure {
     aspect-ratio: 2.3;
   }
 }
 
 @media (max-width: 700px) {
-  .outings-cover-copy,
-  .destiny-intro {
+  .outings-cover-copy {
     display: grid;
-    grid-template-columns: 1fr;
   }
 
   .outings-cover p {
     font-size: .82rem;
   }
 
-  .outing-grid {
+  #outdoors .outing-pair {
     grid-template-columns: 1fr;
   }
 
-  .outing-pair figure {
+  #shows .outing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #shows .outing-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  #shows .outing-card:first-child figure,
+  .outing-grid > .outing-card:first-child:nth-last-child(3) figure {
     aspect-ratio: 1.55;
+  }
+
+  .outing-card :is(h3, h4),
+  #shows h4 {
+    font-size: clamp(19px, 4.5vw, 24px);
+    gap: 5px;
+  }
+
+  #outdoors .outing-pair h3,
+  .outing-grid > .outing-card:first-child:nth-last-child(3) h3 {
+    font-size: 24px;
+  }
+
+  .outing-card p {
+    font-size: 15px;
+  }
+
+  .destiny-stores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .outing-card .arrow {
+    display: none;
+  }
+}
+
+@media (min-width: 1001px) {
+  #community-events.outings-events .snapshots {
+    width: min(96%, 1020px);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }

@@ -6,7 +6,7 @@
     </div>
     {{ picture('school-walk', 'half', true) }}
   </div>
-  <div class="district-scroll" tabindex="0" role="region" aria-label="School district comparison">
+  <div class="district-scroll" id="district-table" tabindex="0" role="region" aria-label="School district comparison">
   <table aria-label="Public school districts in the Syracuse area">
     <thead>
       <tr>
@@ -29,6 +29,7 @@
     </tbody>
   </table>
   </div>
+  <button class="district-switch" type="button" aria-controls="district-table" hidden></button>
 </section>
 <div class="band school-options">
 <section id="schools">

@@ -1,10 +1,11 @@
-{% macro place(photo, title, url, description, anchor='', size='story') %}
+{% macro place(photo, title, url, description='', anchor='', size='story', nested=false) %}
   <article class="outing-card"{% if anchor %} id="{{ anchor }}"{% endif %}>
+    {% set heading = "h4" if nested else "h3" %}
     <a href="{{ url | escape }}">
       <figure>{{ picture(photo, size) }}</figure>
-      <h3>{{ title | escape }} {{ arrow() }}</h3>
+      <{{ heading }}>{{ title | escape }} {{ arrow() }}</{{ heading }}>
     </a>
-    <p>{{ description | escape }}</p>
+    {% if description %}<p>{{ description | escape }}</p>{% endif %}
   </article>
 {% endmacro %}
 
@@ -17,76 +18,49 @@
 </section>
 
 <section class="outings-section" id="outdoors">
-  <h2>Lakes, trails <em>and waterfalls</em></h2>
+  <h2>Parks <em>&amp; trails</em></h2>
   <div class="outing-grid outing-pair">
     {{ place('green-lake-beach', 'Green Lakes State Park',
       'https://parks.ny.gov/visit/state-parks/green-lakes-state-park',
-      'Swim at Green Lake, then follow the wooded trail to Round Lake.', '', 'half') }}
+      'Swim at Green Lake or follow the wooded trail to Round Lake.', size='half') }}
     {{ place('chittenango-falls', 'Chittenango Falls',
-      'https://www.visitsyracuse.com/directory/chittenango-falls-state-park/',
-      'Take the trail down to the footbridge below the 167-foot falls.', '', 'half') }}
-    {{ place('thornden', 'Thornden Park',
-      'https://www.syr.gov/Living/Our-Community/Parks-Recreation-Youth-Services/Visit-Our-Parks/Thornden-Park',
-      'A rose garden, a lily pond and a public pool in the city.', '', 'half') }}
-    {{ place('boat', 'Skaneateles Lake',
-      'https://www.midlakesnavigation.com/sightseeing',
-      'Walk out on the village pier or catch a sightseeing cruise.', 'finger-lakes', 'half') }}
+      'https://parks.ny.gov/visit/state-parks/chittenango-falls-state-park',
+      'The footbridge looks straight up at the 167-foot waterfall.', size='half') }}
+  </div>
+  <div class="outing-grid outing-four">
+    {{ place('butternut-creek', 'Butternut Creek', 'https://www.tourthetowpath.com/dewitt',
+      'Walk from Wegmans in DeWitt to the Erie Canal.') }}
+    {{ place('clark-reservation', 'Clark Reservation', 'https://parks.ny.gov/parks/clarkreservation/maps.aspx',
+      'The Cliff Trail overlooks the lake from 175 feet up.') }}
+    {{ place('beaver-lake', 'Beaver Lake', 'https://onondagacountyparks.com/parks/beaver-lake-nature-center/',
+      'Take the short Bog Trail or the three-mile lake loop.') }}
+    {{ place('labrador-hollow', 'Jones Hill', 'https://cnyhiking.com/JonesHillViaTinkerFalls.htm',
+      'Climb 664 feet to the hang glider launch above Labrador Hollow.') }}
   </div>
 </section>
 
 <div class="outings-band">
-  <section class="outings-section" id="autumn">
-    <h2>The State Fair <em>and fall in Syracuse</em></h2>
+  <section class="outings-section" id="family-days">
+    <h2>With <em>kids</em></h2>
     <div class="outing-grid">
-      {{ place('state-fair', 'New York State Fair', 'https://nysfair.ny.gov/',
-        'Thirteen days of rides and fried dough, ending on Labor Day.', 'state-fair') }}
-      {{ place('fair-barn', 'The dairy barns', 'https://nysfair.ny.gov/venue/dairy-products-building/',
-        'Meet the cows, then go see the fair’s annual butter sculpture.') }}
-      {{ place('fair-concert', 'Fair concerts', 'https://nysfair.ny.gov/entertainment/attractions/',
-        'Admission includes the headliners at Chevy Court and Suburban Park.') }}
-      {{ place('apple-picking', 'Beak & Skiff', 'https://beakandskiff.com/picking-schedule/',
-        'Ride the wagon out to pick apples. Save room for cider doughnuts.', 'apple-picking') }}
-      {{ place('bray-hall-autumn', 'University Hill', 'https://www.visitsyracuse.com/blog/fall-colors-of-syracuse-a-guide-to-all-things-autumn/',
-        'For those scarlet leaves, walk past Bray Hall at SUNY ESF.') }}
-      {{ place('red-apples', 'LaFayette Apple Festival', 'https://www.lafayetteapplefest.org/',
-        'Hand-pressed cider and apple pies every October.') }}
+      {{ place('most-armory', 'The MOST', 'https://www.most.org/visit/hours-prices/',
+        'A planetarium and a climbable Science Playhouse inside the old armory.') }}
+      {{ place('aquarium', 'Harborview Aquarium', 'https://www.harborviewaquarium.com/tickets/',
+        'Walk through a tunnel with sharks swimming overhead.', 'inner-harbor') }}
+      {{ place('zoo-elephants', 'Rosamond Gifford Zoo', 'https://www.rosamondgiffordzoo.org/',
+        'Meet twin elephants Yaad and Tukada, red pandas and Humboldt penguins.') }}
     </div>
-  </section>
-</div>
 
-<div class="outings-band">
-  <section class="outings-section" id="climate">
-    <h2>Skates <em>and skis</em></h2>
-    <div class="outing-grid outing-pair">
-      {{ place('clinton-rink', 'Clinton Square',
-        'https://www.syr.gov/Living/Our-Community/Parks-Recreation-Youth-Services/Parks-Activities-and-Programs/Ice-Skate',
-        'Rent skates right on the square and skate under the downtown lights.', '', 'half') }}
-      {{ place('cross-country', 'Highland Forest',
-        'https://onondagacountyparks.com/parks/highland-forest/',
-        'Rent cross-country skis or snowshoes at Skyline Lodge.', '', 'half') }}
-    </div>
-  </section>
-</div>
-
-<section class="outings-section" id="family-days">
-  <h2>Family <em>attractions</em></h2>
-  <div class="outing-grid">
-    {{ place('most-armory', 'The MOST', 'https://www.most.org/visit/hours-prices/',
-      'A planetarium and a climbable Science Playhouse inside the old armory.') }}
-    {{ place('aquarium', 'Harborview Aquarium', 'https://www.harborviewaquarium.com/tickets/',
-      'Walk through a tunnel with sharks swimming overhead.', 'inner-harbor') }}
-    {{ place('zoo-elephants', 'Rosamond Gifford Zoo', 'https://www.rosamondgiffordzoo.org/',
-      'Meet twin elephants Yaad and Tukada, red pandas and Humboldt penguins.') }}
-  </div>
-</section>
-
-<div class="outings-band">
-  <section class="outings-section" id="destiny">
-    <div class="destiny-intro">
-      <div>
-        <h2>Destiny <em>USA</em></h2>
-        <p>There’s an Apple Store, an indoor amusement park and a working carousel built in 1909.</p>
+    <section class="outing-feature" id="destiny">
+      <div class="destiny-intro">
+        <h3>Destiny <em>USA</em></h3>
         <a class="link" href="https://www.destinyusa.com/directory/">Full store directory {{ arrow() }}</a>
+      </div>
+      <div class="outing-grid outing-four">
+        {{ place('wonderworks', 'WonderWorks', 'https://www.wonderworksonline.com/destiny/location-info/', anchor='wonderworks', nested=true) }}
+        {{ place('popcorn', 'Regal Cinemas', 'https://www.destinyusa.com/tenants/regal-cinemas/', nested=true) }}
+        {{ place('go-kart', 'RPM Raceway', 'https://www.destinyusa.com/tenants/rpm-raceway/', nested=true) }}
+        {{ place('pinball', 'Arcades & mini golf', 'https://www.destinyusa.com/', nested=true) }}
       </div>
       <div class="destiny-stores" role="group" aria-label="Stores at Destiny USA">
         {% for shop in destinyStores %}
@@ -96,17 +70,7 @@
           </a>
         {% endfor %}
       </div>
-    </div>
-    <div class="outing-grid outing-pair">
-      {{ place('wonderworks', 'WonderWorks', 'https://www.wonderworksonline.com/destiny/location-info/',
-        'A 70-foot ropes course above the atrium, plus Sky Tykes for younger kids.', 'wonderworks', 'half') }}
-      {{ place('popcorn', 'Regal Cinemas', 'https://www.destinyusa.com/tenants/regal-cinemas/',
-        'IMAX, ScreenX and 4DX, where your seat moves with the action.') }}
-      {{ place('go-kart', 'RPM Raceway', 'https://www.destinyusa.com/tenants/rpm-raceway/',
-        'Race electric go-karts around a quarter-mile indoor track.') }}
-      {{ place('pinball', 'Arcades and mini golf', 'https://www.destinyusa.com/',
-        'Dave & Buster’s for arcade games, Glow Golf for black-light mini golf.') }}
-    </div>
+    </section>
   </section>
 </div>
 
@@ -114,54 +78,98 @@
   <h2>Nerd <em>paradise</em></h2>
   <div class="outing-grid">
     {{ place('nintendo-64', 'Megaton Games', 'https://www.google.com/maps/search/?api=1&query=Megaton+Games+2533+James+Street+Syracuse+NY',
-      'Looking for a Nintendo 64? Start at 2533 James Street in Eastwood.') }}
+      'Looking for a Nintendo 64? Start here.') }}
     {{ place('action-figures', 'Back N The Basement', 'https://www.google.com/maps/search/?api=1&query=Back+N+The+Basement&query_place_id=ChIJ4alLIgDv2YkRbkwzQofHmNM',
-      'Vintage toys, comics and VHS tapes on Long Branch Road in Liverpool.') }}
+      'Vintage toys, comics and VHS tapes.') }}
     {{ place('trading-cards', 'Land Before Time', 'https://www.instagram.com/land_before_time_syracuse/',
-      'Trade Pokémon cards and video games at 209 Oswego Street in Liverpool.') }}
-    {{ place('controllers', 'RetroGameCon', 'https://www.retrogamecon.com/',
-      'Twice a year, the Oncenter fills with vintage consoles set up for free play.') }}
+      'Trade Pokémon cards and video games.') }}
     {{ place('books', 'Books & Melodies', 'https://www.visitsyracuse.com/directory/books-and-melodies/',
-      'Two floors of used books, records and movies on James Street.', 'bookstores') }}
+      'Two floors of used books, records and movies.', 'bookstores') }}
     {{ place('vinyl', 'The Sound Garden', 'https://www.sgrecordshop.com/',
-      'Dig through new and used vinyl in Armory Square.') }}
+      'New and used vinyl in Armory Square.') }}
+    {{ place('controllers', 'RetroGameCon', 'https://www.retrogamecon.com/',
+      'A convention floor full of consoles set to free play.') }}
   </div>
-  <p>Comics and collectibles at <a href="https://www.destinyusa.com/tenants/larger-than-life-toys-comics/">Larger Than Life</a> in Destiny USA.</p>
 </section>
 
 <div class="outings-band">
-  <section class="outings-section" id="date-night">
-    <h2>Downtown <em>Syracuse</em></h2>
-    <div class="outing-grid">
+  <section class="outings-section">
+    <h2>Downtown <em>food &amp; drinks</em><sup aria-hidden="true">*</sup></h2>
+    <p class="downtown-note">* Downtown bars and restaurants are not kosher</p>
+    <div class="outing-grid" id="date-night">
       {% for venue in downtown %}
         {{ place(venue.photo, venue.name, venue.url, venue.detail, venue.id) }}
       {% endfor %}
     </div>
+
+    <section class="outing-feature" id="shows">
+      <h3>Live <em>shows</em></h3>
+      <div class="outing-grid">
+        {{ place('lakeview-amphitheater', 'Lakeview Amphitheater',
+          'https://www.syrvenues.com/location/empowerfcuamp', 'Summer concerts on Onondaga Lake.', nested=true) }}
+        {{ place('landmark-theatre', 'Landmark Theatre', 'https://landmarktheatre.org/events/',
+          'Broadway tours in a restored movie palace.', 'landmark', nested=true) }}
+        {{ place('westcott-theater', 'Westcott Theater', 'https://www.westcottpresents.com/shows',
+          'Touring bands up close.', nested=true) }}
+        {{ place('ballet', 'Crouse Hinds Theater',
+          'https://www.syrvenues.com/location/the-oncenter-crouse-hinds-theater',
+          'Ballet, stand-up and author talks.', nested=true) }}
+        {{ place('stage-curtain', 'Syracuse Stage', 'https://www.syracusestage.org/',
+          'Locally produced plays and musicals.', nested=true) }}
+      </div>
+    </section>
   </section>
 </div>
 
-<section class="outings-section" id="shows">
-  <h2>Touring <em>shows</em></h2>
-  <div class="outing-grid outing-pair">
-    {{ place('lakeview-amphitheater', 'Empower FCU Amphitheater at Lakeview',
-      'https://www.syrvenues.com/location/empowerfcuamp',
-      'Catch a summer concert from the lawn on the shore of Onondaga Lake.', '', 'half') }}
-    {{ place('landmark-theatre', 'Landmark Theatre', 'https://landmarktheatre.org/events/',
-      'Broadway musicals in a restored movie palace on South Salina Street.', 'landmark', 'half') }}
-    {{ place('westcott-theater', 'Westcott Theater', 'https://www.westcottpresents.com/shows',
-      'See touring bands up close on Westcott Street.', '', 'half') }}
-    {{ place('ballet', 'Crouse Hinds Theater',
-      'https://www.syrvenues.com/location/the-oncenter-crouse-hinds-theater',
-      'Touring ballet, stand-up comedy and author talks at the Oncenter.', '', 'half') }}
+<section class="outings-section">
+  <h2>Four seasons <em>in Syracuse</em></h2>
+  <div class="outing-seasons">
+    <section>
+      <h3>Spring</h3>
+      <div class="outing-grid outing-pair">
+        {{ place('maple-sugaring', 'Maple sugaring at Beaver Lake',
+          'https://beaverlakenature.org/programs-and-events/special-events/maple-sugaring-season/', nested=true) }}
+        {{ place('spring-market', 'Flowers at the CNY Regional Market',
+          'https://www.cnyregionalmarket.org/visit-2/popupflowermarket-d9cxl-nl97e-83yat-ylykj', nested=true) }}
+      </div>
+    </section>
+    <section>
+      <h3>Summer</h3>
+      <div class="outing-grid outing-pair">
+        {{ place('oneida-lake', 'Swimming at Oneida Shores',
+          'https://onondagacountyparks.com/parks/oneida-shores-park/', nested=true) }}
+        {{ place('orchard-concert', 'Concerts at Beak & Skiff',
+          'https://beakandskiff.com/events/category/music/summer-concert-series/', nested=true) }}
+      </div>
+    </section>
+    <section id="autumn">
+      <h3>Fall</h3>
+      <div class="outing-grid outing-pair">
+        {{ place('apple-picking', 'Apple picking at Beak & Skiff', 'https://beakandskiff.com/picking-schedule/',
+          anchor='apple-picking', nested=true) }}
+        {{ place('state-fair', 'New York State Fair', 'https://nysfair.ny.gov/', anchor='state-fair', nested=true) }}
+      </div>
+    </section>
+    <section id="climate">
+      <h3>Winter</h3>
+      <div class="outing-grid outing-pair">
+        {{ place('clinton-rink', 'Skating at Clinton Square',
+          'https://www.syr.gov/Living/Our-Community/Parks-Recreation-Youth-Services/Parks-Activities-and-Programs/Ice-Skate', nested=true) }}
+        {{ place('cross-country', 'Cross-country skiing at Highland Forest',
+          'https://onondagacountyparks.com/parks/highland-forest/', nested=true) }}
+      </div>
+    </section>
   </div>
-  <p>Catch a local production at <a href="https://www.syracusestage.org/">Syracuse Stage</a>.</p>
 </section>
 
-<section class="outings-section outings-events" id="community-events">
-  <h2>Community <em>events</em></h2>
+<section class="band calendar outings-events" id="community-events">
+  <h2>What’s <em>happening</em></h2>
   <div class="snapshots">
     {{ snapshot(site.tldr, 'tldr-syracuse', 'TLDR Syracuse') }}
+    {{ snapshot('https://event.downtownsyracuse.com/events', 'hanover', 'Downtown Syracuse') }}
+    {{ snapshot('https://events.onondagacountyparks.com/events/', 'woods', 'County parks') }}
     {{ snapshot(site.jccCalendar, 'jcc-entrance', 'JCC calendar') }}
+    {{ snapshot(site.calendar, 'challah', 'Jewish Federation') }}
     {{ snapshot('https://cuse.com/calendar', 'su-sports', 'SU sports') }}
   </div>
 </section>

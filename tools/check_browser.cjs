@@ -306,6 +306,21 @@ const start = async () => {
         return (el.getBoundingClientRect().bottom - next.top) / next.height;
       });
       assert(Math.abs(cutoff - 0.5) < 0.03, "Half of the fifth row should be visible");
+      const switchColumn = page.locator(".district-switch");
+      await switchColumn.click();
+      await page.getByRole("button", { name: "← Niche grades" }).waitFor();
+      assert(await scroll.evaluate(el => {
+        const [name, , score, graduation] = Array.from(el.querySelectorAll("thead th"),
+          th => th.getBoundingClientRect());
+        return score.left >= name.right - 1 && graduation.right <= el.getBoundingClientRect().right + 1;
+      }), "Both high school scores and graduation rates should fit next to the district names");
+      await switchColumn.click();
+      await page.getByRole("button", { name: "Graduation rates →" }).waitFor();
+      assert.equal(await scroll.evaluate(el => el.scrollLeft), 0);
+      await page.setViewportSize({ width: 1200, height: 840 });
+      await switchColumn.waitFor({ state: "hidden" });
+      await page.setViewportSize({ width: 390, height: 840 });
+      await switchColumn.waitFor({ state: "visible" });
       for (const [index, first, reversed] of [
         [0, "Baldwinsville", "Westhill"], [1, "A+", "C"],
         [2, "10", "6"], [3, "96%", "71%"],
@@ -369,16 +384,29 @@ const start = async () => {
     assert(!(await page.isVisible(".imap-info")));
     await go("things-to-do.html");
     assert.deepEqual(await page.locator("main h2").allTextContents(), [
-      "Lakes, trails and waterfalls", "The State Fair and fall in Syracuse",
-      "Skates and skis", "Family attractions", "Destiny USA", "Nerd paradise",
-      "Downtown Syracuse", "Touring shows", "Community events",
+      "Parks & trails", "With kids", "Nerd paradise", "Downtown food & drinks*",
+      "Four seasons in Syracuse", "What’s happening",
     ]);
+    assert.equal(await page.locator("#outdoors .outing-card").count(), 6);
+    assert.equal(await page.locator("#family-days #destiny h3").innerText(), "Destiny USA");
+    assert.equal(await page.locator("#shows h3").innerText(), "Live shows");
+    const seasonsGrid = page.locator(".outing-seasons");
+    assert.deepEqual(await seasonsGrid.locator("section").evaluateAll(seasons =>
+      seasons.map(section => [section.querySelector("h3").textContent, section.querySelectorAll(".outing-card").length])),
+      [["Spring", 2], ["Summer", 2], ["Fall", 2], ["Winter", 2]]);
+    const previousViewport = page.viewportSize();
+    for (const [width, columns] of [[390, 1], [1920, 2]]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await seasonsGrid.evaluate(grid =>
+        new Set([...grid.children].map(season => season.offsetLeft)).size), columns);
+    }
+    await page.setViewportSize(previousViewport);
     const downtownNames = ["Three Lives", "Salt City Market", "Pastabilities", "Kitty Hoynes", "Noble Cellar", "The Whiskey Coop"];
     assert.deepEqual(await page.locator("#date-night h3").evaluateAll(headings =>
       headings.map(h => h.textContent.trim())), downtownNames);
     assert.equal(await page.locator("#date-night a").count(), downtownNames.length);
-    assert.equal(await page.locator("#shows .outing-card a img").count(), 4);
-    assert.equal(await page.getAttribute("#shows > p a", "href"), "https://www.syracusestage.org/");
+    assert.equal(await page.locator("#shows .outing-card a img").count(), 5);
+    assert.equal(await page.getAttribute("#shows .outing-card:last-child a", "href"), "https://www.syracusestage.org/");
     assert.equal(await page.locator('#community-events a[href="https://cuse.com/calendar"] img').count(), 1);
     const storeLogos = page.locator('.destiny-stores a[href^="https://www.destinyusa.com/tenants/"] img[alt]');
     assert.equal(await storeLogos.count(), 12);
@@ -390,7 +418,10 @@ const start = async () => {
     await page.locator("#community-events").scrollIntoViewIfNeeded();
     const calendars = await page.locator("#community-events .snapshot").evaluateAll(links =>
       links.map(link => link.getAttribute("href")));
-    assert.deepEqual(calendars, [tldr, jccCalendar, "https://cuse.com/calendar"]);
+    assert.deepEqual(calendars, [
+      tldr, "https://event.downtownsyracuse.com/events", "https://events.onondagacountyparks.com/events/",
+      jccCalendar, calendar, "https://cuse.com/calendar",
+    ]);
     assert.equal(await page.locator('.imap, .outing-picker, script[src*="illustrated-map"]').count(), 0);
     await go("index.html#explore");
     await page.waitForSelector(".imap-stage.ready");
