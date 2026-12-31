@@ -18,6 +18,12 @@ permalink: "{{ item.id }}.html"
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXW5TLK2"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ tokens.site.paper }}">
