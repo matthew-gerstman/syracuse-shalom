@@ -85,6 +85,19 @@
   background: var(--wash);
 }
 
+#megaton-games figure {
+  background: #081906;
+}
+
+#land-before-time figure {
+  background: #1c2a40;
+}
+
+#megaton-games img,
+#land-before-time img {
+  object-fit: contain;
+}
+
 .outing-pair figure {
   aspect-ratio: 1.82;
 }
